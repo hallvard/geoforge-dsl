@@ -22,9 +22,9 @@ class GeoForgeDtoGeneratorCliIT {
   void generatesAndCompilesDtosFromSampleGeoForgeJson() throws Exception {
     var workDir = Files.createTempDirectory("geoforge-dto-it-");
     var modelFile = copyResourceTo(workDir, "integration/sample.geoforge.json", "sample.geoforge.json");
-    var configFile = writeConfig(workDir);
+    writeConfig(workDir);
 
-    GeoForgeDtoGeneratorMain.main(new String[] {modelFile.toString(), configFile.toString()});
+    GeoForgeDtoGeneratorMain.main(new String[] {modelFile.toString()});
 
     var generatedRoot = workDir.resolve("generated-sources");
     assertTrue(Files.exists(generatedRoot.resolve("it/generated/CodeListItem.java")));
@@ -45,7 +45,7 @@ class GeoForgeDtoGeneratorCliIT {
   }
 
   private static Path writeConfig(Path directory) throws IOException {
-    var configFile = directory.resolve("geoforge-java-generator.json");
+    var configFile = directory.resolve("java-options.json");
     var config = """
         {
           "destinationFolder": "generated-sources",

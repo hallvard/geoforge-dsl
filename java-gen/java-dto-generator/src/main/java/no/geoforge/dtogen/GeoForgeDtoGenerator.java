@@ -52,10 +52,20 @@ public class GeoForgeDtoGenerator {
   private final JavaNaming naming = new DtoNaming();
   private final Map<String, TypeName> configuredBuiltinTypeMappings = new HashMap<>();
 
+  /** Prefix of the Java package of every generated type; empty to use the model's own package names. */
   private final String basePackage;
+  /** Package of the support types (CodeListItem and its JSON-B adapter); the base package, unless that is empty. */
+  private final String supportPackage;
   private final Map<String, String> externalBuiltinTypeMappings;
   private final Map<String, ClassName> generatedClassNames = new LinkedHashMap<>();
   private final Map<String, TypeName> resolvedTypeNames = new HashMap<>();
+  /** Directory of the model file being generated: other namespaces referenced via Ref.sourceFile are its siblings. */
+  private Path modelDirectory;
+  private final Map<Path, Namespace> referencedNamespaces = new HashMap<>();
+  /** Effective unit (e.g. "kPa") by member name, for the type being generated: written as a trailing comment. */
+  private final Map<String, String> memberUnits = new LinkedHashMap<>();
+  /** Builtins declared in the model being generated, by qualified name. */
+  private final Map<String, BuiltinType> modelBuiltinsByQName = new HashMap<>();
   private final Map<String, List<String>> subtypes = new HashMap<>();
   private final Set<String> concreteSubtypeNames = new java.util.HashSet<>();
 
@@ -67,8 +77,17 @@ public class GeoForgeDtoGenerator {
     this(basePackage, Map.of());
   }
 
+  public static final String DEFAULT_SUPPORT_PACKAGE = "geoforge.dto";
+
   public GeoForgeDtoGenerator(String basePackage, Map<String, String> builtinTypeMappings) {
-    this.basePackage = (basePackage == null || basePackage.isBlank()) ? "generated" : basePackage;
+    this(basePackage, null, builtinTypeMappings);
+  }
+
+  public GeoForgeDtoGenerator(String basePackage, String supportPackage, Map<String, String> builtinTypeMappings) {
+    this.basePackage = basePackage == null ? "" : basePackage.trim();
+    this.supportPackage = supportPackage != null && !supportPackage.isBlank()
+        ? supportPackage.trim()
+        : (this.basePackage.isEmpty() ? DEFAULT_SUPPORT_PACKAGE : this.basePackage);
     this.externalBuiltinTypeMappings = builtinTypeMappings == null ? Map.of() : Map.copyOf(builtinTypeMappings);
   }
 
@@ -80,32 +99,105 @@ public class GeoForgeDtoGenerator {
     }
   }
 
-  public void writeFromJson(Path modelFile, Path outputDirectory) {
-    var model = readModel(modelFile);
-    configureBuiltinTypeMappings(model, modelFile.getParent(), externalBuiltinTypeMappings);
-    writeFromModel(model, outputDirectory);
+  /** What a generation run did: the namespaces (model files) reached and the number of types written. */
+  public record Result(List<Path> files, int typeCount) {
+  }
+
+  /**
+   * Generates Java for the model in `modelFile` and for every namespace (file) reachable from it
+   * through `sourceFile` references -- supertypes and property types declared in other files, and so
+   * on transitively -- so that one run covers a whole model made of several packages. All types of
+   * each reached file are generated, not only those actually referenced.
+   */
+  public Result writeFromJson(Path modelFile, Path outputDirectory) {
+    var startPath = modelFile.toAbsolutePath().normalize();
+    var model = readModel(startPath);
+    modelDirectory = startPath.getParent();
+    referencedNamespaces.clear();
+    referencedNamespaces.put(startPath, model);
+    configureBuiltinTypeMappings(model, modelFile.toAbsolutePath().getParent(), externalBuiltinTypeMappings);
+
+    var reached = new LinkedHashMap<Path, Namespace>();
+    var queue = new java.util.ArrayDeque<Path>();
+    reached.put(startPath, model);
+    queue.add(startPath);
+    while (!queue.isEmpty()) {
+      var namespace = reached.get(queue.poll());
+      for (var type : namespace.types()) {
+        if (!(type instanceof CompositeType<?> compositeType)) {
+          continue;
+        }
+        var refs = new ArrayList<TypeRef<?>>();
+        if (compositeType.superType() != null) {
+          refs.add(compositeType.superType());
+        }
+        compositeType.properties().forEach(property -> refs.add(property.type()));
+        for (var ref : refs) {
+          if (ref.sourceFile() == null) {
+            continue;
+          }
+          var path = modelDirectory.resolve(ref.sourceFile() + ".json").normalize();
+          if (reached.containsKey(path)) {
+            continue;
+          }
+          var referenced = referencedNamespaces.computeIfAbsent(path, this::readModelIfPresent);
+          if (referenced != null) {
+            reached.put(path, referenced);
+            queue.add(path);
+          }
+        }
+      }
+    }
+
+    var typeCount = writeFromModels(List.copyOf(reached.values()), outputDirectory);
+    return new Result(List.copyOf(reached.keySet()), typeCount);
+  }
+
+  private Namespace readModelIfPresent(Path path) {
+    if (!java.nio.file.Files.exists(path)) {
+      System.err.println("Referenced model file not found, skipped: " + path);
+      return null;
+    }
+    return readModel(path);
   }
 
   public void writeFromModel(Namespace model, Path outputDirectory) {
+    writeFromModels(List.of(model), outputDirectory);
+  }
+
+  /** Writes all types of `models`, which are registered together so that they can refer to each other. */
+  private int writeFromModels(List<Namespace> models, Path outputDirectory) {
     if (configuredBuiltinTypeMappings.isEmpty()) {
-      configureBuiltinTypeMappings(model, null, externalBuiltinTypeMappings);
+      configureBuiltinTypeMappings(models.get(0), null, externalBuiltinTypeMappings);
     }
+    var types = models.stream().flatMap(model -> model.types().stream()).toList();
     writeSupportTypes(outputDirectory);
-    registerTypeNames(model);
-    registerSubtypes(model);
-    for (var type : model.types()) {
+    registerTypeNames(types);
+    registerSubtypes(types);
+    var count = 0;
+    for (var type : types) {
       if (type instanceof BuiltinType) {
         continue;
       }
       writeType(outputDirectory, type);
+      count++;
     }
+    return count;
   }
 
-  private void registerTypeNames(Namespace model) {
+  private void registerTypeNames(List<GeoForgeType> types) {
     generatedClassNames.clear();
     resolvedTypeNames.clear();
+    modelBuiltins.clear();
+    modelBuiltinsByQName.clear();
+    for (var type : types) {
+      if (type instanceof BuiltinType builtinType) {
+        modelBuiltinsByQName.put(qNameString(builtinType.name()), builtinType);
+        modelBuiltins.computeIfAbsent(builtinType.simpleName(), key -> new ArrayList<>()).add(builtinType);
+      }
+    }
 
-    for (var type : model.types()) {
+    for (var type : types) {
       var qName = qNameString(type.name());
       if (type instanceof BuiltinType builtinType) {
         resolvedTypeNames.put(qName, builtinToJavaType(builtinType));
@@ -117,10 +209,10 @@ public class GeoForgeDtoGenerator {
     }
   }
 
-  private void registerSubtypes(Namespace model) {
+  private void registerSubtypes(List<GeoForgeType> types) {
     subtypes.clear();
     concreteSubtypeNames.clear();
-    for (var type : model.types()) {
+    for (var type : types) {
       if (!(type instanceof CompositeType<?> compositeType)) {
         continue;
       }
@@ -142,6 +234,7 @@ public class GeoForgeDtoGenerator {
       throw new IllegalStateException("Missing class name for type " + qNameString(type.name()));
     }
 
+    memberUnits.clear();
     TypeSpec generatedType;
     if (type instanceof CodeListType codeListType) {
       generatedType = generateCodeListType(codeListType, className.simpleName());
@@ -155,14 +248,78 @@ public class GeoForgeDtoGenerator {
 
     var file = JavaFile.builder(className.packageName(), generatedType).build();
     try {
-      file.writeTo(outputDirectory);
+      var directory = className.packageName().isEmpty()
+          ? outputDirectory
+          : outputDirectory.resolve(className.packageName().replace('.', java.io.File.separatorChar));
+      java.nio.file.Files.createDirectories(directory);
+      java.nio.file.Files.writeString(
+          directory.resolve(generatedType.name() + ".java"),
+          withUnitComments(file.toString(), memberUnits));
     } catch (IOException e) {
       throw new IllegalStateException("Failed to write generated type " + className, e);
     }
   }
 
+  /**
+   * Adds "// unit: <unit>" behind the declaration of each member that has a unit: the field of a
+   * class, or the component of a record that JavaPoet put on a line of its own (also when its
+   * description spans several lines). (JavaPoet cannot
+   * emit trailing comments, so this edits the rendered source; a record short enough to be on one
+   * line is left alone rather than risk commenting out its other components.)
+   */
+  static String withUnitComments(String source, Map<String, String> units) {
+    var result = source;
+    for (var entry : units.entrySet()) {
+      var member = java.util.regex.Pattern.quote(entry.getKey());
+      var comment = java.util.regex.Matcher.quoteReplacement(" // unit: " + entry.getValue());
+      result = result.replaceAll("(?m)^(\\s+private [^\\n]* " + member + ";)$", "$1" + comment);
+      result = result.replaceAll("(?m)^(\\s+(?:@Schema\\(|\\+ \").*\\)\\s+\\S+\\s+" + member + "(?:,|\\) \\{))$", "$1" + comment);
+    }
+    return result;
+  }
+
+  /**
+   * The unit of the values of `property`, as documented to its consumers: the unit of its builtin
+   * type (a "quantity" such as `Trykk(base=Real, unit="Pa", scale="k")`) with the scale prefix of
+   * the property's `$scale` tag, if it has one, else of the type. Null if the type has no unit.
+   */
+  private String effectiveUnit(CompositeTypeProperty property) {
+    var builtin = modelBuiltinsByQName.get(qNameString(property.type().qName()));
+    if (builtin == null) {
+      builtin = referencedBuiltin(property.type());
+    }
+    if (builtin == null) {
+      return null;
+    }
+    var unit = paramValueOf(builtin, "unit");
+    if (unit == null) {
+      return null;
+    }
+    var scale = property.tags().stream()
+        .filter(tag -> "scale".equals(tag.name()) && tag.simpleValue() != null)
+        .map(tag -> tag.simpleValue().value())
+        .findFirst()
+        .orElse(paramValueOf(builtin, "scale"));
+    return (scale == null ? "" : scale) + unit;
+  }
+
+  private static String paramValueOf(BuiltinType type, String name) {
+    return type.params().stream()
+        .filter(param -> name.equals(param.name()) && param.value() != null)
+        .map(param -> param.value().value())
+        .findFirst()
+        .orElse(null);
+  }
+
+  private void rememberUnit(String memberName, CompositeTypeProperty property) {
+    var unit = effectiveUnit(property);
+    if (unit != null) {
+      memberUnits.put(memberName, unit);
+    }
+  }
+
   private void writeSupportTypes(Path outputDirectory) {
-    var supportFile = JavaFile.builder(basePackage, codeListItemSupportType()).build();
+    var supportFile = JavaFile.builder(supportPackage, codeListItemSupportType()).build();
     try {
       supportFile.writeTo(outputDirectory);
     } catch (IOException e) {
@@ -231,7 +388,7 @@ public class GeoForgeDtoGenerator {
   private TypeSpec generateCodeListType(CodeListType codeListType, String className) {
     var builder = TypeSpec.enumBuilder(className)
         .addModifiers(Modifier.PUBLIC)
-        .addSuperinterface(ClassName.get(basePackage, "CodeListItem"));
+        .addSuperinterface(ClassName.get(supportPackage, "CodeListItem"));
 
     addTypeSchemaAnnotation(builder, codeListType, qNameString(codeListType.name()), false);
     addJsonbAdapterAnnotation(builder, className);
@@ -288,6 +445,7 @@ public class GeoForgeDtoGenerator {
     for (var property : compositeType.properties()) {
       var memberName = naming.toMemberName(property.simpleName());
       var fieldType = typeForProperty(property);
+      rememberUnit(memberName, property);
       var fieldBuilder = FieldSpec.builder(fieldType, memberName, Modifier.PRIVATE);
       addPropertySchemaAnnotation(fieldBuilder, property);
       var field = fieldBuilder.build();
@@ -308,6 +466,7 @@ public class GeoForgeDtoGenerator {
     for (var property : dataType.properties()) {
       var fieldType = typeForProperty(property);
       var memberName = naming.toMemberName(property.simpleName());
+      rememberUnit(memberName, property);
       var parameterBuilder = ParameterSpec.builder(fieldType, memberName);
       addPropertySchemaAnnotation(parameterBuilder, property);
       constructor.addParameter(parameterBuilder.build());
@@ -374,6 +533,13 @@ public class GeoForgeDtoGenerator {
       return resolved;
     }
 
+    var referencedBuiltin = referencedBuiltin(ref);
+    if (referencedBuiltin != null) {
+      var javaType = builtinToJavaType(referencedBuiltin);
+      resolvedTypeNames.put(qName, javaType);
+      return javaType;
+    }
+
     if (qName.startsWith("geoforge.lib.")) {
       return builtinToJavaType(ref.qName().get(ref.qName().size() - 1));
     }
@@ -383,8 +549,70 @@ public class GeoForgeDtoGenerator {
     return className;
   }
 
+  /**
+   * The Java type of a builtin: the one configured for its name, else the one of its base (the
+   * `base` parameter, e.g. a quantity such as `Trykk(base=Real, unit="Pa")` maps like `Real`), else
+   * a class named after it.
+   */
   private TypeName builtinToJavaType(BuiltinType type) {
+    return builtinToJavaType(type, new java.util.HashSet<>());
+  }
+
+  private TypeName builtinToJavaType(BuiltinType type, Set<String> visited) {
+    var configured = configuredBuiltinTypeMappings.get(type.simpleName());
+    if (configured != null) {
+      return configured;
+    }
+    var base = baseOf(type);
+    if (base != null && visited.add(type.simpleName())) {
+      var baseConfigured = configuredBuiltinTypeMappings.get(base);
+      if (baseConfigured != null) {
+        return baseConfigured;
+      }
+      // the base may itself be a builtin with a base, declared in the same model
+      for (var candidate : modelBuiltins.getOrDefault(base, List.of())) {
+        if (!candidate.simpleName().equals(type.simpleName())) {
+          return builtinToJavaType(candidate, visited);
+        }
+      }
+      return builtinToJavaType(base);
+    }
     return builtinToJavaType(type.simpleName());
+  }
+
+  private static String baseOf(BuiltinType type) {
+    return paramValueOf(type, "base");
+  }
+
+  /** Builtins declared in the model being generated, by simple name. */
+  private final Map<String, List<BuiltinType>> modelBuiltins = new HashMap<>();
+
+  /**
+   * The builtin `ref` refers to if it is declared in another namespace, found via `ref.sourceFile()`
+   * (the compiled "<sourceFile>.json" next to the model file); null if it isn't a builtin or can't
+   * be found.
+   */
+  private BuiltinType referencedBuiltin(TypeRef<?> ref) {
+    if (ref.sourceFile() == null || modelDirectory == null) {
+      return null;
+    }
+    var path = modelDirectory.resolve(ref.sourceFile() + ".json");
+    var namespace = referencedNamespaces.computeIfAbsent(path, p -> {
+      try {
+        return java.nio.file.Files.exists(p) ? readModel(p) : null;
+      } catch (RuntimeException e) {
+        return null;
+      }
+    });
+    if (namespace == null) {
+      return null;
+    }
+    var qName = qNameString(ref.qName());
+    return namespace.types().stream()
+        .filter(type -> type instanceof BuiltinType && qNameString(type.name()).equals(qName))
+        .map(type -> (BuiltinType) type)
+        .findFirst()
+        .orElse(null);
   }
 
   private TypeName builtinToJavaType(String builtinName) {
@@ -490,7 +718,7 @@ public class GeoForgeDtoGenerator {
         .build());
 
     var baseAdapterType = ParameterizedTypeName.get(
-        ClassName.get(basePackage, "CodeListItem", "AbstractJsonbAdapter"),
+        ClassName.get(supportPackage, "CodeListItem", "AbstractJsonbAdapter"),
         ClassName.get("", className));
     var adapterType = TypeSpec.classBuilder("JsonbAdapter")
         .addModifiers(Modifier.PUBLIC, Modifier.STATIC)

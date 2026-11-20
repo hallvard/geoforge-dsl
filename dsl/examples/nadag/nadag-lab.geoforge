@@ -1,0 +1,749 @@
+package no.ngu.nadag.lab
+
+import no.ngu.nadag.builtins
+import no.ngu.nadag.enheter
+
+abstract feature GeotekniskLabTest {
+"intern identifikasjon hos laboratoriet"
+  testID: CharacterString
+
+  "midten av prøvebiten som er brukt i forsøket. Absoluttdybde fra terreng angitt i tilhørende GeotekniskBorehull."
+  dybde?: Lengde
+
+  "høyde på prøvebiten som er brukt i forsøket. Påkrevd for avanserte forsøk."
+  prøvehøyde?: Lengde $scale="m"
+
+  "når det aktuelle forsøket ble startet"
+  undersøkelseStart?: DateTime
+
+  undersøkelseSlutt?: DateTime
+
+  "eventuelle observasjoner til labforsøket (dekker bl.a. \"any other information that could be important for interpreting the test results\" iht. ISO-standard)"
+  merknad?: CharacterString
+
+  "eventuelle avvik til labforsøket (dekker bl.a. \"deviation from the specified test procedure\" iht. ISO-standard)"
+  avvik?: CharacterString
+
+  "hvordan prøven ble til. Ved bindemiddelstabilisert prøve skal innblandingsforhold/bindemiddel og herdetid angis i merknadsfelt."
+  produsertPrøve?: ProdusertPrøveKode
+}
+
+"Hvordan prøven ble til"
+codelist ProdusertPrøveKode {
+  Naturlig
+  StabilisertMedBindemiddelOgEllerSement
+  Stampet
+  Rekonsolidert
+  AnnetProdusert
+}
+
+"Avanserte geotekniske laboratorieforsøk"
+abstract feature AvansertGeotekniskLabTest extends GeotekniskLabTest {
+  "diameter på prøven før forsøk. Enhet: mm."
+  prøvediameterFørForsøk: Lengde $scale="m"
+
+  "måledata over tid (tidsserie)"
+  child seriedata*: AvansertGeotekniskLabTestSeriedata
+}
+
+"Tidsseriedata for avanserte geotekniske laboratorieforsøk"
+abstract feature AvansertGeotekniskLabTestSeriedata {
+  "tid siden forsøksstart. Enhet: s."
+  tidSidenForsøksstart: Tid
+
+  "brukes på noen utstyrstyper"
+  fasenummer?: Integer
+
+  "\"strain (with compression being a positive number)\" iht. NS-EN ISO 17892-9:2018. Angitt i % av initiell prøvehøyde. Enhet: %."
+  vertikalTøyning: Prosent
+
+  "\"vertical total stress at the mid height of the specimen\" iht. NS-EN ISO 17892-9:2018. Spenning som påføres prøven. Det kan være behov for å behandle resultat fra lastcelle, avhengig av utstyret. Tilsvarer aksialspenning. Enhet: kPa."
+  vertikalTotalspenning: Trykk
+}
+
+"Standard som er lagt til grunn for vanninnholdsforsøket: NS-EN ISO 17892-1:2014, SN-CEN ISO/TS 17892-1:2004 eller NS 8013:1982"
+codelist StandardVanninnholdKode {
+  NS_EN_ISO_17892_1_2014
+  SN_CEN_ISO_TS_17892_1_2004
+  NS_8013_1982
+}
+
+"Bestemmelse av vanninnhold"
+feature VannInnhold extends GeotekniskLabTest {
+  "standard som er benyttet:\nNS-EN ISO 17892-1:2014\nSN-CEN ISO/TS 17892-1:2004\nNS 8013:1982"
+  standard: StandardVanninnholdKode
+
+  "\"water content\" iht. NS-EN ISO 17892-1:2014. Enhet: %."
+  vanninnhold: Prosent
+}
+
+"Standard som er lagt til grunn for klassifiseringen: NS-EN ISO 14688-1:2018 eller NS-EN ISO 14688-2:2018"
+codelist StandardKlassifiseringKode {
+  NS_EN_ISO_14688_1_2018
+  NS_EN_ISO_14688_2_2018
+}
+
+"Klassifisering av prøve"
+feature Klassifisering extends GeotekniskLabTest {
+  "standard som er benyttet:\nNS-EN ISO 14688-1:2018\nNS-EN ISO 14688-2:2018"
+  standard: StandardKlassifiseringKode
+
+  "samlet klassifisering av prøven"
+  klassifisering: CharacterString
+}
+
+"Standard som er lagt til grunn for torvklassifiseringen: SVV R210:2025, SVV R210:2024, SVV R210:2016, SVV R210:2014 eller SVV 014:2005"
+codelist StandardTorvklassifiseringKode {
+  SVV_R210_2025
+  SVV_R210_2024
+  SVV_R210_2016
+  SVV_R210_2014
+  SVV_014_2005
+}
+
+"Klassifisering av torv etter von Post skala"
+codelist VonPostKode {
+  H1
+  H2
+  H3
+  H4
+  H5
+  H6
+  H7
+  H8
+  H9
+  H10
+}
+
+"Klassifisering av torv"
+feature Torvklassifisering extends GeotekniskLabTest {
+  "standard som er benyttet:\nSVV R210:2025\nSVV R210:2024\nSVV R210:2016\nSVV R210:2014\nSVV 014:2005"
+  standard: StandardTorvklassifiseringKode
+
+  "klassifisering av torv etter von Post skala"
+  vonPost: VonPostKode
+}
+
+"Standard som er lagt til grunn for måling av surhetsgrad"
+codelist StandardSurhetsgradKode {
+}
+
+"Bestemmelse av surhetsgrad"
+feature Surhetsgrad extends GeotekniskLabTest {
+  "standard som er benyttet"
+  standard: StandardSurhetsgradKode
+
+  "surhetsgrad (pH)"
+  pH: Real
+
+  "metode som er brukt for å bestemme surhetsgraden"
+  metode?: CharacterString
+}
+
+"Standard som er lagt til grunn for densitetsforsøket: NS-EN ISO 17892-2:2014, SN-CEN ISO/TS 17892-2:2004 eller NS 8011:1982"
+codelist StandardDensitetKode {
+  NS_EN_ISO_17892_2_2014
+  SN_CEN_ISO_TS_17892_2_2004
+  NS_8011_1982
+}
+
+"Type forsøk for densitetsbestemmelse"
+codelist TypeForsøkKode {
+  HelSylinder
+  LitenRing
+}
+
+"Bestemmelse av densitet"
+feature Densitet extends GeotekniskLabTest {
+  "standard som er benyttet:\nNS-EN ISO 17892-2:2014\nSN-CEN ISO/TS 17892-2:2004\nNS 8011:1982"
+  standard: StandardDensitetKode
+
+  "\"bulk density\" iht. NS-EN ISO 17892-2:2014. Enhet: Mg/m3 = g/cm3. Om mulig: påkrevd for hydrometer og falling drop."
+  densitet?: no.ngu.nadag.enheter.Densitet $scale="k"
+
+  "type forsøk. Liten ring er ved måling i ødometer f.eks."
+  typeForsøk: TypeForsøkKode
+}
+
+"Standard som er lagt til grunn for bestemmelse av densitetsgrenser"
+codelist StandardDensitetsgrenserKode {
+}
+
+"Bestemmelse av densitetsgrenser"
+feature Densitetsgrenser extends GeotekniskLabTest {
+  "standard som er benyttet"
+  standard: StandardDensitetsgrenserKode
+
+  "densitet ved løsest lagring. Enhet: Mg/m3 = g/cm3."
+  densitetLøsesteLagring?: no.ngu.nadag.enheter.Densitet $scale="k"
+
+  "densitet ved fasteste lagring. Enhet: Mg/m3 = g/cm3."
+  densitetFastesteLagring?: no.ngu.nadag.enheter.Densitet $scale="k"
+}
+
+"Standard som er lagt til grunn for bestemmelse av korndensitet: NS-EN ISO 17892-3:2015, SN-CEN ISO/TS 10272-3:2010/AC:2011, SN-CEN ISO/TS 10272-3:2010 eller SN-CEN ISO/TS 17892-3:2004"
+codelist StandardKorndensitetKode {
+  NS_EN_ISO_17892_3_2015
+  SN_CEN_ISO_TS_10272_3_2010_AC_2011
+  SN_CEN_ISO_TS_10272_3_2010
+  SN_CEN_ISO_TS_17892_3_2004
+}
+
+"Metode for bestemmelse av korndensitet"
+codelist MetodeKorndensitetKode {
+  PyknometerMedVæske
+  PyknometerMedGass
+}
+
+"Bestemmelse av korndensitet"
+feature Korndensitet extends GeotekniskLabTest {
+  "standard som er benyttet:\nNS-EN ISO 17892-3:2015\nSN-CEN ISO/TS 10272-3:2010/AC:2011\nSN-CEN ISO/TS 10272-3:2010\nSN-CEN ISO/TS 17892-3:2004"
+  standard: StandardKorndensitetKode
+
+  "\"mean value for the particle density\" iht. NS-EN ISO 17892-3:2015. Enhet: Mg/m3 = g/cm3."
+  korndensitet: no.ngu.nadag.enheter.Densitet $scale="k"
+
+  "\"method of test used\" iht. NS-EN ISO 17892-3:2015."
+  metode: MetodeKorndensitetKode
+}
+
+"Standard som er lagt til grunn for konusforsøket: NS-EN ISO 17892-6:2017, SN-CEN ISO/TS 17892-6:2004 eller NS 8015:1988"
+codelist StandardKonusKode {
+  NS_EN_ISO_17892_6_2017
+  SN_CEN_ISO_TS_17892_6_2004
+  NS_8015_1988
+}
+
+"Konusforsøk"
+feature Konus extends GeotekniskLabTest {
+  "standard som er benyttet:\nNS-EN ISO 17892-6:2017\nSN-CEN ISO/TS 17892-6:2004\nNS 8015:1988"
+  standard: StandardKonusKode
+
+  "\"undrained shear strength of remoulded soil\" iht. NS-EN ISO 17892-6:2017. Enhet: kPa."
+  skjærfasthetOmrørt: Skjærfasthet
+
+  "\"undrained shear strength of the undisturbed soil specimen in its tested state\" iht. ISO-standard. Enhet: kPa."
+  skjærfasthetUforstyrret: Skjærfasthet
+}
+
+"Standard som er lagt til grunn for bestemmelse av Atterberggrenser: NS-EN ISO 17892-12:2018, SN-CEN ISO/TS 17892-12:2004, NS 8001:1982 og NS 8003:1982, eller NS 8002:1982 og NS 8003:1982"
+codelist StandardAtterbergGrenserKode {
+  NS_EN_ISO_17892_12_2018
+  SN_CEN_ISO_TS_17892_12_2004
+  NS_8001_1982_og_NS_8003_1982
+  NS_8002_1982_og_NS_8003_1982
+}
+
+"Metode brukt for å bestemme flytegrensen"
+codelist FlytegrenseMetodeKode {
+  FirePunktsKonus
+  EttPunktsKonus
+  Casagrande
+}
+
+"Bestemmelse av Atterberggrenser"
+feature AtterbergGrenser extends GeotekniskLabTest {
+  "standard som er benyttet:\nNS-EN ISO 17892-12:2018\nSN-CEN ISO/TS 17892-12:2004\nNS 8001:1982 og NS 8003:1982\nNS 8002:1982 og NS 8003:1982"
+  standard: StandardAtterbergGrenserKode
+
+  "\"value of the liquid limit\" iht. NS-EN ISO 17892-12:2018. Enhet: %."
+  flyteGrense?: Prosent
+
+  "\"method used to obtain the liquid limit\" iht. NS-EN ISO 17892-12:2018. Påkrevd hvis flytegrense er definert."
+  flytegrenseMetode?: FlytegrenseMetodeKode
+
+  "\"value of the plastic limit\" iht. NS-EN ISO 17892-12:2018. Enhet: %."
+  plastisitetsGrense?: Prosent
+
+  "metode brukt for å bestemme plastisitetsgrensen"
+  plastisitetsgrenseMetode?: CharacterString
+
+  "krympegrense. Enhet: %."
+  krympegrense?: Prosent
+}
+
+"Standard som er lagt til grunn for bestemmelse av organisk innhold: SVV R210:2025, SVV R210:2024, SVV R210:2016, SVV R210:2014 eller SVV 014:2005"
+codelist StandardOrganiskInnholdKode {
+  SVV_R210_2025
+  SVV_R210_2024
+  SVV_R210_2016
+  SVV_R210_2014
+  SVV_014_2005
+}
+
+"Metode for bestemmelse av organisk innhold"
+codelist MetodeOrganiskInnholdKode {
+  Glødetap
+  NaOH
+}
+
+"Bestemmelse av organisk innhold"
+feature OrganiskInnhold extends GeotekniskLabTest {
+  "standard som er benyttet:\nSVV R210:2025\nSVV R210:2024\nSVV R210:2016\nSVV R210:2014\nSVV 014:2005"
+  standard: StandardOrganiskInnholdKode
+
+  "\"humusinnhold i masseprosent av materiale mindre enn 500 [mikrometer]\" iht. SVV R210:2025. Enhet: %."
+  organiskInnhold: Prosent
+
+  "\"prøvens innhold av materiale mindre enn 500 [mikrometer] (ved testing av grusmaterialer o.l.)\" iht. SVV R210:2025. Enhet: %."
+  masseprosentAvPrøvenSomErTestet?: Prosent
+
+  "metode for bestemmelse av organisk innhold"
+  metode: MetodeOrganiskInnholdKode
+}
+
+"Standard som er lagt til grunn for bestemmelse av saltinnhold"
+codelist StandardSaltinnholdKode {
+}
+
+"Metode for bestemmelse av saltinnhold"
+codelist MetodeSaltinnholdKode {
+  Titrering
+  Refraktometer
+  Konduktivitet
+}
+
+"Bestemmelse av saltinnhold"
+feature Saltinnhold extends GeotekniskLabTest {
+  "standard som er benyttet"
+  standard?: StandardSaltinnholdKode
+
+  "saltinnhold"
+  saltinnhold: Real
+
+  "metode for bestemmelse av saltinnhold"
+  metode: MetodeSaltinnholdKode
+}
+
+"Standard som er lagt til grunn for lab-vingeforsøk"
+codelist StandardLabVingeKode {
+}
+
+"Lab-vingeforsøk"
+feature LabVinge extends GeotekniskLabTest {
+  "standard som er benyttet"
+  standard: StandardLabVingeKode
+
+  "skjærfasthet for omrørt prøve. Enhet: kPa."
+  skjærfasthetOmrørt: Skjærfasthet
+
+  "skjærfasthet for uforstyrret prøve. Enhet: kPa."
+  skjærfasthetUforstyrret: Skjærfasthet
+}
+
+"Standard som er lagt til grunn for pocketpenetrometerforsøk"
+codelist StandardPocketpenKode {
+}
+
+"Pocketpenetrometerforsøk"
+feature Pocketpen extends GeotekniskLabTest {
+  "standard som er benyttet"
+  standard: StandardPocketpenKode
+
+  "skjærfasthet for omrørt prøve. Enhet: kPa."
+  skjærfasthetOmrørt: Skjærfasthet
+
+  "skjærfasthet for uforstyrret prøve. Enhet: kPa."
+  skjærfasthetUforstyrret: Skjærfasthet
+}
+
+"Standard som er lagt til grunn for TorVane-forsøk"
+codelist StandardTorVaneKode {
+}
+
+"TorVane-forsøk"
+feature TorVane extends GeotekniskLabTest {
+  "standard som er benyttet"
+  standard: StandardTorVaneKode
+
+  "skjærfasthet for omrørt prøve. Enhet: kPa."
+  skjærfasthetOmrørt?: Skjærfasthet
+
+  "skjærfasthet for uforstyrret prøve. Enhet: kPa."
+  skjærfasthetUforstyrret?: Skjærfasthet
+}
+
+"Standard som er lagt til grunn for bestemmelse av karbonatinnhold"
+codelist StandardKarbonatinnholdKode {
+}
+
+"Bestemmelse av karbonatinnhold"
+feature Karbonatinnhold extends GeotekniskLabTest {
+  "standard som er benyttet"
+  standard: StandardKarbonatinnholdKode
+
+  "karbonatinnhold. Enhet: %."
+  karbonatinnhold: Prosent
+}
+
+"Standard som er lagt til grunn for kornfordelingsanalyse: NS-EN ISO 17892-4:2016, SN-CEN ISO/TS 17892-4:2004 eller NS 8005:1990"
+codelist StandardKornfordelingKode {
+  NS_EN_ISO_17892_4_2016
+  SN_CEN_ISO_TS_17892_4_2004
+  NS_8005_1990
+}
+
+"Kornfordelingsanalyse"
+feature Kornfordeling extends GeotekniskLabTest {
+  "standard som er benyttet:\nNS-EN ISO 17892-4:2016\nSN-CEN ISO/TS 17892-4:2004\nNS 8005:1990"
+  standard: StandardKornfordelingKode
+
+  "\"wet preparation\" iht. NS-EN ISO 17892-4:2016"
+  våtsiktingBrukt: Boolean
+
+  "\"dry separation method\" iht. NS-EN ISO 17892-4:2016"
+  tørrsiktingBrukt: Boolean
+
+  "\"sedimentation test\" iht. NS-EN ISO 17892-4:2016"
+  hydrometerBrukt: Boolean
+
+  "\"pipette method\" iht. NS-EN ISO 17892-4:2016"
+  pipetteMetodeBrukt: Boolean
+
+  "om anbefalt minimummasse iht. valgt standard er brukt (Tabell 1 i NS-EN ISO 17892-4:2016, f.eks.). Påkrevd hvis sikting."
+  bruktTilstrekkeligMasseForSikting?: Boolean
+
+  "\"mass for sieving\" iht. NS-EN ISO 17892-4:2016. Enhet: g. Påkrevd hvis sikting."
+  masseForSikting?: Masse
+
+  "\"method of pre-treatment\" iht. NS-EN ISO 17892-4:2016. Fritekst. Angi dersom det er brukt."
+  metodeForForbehandlingAvPrøven?: CharacterString
+
+  "\"density of solid particles\" iht. NS-EN ISO 17892-4:2016. Enhet: Mg/m3 = g/cm3. Påkrevd hvis hydrometer er brukt."
+  korndensitetAntattForHydrometer?: no.ngu.nadag.enheter.Densitet $scale="k"
+
+  "måledata (punkter på kornfordelingskurven)"
+  child kornfordelingData*: KornfordelingData
+}
+
+"Måledata for kornfordelingsanalyse (ett punkt på kornfordelingskurven)"
+feature KornfordelingData {
+  "\"sieve size\" (sikting)/\"equivalent particle diameter\" (hydrometer) iht. NS-EN ISO 17892-4:2016. Enhet: mm."
+  åpningsstørrelse: Lengde $scale="m"
+
+  "\"fraction passing the given sieve size\" (sikting)/\"fraction smaller than equivalent particle diameter\" (hydrometer) iht. NS-EN ISO 17892-4:2016. Enhet: %."
+  gjennomgang: Prosent
+}
+
+"Standard som er lagt til grunn for enaksialt trykkforsøk: NS-EN ISO 17892-7:2018, SN-CEN ISO/TS 17892-7:2004 eller NS 8016:1988"
+codelist StandardEnaksialKode {
+  NS_EN_ISO_17892_7_2018
+  SN_CEN_ISO_TS_17892_7_2004
+  NS_8016_1988
+}
+
+"Enaksialt trykkforsøk"
+feature Enaksial extends AvansertGeotekniskLabTest {
+  "standard som er benyttet:\nNS-EN ISO 17892-7:2018\nSN-CEN ISO/TS 17892-7:2004\nNS 8016:1988"
+  standard: StandardEnaksialKode
+
+  "\"strain at failure\" iht. NS-EN ISO 17892-7:2018. Enhet: %."
+  aksiellTøyningVedBrudd: Prosent
+
+  "\"unconfined compressive strength\" iht. NS-EN ISO 17892-7:2018. Enhet: kPa."
+  skjærfasthetUdrenert: Skjærfasthet
+}
+
+"Standard som er lagt til grunn for ødometerforsøk: NS-EN ISO 17892-5:2017, SN-CEN ISO/TS 17892-5:2004 eller NS 8017:1991"
+codelist StandardØdometerKode {
+  NS_EN_ISO_17892_5_2017
+  SN_CEN_ISO_TS_17892_5_2004
+  NS_8017_1991
+}
+
+"Om resultatene er korrigert for utstyrsdeformasjon"
+codelist KorrigertForUtstyrsdeformasjonKode {
+  IkkeAngitt
+  Ja
+  Nei
+  IkkeRelevantPgaMålerplassering
+}
+
+"Belastningstype i ødometerforsøk.\nIL: Incremental Loading\nCRS: Constant Rate of Strain\nCPR: Constant Porepressure Ratio\nCG: Controlled Gradient"
+codelist BelastningstypeKode {
+  IL
+  CRS
+  CPR
+  CG
+}
+
+"Ødometerforsøk"
+feature Ødometer extends AvansertGeotekniskLabTest {
+  "standard som er benyttet:\nNS-EN ISO 17892-5:2017\nSN-CEN ISO/TS 17892-5:2004\nNS 8017:1991"
+  standard: StandardØdometerKode
+
+  "\"Average laboratory temperature at which the test was performed\" iht. NS-EN ISO 17892-5:2017. Enhet: °C."
+  gjennomsnittligTemperatur?: Temperatur
+
+  "\"Whether the results have been corrected for equipment deformation\" iht. NS-EN ISO 17892-5:2017."
+  korrigertForUtstyrsdeformasjon?: KorrigertForUtstyrsdeformasjonKode
+
+  "belastningstype.\nIL: Incremental Loading\nCRS: Constant Rate of Strain\nCPR: Constant Porepressure Ratio\nCG: Controlled Gradient"
+  belastningstype: BelastningstypeKode
+
+  "ved nei: syklisk forsøk"
+  statiskForsøk: Boolean
+}
+
+"Standard som er lagt til grunn for treaksialforsøk: NS-EN ISO 17892-9:2018 eller SN-CEN ISO/TS 17892-8:2004"
+codelist StandardTreaksialKode {
+  NS_EN_ISO_17892_9_2018
+  SN_CEN_ISO_TS_17892_8_2004
+}
+
+"Belastningstype under konsolidering"
+codelist BelastningstypeUnderKonsolideringKode {
+  Isotrop
+  Anisotrop
+}
+
+"Dreneringstype under skjær"
+codelist DreneringstypeUnderSkjærKode {
+  Drenert
+  Udrenert
+}
+
+"Belastningstype under skjær"
+codelist BelastningstypeUnderSkjærKode {
+  Aktiv
+  Passiv
+}
+
+"Dreneringstype under konsolidering"
+codelist DreneringstypeUnderKonsolideringKode {
+  Ensidig
+  Tosidig
+}
+
+"Treaksialforsøk"
+feature Treaksial extends AvansertGeotekniskLabTest {
+  "standard som er benyttet:\nNS-EN ISO 17892-9:2018\nSN-CEN ISO/TS 17892-8:2004"
+  standard: StandardTreaksialKode
+
+  "belastningstype under konsolidering"
+  belastningstypeUnderKonsolidering: BelastningstypeUnderKonsolideringKode
+
+  "dreneringstype under skjær"
+  dreneringstypeUnderSkjær: DreneringstypeUnderSkjærKode
+
+  "belastningstype under skjær"
+  belastningstypeUnderSkjær: BelastningstypeUnderSkjærKode
+
+  "\"type of drainage conditions used during consolidation\" iht. NS-EN ISO 17892-9:2018."
+  dreneringstypeUnderKonsolidering: DreneringstypeUnderKonsolideringKode
+
+  "\"final B-value\" iht. NS-EN ISO 17892-9:2018."
+  finalBVerdi: Real
+
+  "tid til final B-verdi er oppnådd. Enhet: s."
+  tidTilFinalBVerdi: Tid
+
+  "\"volumetric strain\" iht. NS-EN ISO 17892-9:2018. Enhet: %."
+  volumtøyningUnderKonsolidering: Prosent
+
+  "gjennomsnittlig temperatur. Enhet: °C."
+  gjennomsnittligTemperatur?: Temperatur
+
+  "ved nei: syklisk forsøk"
+  statiskForsøk: Boolean
+}
+
+"Standard som er lagt til grunn for permeabilitetsforsøk: NS-EN ISO 17892-11:2019 eller SN-CEN ISO/TS 17892-11:2004"
+codelist StandardPermeabilitetKode {
+  NS_EN_ISO_17892_11_2019
+  SN_CEN_ISO_TS_17892_11_2004
+}
+
+"Type permeameter som er brukt"
+codelist PermeameterTypeKode {
+}
+
+"Strømningstype i permeabilitetsforsøk"
+codelist StrømningstypeKode {
+  ØkendeNivå
+  SynkendeNivå
+  KonstantNivå
+  KonstantStrømning
+}
+
+"Kilde til vannet som er brukt i permeabilitetsforsøket"
+codelist VannkildeKode {
+  Tappevann
+}
+
+"Permeabilitetsforsøk"
+feature Permeabilitet extends AvansertGeotekniskLabTest {
+  "standard som er benyttet:\nNS-EN ISO 17892-11:2019\nSN-CEN ISO/TS 17892-11:2004"
+  standard: StandardPermeabilitetKode
+
+  "\"type of permeameter used\" iht. NS-EN ISO 17892-11:2019"
+  permeameterType: PermeameterTypeKode
+
+  "\"rising, falling or constant head or constant flow test\" iht. NS-EN ISO 17892-11:2019"
+  strømningstype: StrømningstypeKode
+
+  "\"degree of saturation at the end of the test\" iht. NS-EN ISO 17892-11:2019. Enhet: %."
+  metningsgradVedForsøksslutt?: Prosent
+
+  "\"average coefficient of permeability\" iht. NS-EN ISO 17892-11:2019. Enhet: m/s."
+  gjennomsnittligPermeabilitetskoeffisient: Hastighet
+
+  "\"consolidation stress level at which the permeability measurement was taken\" iht. NS-EN ISO 17892-11:2019. Enhet: kPa."
+  konsolideringstrykk?: Trykk
+
+  "\"average laboratory temperature at which the test was performed\" iht. NS-EN ISO 17892-11:2019. Enhet: °C."
+  gjennomsnittligTemperatur: Temperatur
+
+  "\"source of the permeant water\" iht. NS-EN ISO 17892-11:2019."
+  vannkilde: VannkildeKode
+
+  "\"hydraulic gradient applied during the permeability test\" iht. NS-EN ISO 17892-11:2019"
+  hydrauliskGradient: Real
+
+  "\"particle density used\" iht. NS-EN ISO 17892-11:2019. Enhet: Mg/m3 = g/cm3."
+  korndensitet?: no.ngu.nadag.enheter.Densitet $scale="k"
+
+  "\"wheather [particle density used] has been measured according to ISO 17892-3\" iht. NS-EN ISO 17892-11:2019."
+  korndensitetMålt?: Boolean
+}
+
+"Standard som er lagt til grunn for Direct Simple Shear-forsøk: NS-EN ISO 17892-10:2018 eller SN-CEN ISO/TS 17892-10:2004"
+codelist StandardDSSKode {
+  NS_EN_ISO_17892_10_2018
+  SN_CEN_ISO_TS_17892_10_2004
+}
+
+"Drenasje under skjær i Direct Simple Shear-forsøk"
+codelist DrenasjeUnderSkjærKode {
+  KonstantVolumCV
+  KonstantLastCL
+}
+
+"Direct Simple Shear-forsøk"
+feature DirectSimpleShear extends AvansertGeotekniskLabTest {
+  "standard som er benyttet:\nNS-EN ISO 17892-10:2018\nSN-CEN ISO/TS 17892-10:2004"
+  standard?: StandardDSSKode
+
+  "metningsgrad. Enhet: %."
+  metningsgrad?: Prosent
+
+  "aksialspenning etter konsolidering. Enhet: kPa."
+  aksialspenningEtterKonsolidering?: Trykk
+
+  "volumtøyning under konsolidering. Enhet: %."
+  volumtøyningUnderKonsolideringDirectSimpleShear?: Prosent
+
+  "aksialtøyning under konsolidering. Enhet: %."
+  aksialtøyningUnderKonsolidering?: Prosent
+
+  "I DSS simulerer man udrenert tilstand under skjærfasen ved å regulere aksiallasten (øke eller senke) for å holde konstant volum (constant volume, CV). Drenert tilstand simuleres ved å holde konstant last (constant load, CL)."
+  drenasjeUnderSkjær?: DrenasjeUnderSkjærKode
+
+  "ved nei: syklisk forsøk"
+  statiskForsøk: Boolean
+}
+
+"Tidsseriedata for enaksialt trykkforsøk"
+feature EnaksialSeriedata extends AvansertGeotekniskLabTestSeriedata {
+}
+
+"Fasetype i ødometerforsøk"
+codelist FasetypeØdometerKode {
+  Belastning
+  Avlastning
+  Kryp
+}
+
+"Tidsseriedata for ødometerforsøk"
+feature ØdometerSeriedata extends AvansertGeotekniskLabTestSeriedata {
+  "poretrykk. Enhet: kPa."
+  poretrykk?: Poretrykk
+
+  "fasetype"
+  fasetype: FasetypeØdometerKode
+}
+
+"Fasetype i treaksialforsøk"
+codelist FasetypeTreaksialKode {
+  Metning
+  B_sjekk
+  Konsolidering
+  Pre_shearing
+  Skjær
+  Permeabilitet
+}
+
+"Tidsseriedata for treaksialforsøk"
+feature TreaksialSeriedata extends AvansertGeotekniskLabTestSeriedata {
+  "fasetype"
+  fasetype: FasetypeTreaksialKode
+
+  "\"pore pressure at the mid height of the specimen\" iht. NS-EN ISO 17892-9:2018. Enhet: kPa."
+  poretrykkIMidtenAvPrøven: Poretrykk
+
+  "\"back pressure\" iht. NS-EN ISO 17892-9:2018. Enhet: kPa."
+  baktrykk: Trykk
+
+  "\"volumetric strain\" iht. NS-EN ISO 17892-9:2018. Angitt i % av initiell prøvevolum. Vær obs på at dette kan være misvisende under metning. Enhet: %."
+  volumtøyning: Prosent
+
+  "\"membrane correction applied\" iht. NS-EN ISO 17892-9:2018. Skal være hensyntatt i spenninger som rapporteres. Beregnes etter NS-EN ISO 17892-9:2018 7.2.3. Enhet: kPa."
+  membranKorreksjonBrukt?: Trykk
+
+  "\"filter paper correction applied\" iht. NS-EN ISO 17892-9:2018. Skal være hensyntatt i spenninger som rapporteres. Beregnes etter NS-EN ISO 17892-9:2018 7.2.4. Enhet: kPa."
+  filterpapirKorreksjonBrukt?: Trykk
+
+  "\"horizontal total stress at the mid height of the specimen\" iht. NS-EN ISO 17892-9:2018. Tilsvarer radialspenning. Enhet: kPa."
+  horisontalTotalspenning: Trykk
+}
+
+"Tidsseriedata for permeabilitetsforsøk"
+feature PermeabilitetSeriedata extends AvansertGeotekniskLabTestSeriedata {
+  "\"flow rate\" iht. NS-EN ISO 17892-11:2019. Enhet: m/s."
+  strømningshastighet: Hastighet
+
+  "\"coefficient of permeability\" iht. NS-EN ISO 17892-11:2019. Enhet: m/s."
+  permeabilitetsKoeffisient: Hastighet
+
+  "\"hydraulic gradient\" iht. NS-EN ISO 17892-11:2019. Dimensjonsløs."
+  gradient?: Real
+
+  "\"coefficient of permeability corrected to a specific reference temperature\" iht. NS-EN ISO 17892-11:2019. Enhet: m/s."
+  permeabilitetsKoeffisientTemperaturKorrigert?: Hastighet
+
+  "\"void ratio\" iht. NS-EN ISO 17892-11:2019. Dimensjonsløs."
+  poretall?: Real
+
+  "\"inflow volume\" iht. NS-EN ISO 17892-11:2019. Enhet: mm3/s."
+  strømningsvolumInn?: Volumstrøm
+
+  "\"outflow volume\" iht. NS-EN ISO 17892-11:2019. Enhet: mm3/s."
+  strømningsvolumUt?: Volumstrøm
+}
+
+"Fasetype i Direct Simple Shear-forsøk"
+codelist FasetypeKode {
+  Konsolidering
+  Skjær
+}
+
+"Tidsseriedata for Direct Simple Shear-forsøk"
+feature DirectSimpleShearSeriedata extends AvansertGeotekniskLabTestSeriedata {
+  "fasetype"
+  fasetype: FasetypeKode
+
+  "volumtøyning. Angitt i % av initiell prøvevolum. Enhet: %."
+  volumtøyning: Prosent
+
+  "skjærtøyning. Angitt i % av initiell prøvevolum. Enhet: %."
+  skjærtøyning: Prosent
+
+  "horisontal skjærspenning. Enhet: kPa."
+  horisontalSkjærspenning: Trykk
+
+  "poretrykk. Angitt i kPa. Under CV DSS er dette poretrykket \"simulert\" ved å logge endringen i aksialspenning som er nødvendig for å holde konstant volum av prøven."
+  poretrykk: Poretrykk
+
+  "poretall. Dimensjonsløs."
+  poretall: Real
+}

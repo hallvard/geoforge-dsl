@@ -1,0 +1,106 @@
+package no.ngu.nadag.enheter
+
+"lengde. Enhet: m. <engelsk>length. Unit: m.</engelsk>"
+builtin Lengde(base=Real, unit="m")
+
+"lengde som heltall, normalt i centimeter. Enhet: cm. <engelsk>length as an integer, normally in centimetres. Unit: cm.</engelsk>"
+builtin LengdeHeltall(base=Integer, unit="m", scale="c")
+
+"trykk i porevann. Enhet: kPa. <engelsk>pore water pressure. Unit: kPa.</engelsk>"
+builtin Poretrykk(base=Real, unit="Pa", scale="k")
+
+"trykk. Enhet: kPa. <engelsk>pressure. Unit: kPa.</engelsk>"
+builtin Trykk(base=Real, unit="Pa", scale="k")
+
+"skjærfasthet. Enhet: kPa. <engelsk>shear strength. Unit: kPa.</engelsk>"
+builtin Skjærfasthet(base=Real, unit="Pa", scale="k")
+
+"sidefriksjon, friksjonskraft pr. areal av friksjonshylse. Enhet: kPa. <engelsk>sleeve friction, friction force per area of the friction sleeve. Unit: kPa.</engelsk>"
+builtin Sidefriksjon(base=Real, unit="Pa", scale="k")
+
+"spissmotstand, spisskraft pr. tverrsnittsareal av trykksonde. Enhet: MPa. <engelsk>cone resistance, tip force per cross-section area of the probe. Unit: MPa.</engelsk>"
+builtin Spissmotstand(base=Real, unit="Pa", scale="M")
+
+"kraft. Enhet: kN. <engelsk>force. Unit: kN.</engelsk>"
+builtin Kraft(base=Real, unit="N", scale="k")
+
+"kraft ved nedpressing av sonderingsutstyr. Enhet: kN. <engelsk>force applied when pushing sounding equipment. Unit: kN.</engelsk>"
+builtin Nedpressingskraft(base=Real, unit="N", scale="k")
+
+"dreiemoment / vridningsmoment. Enhet: kN·m. <engelsk>torque. Unit: kN·m.</engelsk>"
+builtin Dreiemoment(base=Real, unit="N·m", scale="k")
+
+"andel i prosent. Enhet: %. <engelsk>percentage. Unit: %.</engelsk>"
+builtin Prosent(base=Real, unit="%")
+
+"andel i prosent som heltall. Enhet: %. <engelsk>percentage as an integer. Unit: %.</engelsk>"
+builtin ProsentHeltall(base=Integer, unit="%")
+
+"vinkel i grader. Enhet: °. <engelsk>angle in degrees. Unit: °.</engelsk>"
+builtin Vinkel(base=Real, unit="°")
+
+"vinkel i hele grader. Enhet: °. <engelsk>angle in whole degrees. Unit: °.</engelsk>"
+builtin VinkelHeltall(base=Integer, unit="°")
+
+"temperatur. Enhet: °C. <engelsk>temperature. Unit: °C.</engelsk>"
+builtin Temperatur(base=Real, unit="°C")
+
+"densitet (masse pr. volum). Enhet: kg/m3. <engelsk>density (mass per volume). Unit: kg/m3.</engelsk>"
+builtin Densitet(base=Real, unit="kg/m3")
+
+"masse. Enhet: g. <engelsk>mass. Unit: g.</engelsk>"
+builtin Masse(base=Real, unit="g")
+
+"tyngde (vekt pr. volum). Enhet: kN/m3. <engelsk>unit weight (weight per volume). Unit: kN/m3.</engelsk>"
+builtin Tyngde(base=Real, unit="N/m3", scale="k")
+
+"areal. Enhet: m2. <engelsk>area. Unit: m2.</engelsk>"
+builtin Flateinnhold(base=Real, unit="m2")
+
+"hastighet. Enhet: m/s. <engelsk>velocity. Unit: m/s.</engelsk>"
+builtin Hastighet(base=Real, unit="m/s")
+
+"volumstrøm. Enhet: mm3/s. <engelsk>volume flow rate. Unit: mm3/s.</engelsk>"
+builtin Volumstrøm(base=Real, unit="mm3/s")
+
+"hastighet angitt i meter pr. minutt. Enhet: m/min. <engelsk>velocity in metres per minute. Unit: m/min.</engelsk>"
+builtin HastighetPerMinutt(base=Real, unit="m/min")
+
+"omdreininger pr. minutt. Enhet: omdr/min. <engelsk>revolutions per minute. Unit: omdr/min.</engelsk>"
+builtin Omdreiningshastighet(base=Real, unit="omdr/min")
+
+"antall slag pr. minutt. Enhet: slag/min. <engelsk>blows per minute. Unit: slag/min.</engelsk>"
+builtin Slagfrekvens(base=Real, unit="slag/min")
+
+"antall slag pr. meter. Enhet: slag/m. <engelsk>blows per metre. Unit: slag/m.</engelsk>"
+builtin SlagPerMeter(base=Real, unit="slag/m")
+
+"antall slag pr. 0,2 meter. Enhet: slag/0,2m. <engelsk>blows per 0.2 metre. Unit: slag/0,2m.</engelsk>"
+builtin Rammotstand(base=Real, unit="slag/0,2m")
+
+"vannmengde pr. minutt. Enhet: l/min. <engelsk>water flow per minute. Unit: l/min.</engelsk>"
+builtin Vannføring(base=Real, unit="l/min")
+
+"elektrisk spenning (potensial). Enhet: mV. <engelsk>electric potential. Unit: mV.</engelsk>"
+builtin ElektriskSpenning(base=Real, unit="V", scale="m")
+
+"elektrisk resistivitet. Enhet: Ω·m. <engelsk>electrical resistivity. Unit: Ω·m.</engelsk>"
+builtin Resistivitet(base=Real, unit="Ω·m")
+
+"elektrisk ledningsevne. Enhet: µS/cm. <engelsk>electrical conductivity. Unit: µS/cm.</engelsk>"
+builtin Ledningsevne(base=Real, unit="S/cm", scale="µ")
+
+"turbiditet (uklarhet). Enhet: NTU. <engelsk>turbidity. Unit: NTU.</engelsk>"
+builtin Turbiditet(base=Real, unit="NTU")
+
+"tid i sekunder. Enhet: s. <engelsk>time in seconds. Unit: s.</engelsk>"
+builtin TidSekund(base=Integer, unit="s")
+
+"tid som desimaltall. Enhet: s. <engelsk>time as a real number. Unit: s.</engelsk>"
+builtin Tid(base=Real, unit="s")
+
+"tid i minutter. Enhet: min. <engelsk>time in minutes. Unit: min.</engelsk>"
+builtin TidMinutt(base=Integer, unit="min")
+
+"tid i sekunder pr. meter. Enhet: s/m. <engelsk>time in seconds per metre. Unit: s/m.</engelsk>"
+builtin SekunderPerMeter(base=Integer, unit="s/m")

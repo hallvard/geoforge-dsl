@@ -234,6 +234,19 @@ public class GeoForge {
     public Package(ModelElementInfo info) {
       super(info);
     }
+
+    @JsonCreator
+    public static Package of(
+        @JsonProperty("name") List<String> name,
+        @JsonProperty("description") String description,
+        @JsonProperty("tags") List<Tag> tags,
+        @JsonProperty("types") List<GeoForgeType> types
+    ) {
+      var pkg = new Package(new ModelElementInfo(name, description));
+      pkg.tags().addAll(tags);
+      pkg.types().addAll(types);
+      return pkg;
+    }
   }
 
   public static abstract class GeoForgeType extends ModelElement {
@@ -246,10 +259,16 @@ public class GeoForge {
   public static class Ref<T extends ModelElement> {
   
     private QName qName;
+    private String sourceFile;
     private T element;
 
     public Ref(QName qName) {
+      this(qName, null);
+    }
+
+    public Ref(QName qName, String sourceFile) {
       this.qName = qName;
+      this.sourceFile = sourceFile;
     }
 
     public Ref(String nameString) {
@@ -259,6 +278,16 @@ public class GeoForge {
     @JsonProperty("qName")
     public List<String> qName() {
       return qName.segments();
+    }
+
+    /**
+     * Base filename (no directory) of the .geoforge source declaring the referenced element, e.g.
+     * "nadag-enheter.geoforge"; null when it is declared in the same namespace as this Ref. Its
+     * compiled model is the sibling "<sourceFile>.json".
+     */
+    @JsonProperty("sourceFile")
+    public String sourceFile() {
+      return sourceFile;
     }
 
     public T element() {
@@ -274,9 +303,14 @@ public class GeoForge {
 
     @JsonCreator
     public TypeRef(
-        @JsonProperty("qName") List<String> qName
+        @JsonProperty("qName") List<String> qName,
+        @JsonProperty("sourceFile") String sourceFile
     ) {
-      super(new QName(qName));
+      super(new QName(qName), sourceFile);
+    }
+
+    public TypeRef(List<String> qName) {
+      this(qName, null);
     }
 
     public TypeRef(String nameString) {
@@ -471,9 +505,11 @@ public class GeoForge {
         @JsonProperty("description")
         String description,
         @JsonProperty("tags")
-        List<Tag> tags
+        List<Tag> tags,
+        @JsonProperty("params")
+        List<BuiltinParam> params
     ) {
-      var builtinType = new BuiltinType(new ModelElementInfo(name, description), List.of());
+      var builtinType = new BuiltinType(new ModelElementInfo(name, description), params == null ? List.of() : params);
       builtinType.tags().addAll(tags);
       return builtinType;
     }
@@ -485,11 +521,23 @@ public class GeoForge {
   }
 
   public record BuiltinParam(String name, SimpleValue value) {
+
+    /** A parameter is a name with an optional (string, number or boolean) value. */
+    @JsonCreator
+    public static BuiltinParam of(
+        @JsonProperty("name") String name,
+        @JsonProperty("value") Object value
+    ) {
+      return new BuiltinParam(name, value == null ? null : SimpleValue.of(value));
+    }
   }
 
   public static class CodeListType extends GeoForgeType {
 
     private final List<CodeListItem> items;
+    /** Set when the values come from an external register rather than being enumerated in `items`. */
+    private String sourceUrl;
+    private Boolean asDictionary;
 
     public CodeListType(ModelElementInfo info, List<CodeListItem> items) {
       super(info);
@@ -505,11 +553,25 @@ public class GeoForge {
         @JsonProperty("name") List<String> name,
         @JsonProperty("description") String description,
         @JsonProperty("tags") List<Tag> tags,
-        @JsonProperty("items") List<CodeListItem> items
+        @JsonProperty("items") List<CodeListItem> items,
+        @JsonProperty("sourceUrl") String sourceUrl,
+        @JsonProperty("asDictionary") Boolean asDictionary
     ) {
-      var enumType = new CodeListType(new ModelElementInfo(name, description), items);
+      var enumType = new CodeListType(new ModelElementInfo(name, description), items == null ? List.of() : items);
       enumType.tags().addAll(tags);
+      enumType.sourceUrl = sourceUrl;
+      enumType.asDictionary = asDictionary;
       return enumType;
+    }
+
+    @JsonProperty("sourceUrl")
+    public String sourceUrl() {
+      return sourceUrl;
+    }
+
+    @JsonProperty("asDictionary")
+    public Boolean asDictionary() {
+      return asDictionary;
     }
 
     @JsonProperty("items")

@@ -1,6 +1,7 @@
 model no.ngu.nadag
 
-import geoforge.lib
+import no.ngu.nadag.builtins
+import no.ngu.nadag.enheter
 import no.ngu.nadag.datatyper
 import no.ngu.nadag.abstrakte_featurtyper
 import no.ngu.nadag.generelle_typer
@@ -16,12 +17,12 @@ import no.ngu.nadag.kodelister
     absoluttverdi?: Boolean $alias="absolutValues"
   "tidspunktet måleren ble installert<engelsk>time of installation for the settlement gauge</engelsk>"
     installasjonTidspunkt?: DateTime
-  "dybdemåleren er installert i og det punkt der setningen måles (z-nivå installasjon) [m] <engelsk>depth of the settlement gauge where settlements are recorded (z-level installation)</engelsk>"
-    installasjonNivå?: Real
+  "dybdemåleren er installert i og det punkt der setningen måles (z-nivå installasjon) <engelsk>depth of the settlement gauge where settlements are recorded (z-level installation)</engelsk>"
+    installasjonNivå?: Lengde
   "type setningsmåler (setningsplate, setningsbolt, slange)<engelsk>type of settlement gauge (settlement plate, bolt, settlement hose)</engelsk>"
     målertype?: CharacterString
-  "registrering av referansepunkt for setningsmåling (z-nivå måling). Kan avvike fra installasjonsnivå [m] <engelsk>recording of reference level for settlements (z-level measurements). My deviate from installation level</engelsk>"
-    målepunkt?: Real $alias="measuringPoint"
+  "registrering av referansepunkt for setningsmåling (z-nivå måling). Kan avvike fra installasjonsnivå <engelsk>recording of reference level for settlements (z-level measurements). My deviate from installation level</engelsk>"
+    målepunkt?: Lengde $alias="measuringPoint"
   harOvervåkningObservasjon*: DeformasjonOvervåkningData
   harSetningObservasjon*: DeformasjonMåleData
 }
@@ -61,8 +62,8 @@ import no.ngu.nadag.kodelister
   feature GeotekniskBorehull $alias="GeotechnicalBorehole" extends GeovitenskapligBorehull {
   "Nummer på borehull benyttet i den geotekniske undersøkelsen"
     boreNr?: CharacterString $alias="boreholeNr"
-  "Terrenghøyde ved start borehull [m]"
-    høyde?: Real
+  "Terrenghøyde ved start borehull"
+    høyde?: Lengde
   "Referansesystem for høydeangivelse, som EPSG-kode."
     høydeReferanse?: NADAG_Høyderef
   "Når objektet ble opprettet i database (Nadag)"
@@ -75,16 +76,16 @@ import no.ngu.nadag.kodelister
     opprinneligGeotekniskUndersID?: CharacterString $alias="originalGeotechnicalInvestigationID"
   "referanse til opphavsmaterialet, kildematerialet, organisasjons/publiseringskilde"
     opphav?: CharacterString
-  "Lengste boret lengde for borehullsundersøkelsene i dette borhullet [m]"
-    maksBoretLengde?: Real
+  "Lengste boret lengde for borehullsundersøkelsene i dette borhullet"
+    maksBoretLengde?: Lengde
   child harUndersøkelse*: GeotekniskBorehullUnders
   parent undersOmr*: GeotekniskUnders
 }
 
 "geografisk punkt hvor det er utført feltforsøk, prøvetaking, måling av poretrykk osv. med tilhørende observasjoner <engelsk>geographical location where field tests, sampling, pore pressure measurements etc. with corresponding observations have been carried out</engelsk>"
   feature GeotekniskBorehullUnders $alias="GeotechnicalBoreholeInvestigation" extends GeovitenskapligBorehullUndersøkelse {
-  "Terrenghøyde ved start borehullsundersøkelse [m]"
-    høyde?: Real
+  "Terrenghøyde ved start borehullsundersøkelse"
+    høyde?: Lengde
   "Referansesystem for høydeangivelse, som EPSG-kode."
     høydeReferanse?: NADAG_Høyderef
   "Nummer på borehullundersøkelse benyttet i den geotekniske undersøkelsen"
@@ -95,18 +96,18 @@ import no.ngu.nadag.kodelister
     opprettetDato: DateTime
   "Metoder benyttet ved geotekniske borehullundersøkelser"
     geotekniskMetode: GeotekniskMetodeKode
-  "dybde [m] fra terrengoverflaten til det nivå i grunnen der alle porene i jorden er mettet med vann og poretrykket begynner å stige <engelsk>depth [m] from the terrain surface to the level in the ground where all voids are saturated with water, and where the pore pressure starts to increase</engelsk>"
-    dybdeGrunnvannstand?: Real $alias="groundWaterDept, groundWaterLevel"
-  "diameter [mm] av forboret hull i en borhullundersøkelse <engelsk>diameter (mm) of a predrilled hole in a borehole investigation</engelsk>"
-    forboretDiameter?: Real $alias="preBoringDiameter"
-  "Lengde[m] av forboret hull i en borhullundersøkelse <engelsk>Length[m] of a predrilled borehole in a borehole investigation<engelsk>"
-    forboretLengde?: Real $alias="preBoringLength"
+  "dybde fra terrengoverflaten til det nivå i grunnen der alle porene i jorden er mettet med vann og poretrykket begynner å stige <engelsk>depth from the terrain surface to the level in the ground where all voids are saturated with water, and where the pore pressure starts to increase</engelsk>"
+    dybdeGrunnvannstand?: Lengde $alias="groundWaterDept, groundWaterLevel"
+  "diameter av forboret hull i en borhullundersøkelse <engelsk>diameter (mm) of a predrilled hole in a borehole investigation</engelsk>"
+    forboretDiameter?: Lengde $scale="m" $alias="preBoringDiameter"
+  "Lengde av forboret hull i en borhullundersøkelse <engelsk>Length of a predrilled borehole in a borehole investigation<engelsk>"
+    forboretLengde?: Lengde $alias="preBoringLength"
   "metode brukt til boring uten registrering av data<engelsk>pre boring method</engelsk>"
     forboringMetode?: CharacterString $alias="preBoringmethod"
   "tosifret tall som benyttes for å angi årsak til avslutning av borehullundersøkelse<engelsk>code used to explain the reason for termination of a borehole investigation<engelsk>"
     stoppKode?: GeotekniskStoppkode $alias="terminationCode"
-  "startlengde[m] for hvor forboring startet i en borhullundersøkelse <engelsk>start depth[m] where the predrilling in the  borehole investigation started<engelsk>"
-    forboretStartLengde?: Real $alias="preBoringStartLength"
+  "startlengde for hvor forboring startet i en borhullundersøkelse <engelsk>start depth where the predrilling in the  borehole investigation started<engelsk>"
+    forboretStartLengde?: Lengde $alias="preBoringStartLength"
   child metode*: Geotekniskmetode
   parent undersPkt?: GeotekniskBorehull
 }
@@ -158,10 +159,10 @@ import no.ngu.nadag.kodelister
   feltundersType?: FeltUndersTypeKode
   "Metoder benyttet for tolkning av geotekniske feltundersøkelser"
     tolkningMetode?: TolkningMetodeKode
-  "Høyde på observert fjell [m]"
-    høydeFjell?: Real
-  "Terrenghøyde ved start feltundersøkelse [m]"
-    høyde?: Real
+  "Høyde på observert fjell"
+    høydeFjell?: Lengde
+  "Terrenghøyde ved start feltundersøkelse"
+    høyde?: Lengde
   "Referansesystem for høydeangivelse, som EPSG-kode."
     høydeReferanse?: NADAG_Høyderef
   "Nummer på feltundersøkelse benyttet i den geotekniske undersøkelsen"
@@ -213,8 +214,8 @@ import no.ngu.nadag.kodelister
     eksternIdentifikasjon?: EksternIdentifikasjon
   "objektets utstrekning gitt i x.y,z."
     geometry posisjon: Punkt
-  "Laghøyde for tolkning [m]"
-    høyde?: Real
+  "Laghøyde for tolkning"
+    høyde?: Lengde
   "referansesystem for høydeangivelse, som EPSG-kode."
     høydeReferanse?: NADAG_Høyderef
   parent tilhørerTolketPunkt?: GeotekniskTolketPunkt
@@ -232,8 +233,8 @@ import no.ngu.nadag.kodelister
     navn?: CharacterString
   "objektets utstrekning gitt i x.y,z."
     geometry posisjon: Punkt
-  "Terrenghøyde overflate for punkt med tolkning(/er)[m]"
-    høyde: Real
+  "Terrenghøyde overflate for punkt med tolkning(/er)"
+    høyde: Lengde
   "Referansesystem for høydeangivelse, som EPSG-kode."
     høydeReferanse: NADAG_Høyderef
   "kartmålestokk registreringene/ datene er hentet fra/ registrert på\r\n\r\nEksempel: 1:50 000 = 50000."
@@ -277,18 +278,18 @@ import no.ngu.nadag.kodelister
   feature GrunnvannMåling $alias="GroundWaterMeasurement" extends GeotekniskInsituTest {
   "indikerer varighet av måleperiode ved langtidsmåling\r\n<engelsk>indicates duration of the test period in long-term measurements</engelsk>"
     erLangtidsobservasjon: Boolean $alias="isLongTimeObservation"
-  "dybde til midten av filteret i forhold til rørTopp [m]\r\n<engelsk> depth to center of filter in relation to height at top of pipe [m] </engelsk>"
-    filterDyp?: Real $alias="filterLength"
-  "lengde av filter i målerør [m] <engelsk>length of the filter in measurement tube</engelsk>"
-    filterLengde?: Real $alias="filterLength"
+  "dybde til midten av filteret i forhold til rørTopp\r\n<engelsk> depth to center of filter in relation to height at top of pipe </engelsk>"
+    filterDyp?: Lengde $alias="filterLength"
+  "lengde av filter i målerør <engelsk>length of the filter in measurement tube</engelsk>"
+    filterLengde?: Lengde $alias="filterLength"
   "type filter i målerør<engelsk>type of filter in measurement tube</engelsk>"
     filterType?: CharacterString $alias="filterType"
   "type og størrelse av grunnvannsreservoir<engelsk>\r\ntype and size of groundwater reservoir</engelsk>"
     grunnvannAkvifer?: AkviferType $alias="groundWaterAquifer"
-  "nivå (høyde) for bunn av målerør [m] <engelsk>level (height) for the base of the measurement tube</engelsk>"
-    rørBunn?: Real $alias="bottomOfTube"
-  "nivå (høyde) for topp av målerør [m] <engelsk>level (height) for the top of the measurement tube</engelsk>"
-    rørTopp?: Real $alias="topOfTube"
+  "nivå (høyde) for bunn av målerør <engelsk>level (height) for the base of the measurement tube</engelsk>"
+    rørBunn?: Lengde $alias="bottomOfTube"
+  "nivå (høyde) for topp av målerør <engelsk>level (height) for the top of the measurement tube</engelsk>"
+    rørTopp?: Lengde $alias="topOfTube"
   "type målerør for utførelse av hydraulisk måling<engelsk>\r\ntype of measurement tube for performance of groundwater measurements</engelsk>"
     rørType?: CharacterString $alias="pipeType"
   grunnvannObservasjon*: GrunnvannData
@@ -297,10 +298,10 @@ import no.ngu.nadag.kodelister
 
 "måling av vannstrømning, vannhastighetsbestemmelse og hydraulisk splitting i felt <engelsk>measurement of hydraulic tests (i.e. water flow, pulse tests and hydraulic fracturing tests) in the field</engelsk>"
   feature HydrauliskTest $alias="HydraulicTest" extends GeotekniskInsituTest {
-  "nivå (høyde) for bunn av målerør [m] <engelsk>level (height) for the base of the measurement tube</engelsk>"
-    rørBunn?: Real $alias="bottomOfTube"
-  "nivå (høyde) for topp av målerør [m] <engelsk>level (height) for the top of the measurement tube</engelsk>"
-    rørTopp?: Real $alias="topOfTube"
+  "nivå (høyde) for bunn av målerør <engelsk>level (height) for the base of the measurement tube</engelsk>"
+    rørBunn?: Lengde $alias="bottomOfTube"
+  "nivå (høyde) for topp av målerør <engelsk>level (height) for the top of the measurement tube</engelsk>"
+    rørTopp?: Lengde $alias="topOfTube"
   "type målerør for utførelse av hydraulisk måling<engelsk>type of measurement tube for hydraulic measurements</engelsk>"
     rørType?: CharacterString $alias="pipeType"
   hydrauliskObservasjon*: HydrauliskeData
@@ -325,12 +326,12 @@ import no.ngu.nadag.kodelister
 
 "kombinasjon av boremetodene totalsondering og fjellkontrollboring som gjør det mulig å bore både i løsmasse og berg<engelsk>combination of the boring methods rotary pressure sounding and rock control boring which enables drilling in both soils and rock.</engelsk>"
   feature KombinasjonSondering $alias="CombinationSounding" extends GeotekniskSondering {
-  "boret dybde til bergoverflaten [m] <engelsk>drilled depth to the rock surface</engelsk>"
-    boretLengdeIBerg?: Real $alias="drillDepthRock"
+  "boret dybde til bergoverflaten <engelsk>drilled depth to the rock surface</engelsk>"
+    boretLengdeIBerg?: Lengde $alias="drillDepthRock"
   "dybde til bergoverflaten som ikke er målt men basert på tolkning [m] <engelsk>depth to the rock surface based on interpretation and not measurements</engelsk>"
     boretLengdeTilBerg?: BorlengdeTilBerg
-  "maksimal nedpressingskraft registrert på overflaten [kN] <engelsk>maximum penetration force recorded on the surface</engelsk>"
-    maksLast?: Real $alias="maxLoad"
+  "maksimal nedpressingskraft registrert på overflaten <engelsk>maximum penetration force recorded on the surface</engelsk>"
+    maksLast?: Nedpressingskraft $alias="maxLoad"
   kombinasjonSonderingObservasjon*: KombinasjonSonderingData
 }
 
@@ -346,8 +347,8 @@ import no.ngu.nadag.kodelister
   feature Platebelastning $alias="Plate-bearing test" extends GeotekniskInsituTest {
   "antall belastningstrinn i en målesekvens<engelsk>number of load steps in a test sequence</engelsk>"
     lasttrinnAntall?: Integer
-  "areal av skruplate for fordeling av tilleggslast [m2]<engelsk>area of screw plate for distribution of additional load</engelsk>"
-    arealPlate?: Real
+  "areal av skruplate for fordeling av tilleggslast<engelsk>area of screw plate for distribution of additional load</engelsk>"
+    arealPlate?: Flateinnhold
   platebelastningObservasjon*: PlatebelastningData
 }
 
@@ -355,20 +356,20 @@ import no.ngu.nadag.kodelister
   feature PoretrykkMåling $alias="PorePressureSounding" extends GeotekniskInsituTest {
   "tidspunktet poretrykksmåleren ble installert<engelsk>time of installation of the pore pressure device</engelsk>"
     installasjonTidspunkt?: DateTime
-  "lengde på  filter i poretrykksmåler [m]<engelsk>length of filter in the pore pressure device</engelsk>"
-    filterLengde?: Real $alias="filterLength"
-  "kotenivå for spiss av poretrykksmåler [m]<engelsk>elevation for the tip of the pore pressure device</engelsk>"
-    koteSpiss?: Real $alias="depthPointFilter"
+  "lengde på  filter i poretrykksmåler<engelsk>length of filter in the pore pressure device</engelsk>"
+    filterLengde?: Lengde $alias="filterLength"
+  "kotenivå for spiss av poretrykksmåler<engelsk>elevation for the tip of the pore pressure device</engelsk>"
+    koteSpiss?: Lengde $alias="depthPointFilter"
   "type filter i poretrykksmåler<engelsk>type of filter in the pore pressure device</engelsk>"
     filterType?: CharacterString $alias="filterType"
-  "høyde z-verdi ved filterets topp i forhold til vertikal referanse[m]\r\n\r\n<engelsk>\r\nheight Z-level at the top of filter in relation to vertical reference  (m)  </engelsk>"
-    rørToppFilter?: Real $alias="topOfTube"
-  "høyde z-verdi ved slangens topp i forhold til vertikal referanse [m] \r\n\r\n<engelsk>\r\nheight Z-level at the top of tube in relation to vertical reference (m)  </engelsk>"
-    rørToppSlange?: Real
-  "høyde z-verdi ved rørets topp i forhold til vertikal referanse [m] \r\n\r\n<engelsk>\r\nheight Z-level at the top of pipe in relation to vertical reference (m) </engelsk>"
-    rørTopp?: Real $alias="topOfTube"
-  "høyde z-verdi ved rørets bunn i forhold til vertikal referanse [m]\r\n\r\n<engelsk>\r\nheight Z-level at the bottom of pipe in relation to vertical reference  (m) </engelsk>"
-    rørBunn?: Real $alias="bottomOfTube"
+  "høyde z-verdi ved filterets topp i forhold til vertikal referanse\r\n\r\n<engelsk>\r\nheight Z-level at the top of filter in relation to vertical reference  (m)  </engelsk>"
+    rørToppFilter?: Lengde $alias="topOfTube"
+  "høyde z-verdi ved slangens topp i forhold til vertikal referanse \r\n\r\n<engelsk>\r\nheight Z-level at the top of tube in relation to vertical reference (m)  </engelsk>"
+    rørToppSlange?: Lengde
+  "høyde z-verdi ved rørets topp i forhold til vertikal referanse \r\n\r\n<engelsk>\r\nheight Z-level at the top of pipe in relation to vertical reference (m) </engelsk>"
+    rørTopp?: Lengde $alias="topOfTube"
+  "høyde z-verdi ved rørets bunn i forhold til vertikal referanse\r\n\r\n<engelsk>\r\nheight Z-level at the bottom of pipe in relation to vertical reference  (m) </engelsk>"
+    rørBunn?: Lengde $alias="bottomOfTube"
   "identifikasjon av poretrykksmåler/måleapparat<engelsk>identification of the pore pressure device/measuring unit</engelsk>"
     målerspissNummer?: CharacterString $alias="measurePointNumber"
   "kategori poretrykksmåler (åpen, hydraulisk, elektrisk<engelsk>cathegory of the pore pressure device (open, hydraulic, electrical</engelsk>"
@@ -392,8 +393,8 @@ import no.ngu.nadag.kodelister
 
 "sonderingstype som brukes for å bestemme lagdeling i løsmasser og dybde til fast grunn, og utføres med en konstant nedpressingshastighet og rotasjonshatighet.<engelsk>sounding method used for identification of soil stratification and depth to firm layers, performed with constant penetration and rotation rate</engelsk>"
   feature StatiskSondering $alias="StaticSounding" extends GeotekniskSondering {
-  "dybde for angivelse av telefront ved sondering i frosset jord [m] <engelsk>depth to frost front for sounding in frozen soils </engelsk>"
-    telenivå?: Real $alias="groundFrostDepth"
+  "dybde for angivelse av telefront ved sondering i frosset jord <engelsk>depth to frost front for sounding in frozen soils </engelsk>"
+    telenivå?: Lengde $alias="groundFrostDepth"
   statiskSonderingObservasjon*: StatiskSonderingData
 }
 
@@ -409,14 +410,14 @@ import no.ngu.nadag.kodelister
     cptKorreksjonsFaktor?: Real $alias="initialFrictionalResistance (?)"
   "type filter for måling av poretrykk (porøst filter, ferdigmettet, spaltefilter)<engelsk>type of filter for measurement of pore pressure (porous filter, pre-saturated filter, slot filter)</engelsk>"
     filterType?: CharacterString $alias="filterType"
-  "referanseverdi for spissmotstand ved start av måling (eksempel ved start dissipasjonstest) [MPa] <engelsk>reference value cone resistance at the start of the test (e.g. at the start of a dissipation test)</engelsk>"
-    initiellSpissmotstand?: Real $alias="initialPointPressure"
+  "referanseverdi for spissmotstand ved start av måling (eksempel ved start dissipasjonstest) <engelsk>reference value cone resistance at the start of the test (e.g. at the start of a dissipation test)</engelsk>"
+    initiellSpissmotstand?: Spissmotstand $alias="initialPointPressure"
   "medium som benyttes for metting av målesystem for poretrykk<engelsk>medium used for saturation of measuring system for pore pressure</engelsk>"
     metningsMedium?: CharacterString $alias="saturationMedium"
   "kapasitet for anvendt nedpressingsutstyr [kN] <engelsk>capacity for applied thrust machine</engelsk>"
     nedpressingsKapasitet?: NedpressingsKapasitet
-  "nedpressingshastighet ved penetrasjon av trykksonderingsstenger (standard er 20 mm/s ± 5 mm/s) [mm/s] <engelsk>rate of penetration for rod system (standard is 20 mm/s ± 5 mm/s)</engelsk>"
-    nedpressningsHastighet?: Real $alias="rateOfPenetration"
+  "nedpressingshastighet ved penetrasjon av trykksonderingsstenger (standard er 20 mm/s ± 5 mm/s) <engelsk>rate of penetration for rod system (standard is 20 mm/s ± 5 mm/s)</engelsk>"
+    nedpressningsHastighet?: Hastighet $scale="m" $alias="rateOfPenetration"
   "korreksjon for registrert nullpunktsavvik før og etter sondering <engelsk>correction for recorded zero load drift before and after sounding</engelsk>"
     nullpunktsKorreksjon?: Real $alias="initialPorePressure, zeroPointCorrection,"
   "korreksjonsfaktor for bruk av friksjonsreduksjonsring <engelsk>correction factor for use of friction reducer</engelsk>"
@@ -433,10 +434,10 @@ import no.ngu.nadag.kodelister
     spissKorreksjonFaktor?: Real $alias="pointAreaFactor"
   "type trykksonde, avhengig av størrelse og instrumentering<engelsk>type of probe, depending on size and instrumentation</engelsk>"
     spissType?: CharacterString $alias="pointType"
-  "<engelsk>Gets or sets the atmospheric pressure correction [MPa].\r\n@value The atmospheric pressure correction.</engelsk>"
-    atmosferiskTrykkKorreksjon?: Real $alias="AtmosphericPressureCorrection"
-  "<engelsk>Gets or sets the sleeve distance correction [m].\r\n@value The sleeve distance correction.</engelsk>"
-    hylseRadieKorreksjon?: Real $alias="sleeveDistanceCorrection"
+  "<engelsk>Gets or sets the atmospheric pressure correction.\r\n@value The atmospheric pressure correction.</engelsk>"
+    atmosferiskTrykkKorreksjon?: Trykk $scale="M" $alias="AtmosphericPressureCorrection"
+  "<engelsk>Gets or sets the sleeve distance correction.\r\n@value The sleeve distance correction.</engelsk>"
+    hylseRadieKorreksjon?: Lengde $alias="sleeveDistanceCorrection"
   inSituPoretrykkObservasjon*: PoretrykkDataInsitu
   trykksonderingObservasjon*: TrykksonderingData
   dissipasjonObservasjon*: DissipasjonData
@@ -452,10 +453,10 @@ import no.ngu.nadag.kodelister
   feature Vingeboring $alias="VaneTest" extends GeotekniskInsituTest {
   "vannstand i borehull etter vingeboring i felt<engelsk>water level in a borehole after vane testing</engelsk>"
     vannstandIBorehull?: Real $alias="waterLevelBoreHole"
-  "diameter for vingekors [mm] <engelsk>diameter of the vane<engelsk>"
-    vingeDiameter?: Real $alias="vaneDiameter"
-  "høyde for vingekors [mm] <engelsk>height of the vane</engelsk>"
-    vingeHøyde?: Real $alias="vaneHight"
+  "diameter for vingekors <engelsk>diameter of the vane<engelsk>"
+    vingeDiameter?: Lengde $scale="m" $alias="vaneDiameter"
+  "høyde for vingekors <engelsk>height of the vane</engelsk>"
+    vingeHøyde?: Lengde $scale="m" $alias="vaneHight"
   "identifikasjon for anvendt vingeborutstyr<engelsk>identification of applied vane test equipment</engelsk>"
     vingeIdentitet?: CharacterString $alias="vaneIdentity"
   vingeboringObservasjon*: VingeboringData

@@ -22,6 +22,9 @@
         "jsonValidation": [{
             "fileMatch": "*.puml-options.json",
             "url": "./schemas/puml-options.schema.json"
+        }, {
+            "fileMatch": "java-options.json",
+            "url": "./schemas/java-options.schema.json"
         }],
         "languages": [{
             "id": "geoforge",

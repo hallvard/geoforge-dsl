@@ -40,15 +40,17 @@
           "name": [
             "fraBorlengde"
           ],
-          "description": "lengde målt fra toppen av kurven/linja som beskriver borehullforløpet [m] <engelsk>distance measured from the top of  the curve describing the borehole geometry</engelsk>",
+          "description": "lengde målt fra toppen av kurven/linja som beskriver borehullforløpet <engelsk>distance measured from the top of  the curve describing the borehole geometry</engelsk>",
           "tags": [],
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
-              "Real"
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Lengde"
             ],
-            "sourceFile": "nadag-builtins.geoforge"
+            "sourceFile": "nadag-enheter.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -60,15 +62,17 @@
           "name": [
             "tilBorlengde"
           ],
-          "description": "lengde målt fra toppen av kurven/linja som beskriver borehullforløpet [m] <engelsk>distance measured from the top of  the curve describing the borehole geometry</engelsk>",
+          "description": "lengde målt fra toppen av kurven/linja som beskriver borehullforløpet <engelsk>distance measured from the top of  the curve describing the borehole geometry</engelsk>",
           "tags": [],
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
-              "Real"
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Lengde"
             ],
-            "sourceFile": "nadag-builtins.geoforge"
+            "sourceFile": "nadag-enheter.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -89,8 +93,10 @@
           ],
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
               "DateTime"
             ],
             "sourceFile": "nadag-builtins.geoforge"
@@ -114,8 +120,10 @@
           ],
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
               "DateTime"
             ],
             "sourceFile": "nadag-builtins.geoforge"
@@ -150,11 +158,13 @@
           "kind": "id",
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
+              "no",
+              "ngu",
+              "nadag",
+              "generelle_typer",
               "Identifikasjon"
             ],
-            "sourceFile": "lib.geoforge"
+            "sourceFile": "nadag-generelle-typer.geoforge"
           },
           "multiplicity": {
             "lower": 1,
@@ -253,8 +263,10 @@
           ],
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
               "CharacterString"
             ],
             "sourceFile": "nadag-builtins.geoforge"
@@ -273,8 +285,10 @@
           "tags": [],
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
               "Real"
             ],
             "sourceFile": "nadag-builtins.geoforge"
@@ -298,8 +312,10 @@
           ],
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
               "Real"
             ],
             "sourceFile": "nadag-builtins.geoforge"
@@ -323,8 +339,10 @@
           ],
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
               "Real"
             ],
             "sourceFile": "nadag-builtins.geoforge"
@@ -370,8 +388,10 @@
           ],
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
               "Real"
             ],
             "sourceFile": "nadag-builtins.geoforge"
@@ -395,8 +415,10 @@
           ],
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
               "Real"
             ],
             "sourceFile": "nadag-builtins.geoforge"
@@ -415,8 +437,10 @@
           "tags": [],
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
               "CharacterString"
             ],
             "sourceFile": "nadag-builtins.geoforge"
@@ -440,8 +464,10 @@
           ],
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
               "CharacterString"
             ],
             "sourceFile": "nadag-builtins.geoforge"
@@ -456,15 +482,17 @@
           "name": [
             "høyde"
           ],
-          "description": "Høyde for observasjon ved start observasjon [m]",
+          "description": "Høyde for observasjon ved start observasjon",
           "tags": [],
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
-              "Real"
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Lengde"
             ],
-            "sourceFile": "nadag-builtins.geoforge"
+            "sourceFile": "nadag-enheter.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -507,8 +535,10 @@
           ],
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
               "CharacterString"
             ],
             "sourceFile": "nadag-builtins.geoforge"
@@ -549,8 +579,10 @@
           "tags": [],
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
               "DateTime"
             ],
             "sourceFile": "nadag-builtins.geoforge"
@@ -565,7 +597,7 @@
           "name": [
             "dybdeGrunnvannstand"
           ],
-          "description": "dybde [m] fra terrengoverflaten til det nivå i grunnen der alle porene i jorden er mettet med vann og poretrykket begynner å stige <engelsk>depth [m] from the terrain surface to the level in the ground where all voids are saturated with water, and where the pore pressure starts to increase</engelsk>",
+          "description": "dybde fra terrengoverflaten til det nivå i grunnen der alle porene i jorden er mettet med vann og poretrykket begynner å stige <engelsk>depth from the terrain surface to the level in the ground where all voids are saturated with water, and where the pore pressure starts to increase</engelsk>",
           "tags": [
             {
               "name": "alias",
@@ -574,11 +606,13 @@
           ],
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
-              "Real"
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Lengde"
             ],
-            "sourceFile": "nadag-builtins.geoforge"
+            "sourceFile": "nadag-enheter.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -590,8 +624,12 @@
           "name": [
             "forboretDiameter"
           ],
-          "description": "diameter [mm] av forboret hull i en borhullundersøkelse <engelsk>diameter (mm)     of a predrilled hole in a borehole investigation</engelsk>",
+          "description": "diameter av forboret hull i en borhullundersøkelse <engelsk>diameter (mm)     of a predrilled hole in a borehole investigation</engelsk>",
           "tags": [
+            {
+              "name": "scale",
+              "value": "m"
+            },
             {
               "name": "alias",
               "value": "preBoringDiameter"
@@ -599,11 +637,13 @@
           ],
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
-              "Real"
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Lengde"
             ],
-            "sourceFile": "nadag-builtins.geoforge"
+            "sourceFile": "nadag-enheter.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -615,7 +655,7 @@
           "name": [
             "forboretLengde"
           ],
-          "description": "Lengde[m] av forboret hull i en borhullundersøkelse <engelsk>Length[m] of a predrilled borehole in a borehole investigation<engelsk>",
+          "description": "Lengde av forboret hull i en borhullundersøkelse <engelsk>Length of a predrilled borehole in a borehole investigation<engelsk>",
           "tags": [
             {
               "name": "alias",
@@ -624,11 +664,13 @@
           ],
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
-              "Real"
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Lengde"
             ],
-            "sourceFile": "nadag-builtins.geoforge"
+            "sourceFile": "nadag-enheter.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -649,8 +691,10 @@
           ],
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
               "CharacterString"
             ],
             "sourceFile": "nadag-builtins.geoforge"
@@ -692,7 +736,7 @@
           "name": [
             "forboretStartLengde"
           ],
-          "description": "startlengde[m] for hvor forboring startet i en borhullundersøkelse <engelsk>start depth[m] where the predrilling in the  borehole investigation started<engelsk>",
+          "description": "startlengde for hvor forboring startet i en borhullundersøkelse <engelsk>start depth where the predrilling in the  borehole investigation started<engelsk>",
           "tags": [
             {
               "name": "alias",
@@ -701,11 +745,13 @@
           ],
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
-              "Real"
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Lengde"
             ],
-            "sourceFile": "nadag-builtins.geoforge"
+            "sourceFile": "nadag-enheter.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -751,8 +797,10 @@
           "kind": "geometry",
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
               "Punkt"
             ],
             "sourceFile": "nadag-builtins.geoforge"
@@ -771,8 +819,10 @@
           "tags": [],
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
               "DateTime"
             ],
             "sourceFile": "nadag-builtins.geoforge"
@@ -791,8 +841,10 @@
           "tags": [],
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
               "DateTime"
             ],
             "sourceFile": "nadag-builtins.geoforge"
@@ -811,8 +863,10 @@
           "tags": [],
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
               "CharacterString"
             ],
             "sourceFile": "nadag-builtins.geoforge"
@@ -831,8 +885,10 @@
           "tags": [],
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
               "CharacterString"
             ],
             "sourceFile": "nadag-builtins.geoforge"
@@ -866,8 +922,10 @@
           "tags": [],
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
               "DateTime"
             ],
             "sourceFile": "nadag-builtins.geoforge"
@@ -886,8 +944,10 @@
           "tags": [],
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
               "Integer"
             ],
             "sourceFile": "nadag-builtins.geoforge"
@@ -907,11 +967,13 @@
           "kind": "id",
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
+              "no",
+              "ngu",
+              "nadag",
+              "generelle_typer",
               "Identifikasjon"
             ],
-            "sourceFile": "lib.geoforge"
+            "sourceFile": "nadag-generelle-typer.geoforge"
           },
           "multiplicity": {
             "lower": 1,
@@ -949,8 +1011,10 @@
           "tags": [],
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
               "DateTime"
             ],
             "sourceFile": "nadag-builtins.geoforge"
@@ -994,15 +1058,17 @@
           "name": [
             "fraBorlengde"
           ],
-          "description": "lengde målt fra toppen av kurven/linja som beskriver borehullforløpet [m] <engelsk>distance measured from the top of  the curve describing the borehole geometry</engelsk>",
+          "description": "lengde målt fra toppen av kurven/linja som beskriver borehullforløpet <engelsk>distance measured from the top of  the curve describing the borehole geometry</engelsk>",
           "tags": [],
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
-              "Real"
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Lengde"
             ],
-            "sourceFile": "nadag-builtins.geoforge"
+            "sourceFile": "nadag-enheter.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -1014,15 +1080,17 @@
           "name": [
             "tilBorlengde"
           ],
-          "description": "lengde målt fra toppen av kurven/linja som beskriver borehullforløpet [m] <engelsk>distance measured from the top of  the curve describing the borehole geometry</engelsk>",
+          "description": "lengde målt fra toppen av kurven/linja som beskriver borehullforløpet <engelsk>distance measured from the top of  the curve describing the borehole geometry</engelsk>",
           "tags": [],
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
-              "Real"
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Lengde"
             ],
-            "sourceFile": "nadag-builtins.geoforge"
+            "sourceFile": "nadag-enheter.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -1056,15 +1124,17 @@
           "name": [
             "densitetPrøvetaking"
           ],
-          "description": "vekt pr. volumenhet [kg/m3] <engelsk>weight by unit of space (kg/m3)</engelsk>",
+          "description": "vekt pr. volumenhet <engelsk>weight by unit of space (kg/m3)</engelsk>",
           "tags": [],
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
-              "Real"
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Densitet"
             ],
-            "sourceFile": "nadag-builtins.geoforge"
+            "sourceFile": "nadag-enheter.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -1080,8 +1150,10 @@
           "tags": [],
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
               "CharacterString"
             ],
             "sourceFile": "nadag-builtins.geoforge"
@@ -1125,15 +1197,17 @@
           "name": [
             "fraBorlengde"
           ],
-          "description": "lengde målt fra toppen av kurven/linja som beskriver borehullforløpet [m] <engelsk>distance measured from the top of  the curve describing the borehole geometry</engelsk>",
+          "description": "lengde målt fra toppen av kurven/linja som beskriver borehullforløpet <engelsk>distance measured from the top of  the curve describing the borehole geometry</engelsk>",
           "tags": [],
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
-              "Real"
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Lengde"
             ],
-            "sourceFile": "nadag-builtins.geoforge"
+            "sourceFile": "nadag-enheter.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -1145,15 +1219,17 @@
           "name": [
             "tilBorlengde"
           ],
-          "description": "lengde målt fra toppen av kurven/linja som beskriver borehullforløpet [m] <engelsk>distance measured from the top of  the curve describing the borehole geometry</engelsk>",
+          "description": "lengde målt fra toppen av kurven/linja som beskriver borehullforløpet <engelsk>distance measured from the top of  the curve describing the borehole geometry</engelsk>",
           "tags": [],
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
-              "Real"
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Lengde"
             ],
-            "sourceFile": "nadag-builtins.geoforge"
+            "sourceFile": "nadag-enheter.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -1165,15 +1241,17 @@
           "name": [
             "torvTykkelse"
           ],
-          "description": "tykkelse på torvlag i meter [m] <engelsk>thickness of peat in meter</engelsk>",
+          "description": "tykkelse på torvlag i meter <engelsk>thickness of peat in meter</engelsk>",
           "tags": [],
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
-              "Real"
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Lengde"
             ],
-            "sourceFile": "nadag-builtins.geoforge"
+            "sourceFile": "nadag-enheter.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -1218,8 +1296,10 @@
           "tags": [],
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
               "CharacterString"
             ],
             "sourceFile": "nadag-builtins.geoforge"
@@ -1239,8 +1319,10 @@
           "kind": "geometry",
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
               "GM_Surface"
             ],
             "sourceFile": "nadag-builtins.geoforge"
@@ -1259,8 +1341,10 @@
           "tags": [],
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
               "CharacterString"
             ],
             "sourceFile": "nadag-builtins.geoforge"
@@ -1279,8 +1363,10 @@
           "tags": [],
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
               "CharacterString"
             ],
             "sourceFile": "nadag-builtins.geoforge"
@@ -1299,8 +1385,10 @@
           "tags": [],
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
               "CharacterString"
             ],
             "sourceFile": "nadag-builtins.geoforge"
@@ -1319,8 +1407,10 @@
           "tags": [],
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
               "DateTime"
             ],
             "sourceFile": "nadag-builtins.geoforge"
@@ -1340,8 +1430,10 @@
           "kind": "geometry",
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
               "GM_MultiSurface"
             ],
             "sourceFile": "nadag-builtins.geoforge"
@@ -1360,8 +1452,10 @@
           "tags": [],
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
               "DateTime"
             ],
             "sourceFile": "nadag-builtins.geoforge"
@@ -1396,11 +1490,13 @@
           "kind": "id",
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
+              "no",
+              "ngu",
+              "nadag",
+              "generelle_typer",
               "Identifikasjon"
             ],
-            "sourceFile": "lib.geoforge"
+            "sourceFile": "nadag-generelle-typer.geoforge"
           },
           "multiplicity": {
             "lower": 1,
@@ -1416,8 +1512,10 @@
           "tags": [],
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
               "DateTime"
             ],
             "sourceFile": "nadag-builtins.geoforge"
@@ -1465,8 +1563,10 @@
           "tags": [],
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
               "CharacterString"
             ],
             "sourceFile": "nadag-builtins.geoforge"
@@ -1486,8 +1586,10 @@
           "kind": "geometry",
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
               "Flate"
             ],
             "sourceFile": "nadag-builtins.geoforge"
@@ -1527,8 +1629,10 @@
           "kind": "geometry",
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
               "Kurve"
             ],
             "sourceFile": "nadag-builtins.geoforge"
@@ -1568,8 +1672,10 @@
           "kind": "geometry",
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
               "Kurve"
             ],
             "sourceFile": "nadag-builtins.geoforge"
@@ -1622,8 +1728,10 @@
           ],
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
               "Integer"
             ],
             "sourceFile": "nadag-builtins.geoforge"
@@ -1642,8 +1750,10 @@
           "tags": [],
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
               "CharacterString"
             ],
             "sourceFile": "nadag-builtins.geoforge"
@@ -1712,8 +1822,10 @@
           "kind": "geometry",
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
               "Punkt"
             ],
             "sourceFile": "nadag-builtins.geoforge"
@@ -1762,8 +1874,10 @@
           "kind": "geometry",
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
               "Punkt"
             ],
             "sourceFile": "nadag-builtins.geoforge"
@@ -1787,8 +1901,10 @@
           ],
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
               "CharacterString"
             ],
             "sourceFile": "nadag-builtins.geoforge"
@@ -1813,8 +1929,10 @@
           "kind": "geometry",
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
               "Kurve"
             ],
             "sourceFile": "nadag-builtins.geoforge"
@@ -1829,15 +1947,17 @@
           "name": [
             "boretAzimuth"
           ],
-          "description": "vinkelen mellom en referansevektor i et referanseplan og en annen vektor i det samme planet som peker mot noe av interesse [°]\r\n\r\n<engelsk>\r\nThe vector from an observer (origin) to a point of interest is projected perpendicularly onto a reference plane, the angle between the projected vector and the reference vector on the reference plane is called the azimuth\r\n</engelsk>",
+          "description": "vinkelen mellom en referansevektor i et referanseplan og en annen vektor i det samme planet som peker mot noe av interesse\r\n\r\n<engelsk>\r\nThe vector from an observer (origin) to a point of interest is projected perpendicularly onto a reference plane, the angle between the projected vector and the reference vector on the reference plane is called the azimuth\r\n</engelsk>",
           "tags": [],
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
-              "Real"
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Vinkel"
             ],
-            "sourceFile": "nadag-builtins.geoforge"
+            "sourceFile": "nadag-enheter.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -1849,7 +1969,7 @@
           "name": [
             "boretHelningsgrad"
           ],
-          "description": "helning hvor 90 grader er vertikalt, 0 grader er horisontalt [°]\r\n\r\n<engelsk>\r\nthe inclination of the borehole\r\n\r\nNote: 90 degrees represent the vertical inclination and 0 degrees the horizontal\r\n</engelsk>",
+          "description": "helning hvor 90 grader er vertikalt, 0 grader er horisontalt\r\n\r\n<engelsk>\r\nthe inclination of the borehole\r\n\r\nNote: 90 degrees represent the vertical inclination and 0 degrees the horizontal\r\n</engelsk>",
           "tags": [
             {
               "name": "alias",
@@ -1858,11 +1978,13 @@
           ],
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
-              "Real"
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Vinkel"
             ],
-            "sourceFile": "nadag-builtins.geoforge"
+            "sourceFile": "nadag-enheter.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -1874,7 +1996,7 @@
           "name": [
             "boretLengde"
           ],
-          "description": "total lengde av borehullets forløp, tilsvarer dyp ved vertikal boring [m]\r\n\r\n<engelsk>\r\ntotal length of the investigation in the physical borehole, the same as depth in a vertical borehole\r\n</engelsk>",
+          "description": "total lengde av borehullets forløp, tilsvarer dyp ved vertikal boring\r\n\r\n<engelsk>\r\ntotal length of the investigation in the physical borehole, the same as depth in a vertical borehole\r\n</engelsk>",
           "tags": [
             {
               "name": "alias",
@@ -1883,11 +2005,13 @@
           ],
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
-              "Real"
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Lengde"
             ],
-            "sourceFile": "nadag-builtins.geoforge"
+            "sourceFile": "nadag-enheter.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -1921,7 +2045,7 @@
           "name": [
             "dybdeFraGittPosisjon"
           ],
-          "description": "avstanden fra måleutstyret og ned til det punkt på jordoverflaten hvor boring/måling faktisk starter [m]\r\n\r\nMerknad: Borehullundersøkelsens posisjon er vanligvis angitt med x,y,z-koordinat. Disse verdiene representerer vanligvis et punkt på jordoverflaten. Dybden fra denne gitte posisjon vil da være 0. Hvis boringen derimot er utført fra flåte,  skip eller is, er det viktig at dybdeFraGittPosisjon blir angitt. Denne vil da være avstanden fra måleutstyrets senter (0 dybde) og ned til havbunnen, innsjøbunnen eller elvebunnen hvor sonderingen/boringen faktisk starter fra).\r\n\r\n<engelsk>\r\ndistance from the drill or measure equipment down to the vertical level where the borehole/measurement actually begins\r\n\r\nNote: This is important to specify if the drilling/sounding is performed from e.g. a raft, ship or from ice. The depth will then be the depth from the measuring equipments origin (0 depth) and down to where drilling/sounding actually begins (on the sea surface, bottom of a lake or river, etc.)\r\n\r\n</engelsk>",
+          "description": "avstanden fra måleutstyret og ned til det punkt på jordoverflaten hvor boring/måling faktisk starter\r\n\r\nMerknad: Borehullundersøkelsens posisjon er vanligvis angitt med x,y,z-koordinat. Disse verdiene representerer vanligvis et punkt på jordoverflaten. Dybden fra denne gitte posisjon vil da være 0. Hvis boringen derimot er utført fra flåte,  skip eller is, er det viktig at dybdeFraGittPosisjon blir angitt. Denne vil da være avstanden fra måleutstyrets senter (0 dybde) og ned til havbunnen, innsjøbunnen eller elvebunnen hvor sonderingen/boringen faktisk starter fra).\r\n\r\n<engelsk>\r\ndistance from the drill or measure equipment down to the vertical level where the borehole/measurement actually begins\r\n\r\nNote: This is important to specify if the drilling/sounding is performed from e.g. a raft, ship or from ice. The depth will then be the depth from the measuring equipments origin (0 depth) and down to where drilling/sounding actually begins (on the sea surface, bottom of a lake or river, etc.)\r\n\r\n</engelsk>",
           "tags": [
             {
               "name": "alias",
@@ -1930,11 +2054,13 @@
           ],
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
-              "Real"
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Lengde"
             ],
-            "sourceFile": "nadag-builtins.geoforge"
+            "sourceFile": "nadag-enheter.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -1946,7 +2072,7 @@
           "name": [
             "dybdeFraVannoverflaten"
           ],
-          "description": "den lengden hvor sonderingsutstyret befinner seg i vann [m]\r\n\r\nMerknad: Av spesiell interesse hvis boring er utført fra is eller fra flåte/skip.\r\n\r\n<engelsk>\r\nfree water depth at the location of the sounding [m] \r\n\r\nNote: Of special interest if drilling is performed from raft or ice.\r\n</engelsk>",
+          "description": "den lengden hvor sonderingsutstyret befinner seg i vann\r\n\r\nMerknad: Av spesiell interesse hvis boring er utført fra is eller fra flåte/skip.\r\n\r\n<engelsk>\r\nfree water depth at the location of the sounding \r\n\r\nNote: Of special interest if drilling is performed from raft or ice.\r\n</engelsk>",
           "tags": [
             {
               "name": "alias",
@@ -1955,11 +2081,13 @@
           ],
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
-              "Real"
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Lengde"
             ],
-            "sourceFile": "nadag-builtins.geoforge"
+            "sourceFile": "nadag-enheter.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -1975,8 +2103,10 @@
           "tags": [],
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
               "CharacterString"
             ],
             "sourceFile": "nadag-builtins.geoforge"
@@ -2000,8 +2130,10 @@
           ],
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
               "CharacterString"
             ],
             "sourceFile": "nadag-builtins.geoforge"
@@ -2025,8 +2157,10 @@
           ],
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
               "DateTime"
             ],
             "sourceFile": "nadag-builtins.geoforge"
@@ -2050,8 +2184,10 @@
           ],
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
               "DateTime"
             ],
             "sourceFile": "nadag-builtins.geoforge"
@@ -2075,8 +2211,10 @@
           ],
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
               "CharacterString"
             ],
             "sourceFile": "nadag-builtins.geoforge"

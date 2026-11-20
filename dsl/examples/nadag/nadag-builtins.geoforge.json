@@ -1,16 +1,20 @@
 {
   "elementType": "package",
   "name": [
-    "geoforge",
-    "lib"
+    "no",
+    "ngu",
+    "nadag",
+    "builtins"
   ],
   "tags": [],
   "types": [
     {
       "elementType": "builtinType",
       "name": [
-        "geoforge",
-        "lib",
+        "no",
+        "ngu",
+        "nadag",
+        "builtins",
         "Boolean"
       ],
       "tags": [],
@@ -19,8 +23,10 @@
     {
       "elementType": "builtinType",
       "name": [
-        "geoforge",
-        "lib",
+        "no",
+        "ngu",
+        "nadag",
+        "builtins",
         "CharacterString"
       ],
       "tags": [],
@@ -29,8 +35,10 @@
     {
       "elementType": "builtinType",
       "name": [
-        "geoforge",
-        "lib",
+        "no",
+        "ngu",
+        "nadag",
+        "builtins",
         "Date"
       ],
       "tags": [],
@@ -39,8 +47,10 @@
     {
       "elementType": "builtinType",
       "name": [
-        "geoforge",
-        "lib",
+        "no",
+        "ngu",
+        "nadag",
+        "builtins",
         "DateTime"
       ],
       "tags": [],
@@ -49,8 +59,10 @@
     {
       "elementType": "builtinType",
       "name": [
-        "geoforge",
-        "lib",
+        "no",
+        "ngu",
+        "nadag",
+        "builtins",
         "Flate"
       ],
       "tags": [],
@@ -59,8 +71,10 @@
     {
       "elementType": "builtinType",
       "name": [
-        "geoforge",
-        "lib",
+        "no",
+        "ngu",
+        "nadag",
+        "builtins",
         "GM_MultiSurface"
       ],
       "tags": [],
@@ -69,8 +83,10 @@
     {
       "elementType": "builtinType",
       "name": [
-        "geoforge",
-        "lib",
+        "no",
+        "ngu",
+        "nadag",
+        "builtins",
         "GM_Surface"
       ],
       "tags": [],
@@ -79,8 +95,10 @@
     {
       "elementType": "builtinType",
       "name": [
-        "geoforge",
-        "lib",
+        "no",
+        "ngu",
+        "nadag",
+        "builtins",
         "Integer"
       ],
       "tags": [],
@@ -89,8 +107,10 @@
     {
       "elementType": "builtinType",
       "name": [
-        "geoforge",
-        "lib",
+        "no",
+        "ngu",
+        "nadag",
+        "builtins",
         "Kurve"
       ],
       "tags": [],
@@ -99,8 +119,10 @@
     {
       "elementType": "builtinType",
       "name": [
-        "geoforge",
-        "lib",
+        "no",
+        "ngu",
+        "nadag",
+        "builtins",
         "Punkt"
       ],
       "tags": [],
@@ -109,8 +131,10 @@
     {
       "elementType": "builtinType",
       "name": [
-        "geoforge",
-        "lib",
+        "no",
+        "ngu",
+        "nadag",
+        "builtins",
         "Real"
       ],
       "tags": [],

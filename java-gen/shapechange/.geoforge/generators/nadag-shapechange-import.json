@@ -1,0 +1,14 @@
+{
+    "label": "ShapeChange Import (NADAG)",
+    "command": "java -jar target/shapechange-1.0-SNAPSHOT.jar -c {{config}}",
+    "variables": {
+        "modelName": "nadag"
+    },
+    "input": {
+        "prompt": "Select UML/XMI model file",
+        "extensions": ["xml", "xmi"]
+    },
+    "templates": [
+        { "file": "shapechange-config.template.xml", "variable": "config" }
+    ]
+}

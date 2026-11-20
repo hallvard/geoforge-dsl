@@ -1,4 +1,4 @@
-package geoforge.lib
+package no.ngu.nadag.builtins
 
 builtin Boolean
 

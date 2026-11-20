@@ -12,9 +12,11 @@ It shows a quick-pick of targets:
 
 - **PlantUML** -- a `.puml` class diagram of the model.
 - **Feature Catalogue** -- an ISO 19110-shaped feature catalogue JSON.
-- **Java DTOs** -- generates Java data-transfer-object classes via a bundled generator jar; needs
-  a `geoforge-java-generator.json` config in the workspace root (or `.vscode/`) with a
-  `destinationFolder` and `packagePrefix`.
+- **Java DTOs** -- generates Java data-transfer-object classes via a bundled generator jar. It
+  starts at the selected model and also generates every file reachable from it. Options come from
+  `java-options.json` files (`destinationFolder`, `packagePrefix`, `supportPackage`,
+  `builtinTypeMappings`) found in the model's folder and its parent folders up to the workspace
+  root; a file closer to the model overrides the others.
 - Any custom target discovered under a `.geoforge/generators/` folder -- see the
   `geoforge-generator-targets` skill for how those are defined and added.
 

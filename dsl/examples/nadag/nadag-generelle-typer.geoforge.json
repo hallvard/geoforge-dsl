@@ -41,8 +41,10 @@
           "kind": "id",
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
               "CharacterString"
             ],
             "sourceFile": "nadag-builtins.geoforge"
@@ -66,8 +68,10 @@
           ],
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
               "CharacterString"
             ],
             "sourceFile": "nadag-builtins.geoforge"
@@ -91,8 +95,10 @@
           ],
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
               "CharacterString"
             ],
             "sourceFile": "nadag-builtins.geoforge"
@@ -126,8 +132,10 @@
           "tags": [],
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
               "Integer"
             ],
             "sourceFile": "nadag-builtins.geoforge"
@@ -146,8 +154,10 @@
           "tags": [],
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
               "CharacterString"
             ],
             "sourceFile": "nadag-builtins.geoforge"
@@ -166,8 +176,10 @@
           "tags": [],
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
               "DateTime"
             ],
             "sourceFile": "nadag-builtins.geoforge"
@@ -1271,8 +1283,10 @@
           "tags": [],
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
               "Integer"
             ],
             "sourceFile": "nadag-builtins.geoforge"
@@ -1333,8 +1347,10 @@
           "tags": [],
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
               "Integer"
             ],
             "sourceFile": "nadag-builtins.geoforge"
@@ -1353,8 +1369,10 @@
           "tags": [],
           "type": {
             "qName": [
-              "geoforge",
-              "lib",
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
               "Integer"
             ],
             "sourceFile": "nadag-builtins.geoforge"

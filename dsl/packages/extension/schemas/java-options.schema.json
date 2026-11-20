@@ -1,0 +1,32 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://geoforge.example/schemas/java-options.schema.json",
+  "title": "GeoForge Java DTO options",
+  "description": "Configures Java DTO generation. The java-options.json files in the model's folder and its parent folders (up to the workspace root) are merged: values in a file closer to the model override the others, and builtinTypeMappings are merged key by key. The generator starts at a model and also generates every file reachable from it.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "destinationFolder": {
+      "type": "string",
+      "description": "Folder to write the generated sources to. A relative path is resolved against the folder of the java-options.json file that sets it. Default: 'generated-sources' in the model's folder."
+    },
+    "packagePrefix": {
+      "type": "string",
+      "description": "Prefix of the Java package of every generated type, followed by the model's own package names. Empty for no prefix. Default: 'no.ngu.generated'."
+    },
+    "supportPackage": {
+      "type": "string",
+      "description": "Java package of the shared support types (CodeListItem and its JSON-B adapter). Default: the package prefix, or 'geoforge.dto' if there is none."
+    },
+    "builtinTypeMappings": {
+      "type": "object",
+      "description": "Java type for each builtin, by name, e.g. \"Real\": \"double\". A builtin without a mapping of its own is mapped like its 'base' (a quantity such as Trykk(base=Real, unit=\"Pa\") maps like Real). A primitive type is boxed (Double) for an optional property.",
+      "additionalProperties": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}

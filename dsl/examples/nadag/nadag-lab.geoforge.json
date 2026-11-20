@@ -1,0 +1,4886 @@
+{
+  "elementType": "package",
+  "name": [
+    "no",
+    "ngu",
+    "nadag",
+    "lab"
+  ],
+  "tags": [],
+  "types": [
+    {
+      "elementType": "layerType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "lab",
+        "GeotekniskLabTest"
+      ],
+      "tags": [],
+      "abstract": true,
+      "properties": [
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "testID"
+          ],
+          "description": "intern identifikasjon hos laboratoriet",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "nadag-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "dybde"
+          ],
+          "description": "midten av prøvebiten som er brukt i forsøket. Absoluttdybde fra terreng angitt i tilhørende GeotekniskBorehull.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Lengde"
+            ],
+            "sourceFile": "nadag-enheter.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "prøvehøyde"
+          ],
+          "description": "høyde på prøvebiten som er brukt i forsøket. Påkrevd for avanserte forsøk.",
+          "tags": [
+            {
+              "name": "scale",
+              "value": "m"
+            }
+          ],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Lengde"
+            ],
+            "sourceFile": "nadag-enheter.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "undersøkelseStart"
+          ],
+          "description": "når det aktuelle forsøket ble startet",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
+              "DateTime"
+            ],
+            "sourceFile": "nadag-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "undersøkelseSlutt"
+          ],
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
+              "DateTime"
+            ],
+            "sourceFile": "nadag-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "merknad"
+          ],
+          "description": "eventuelle observasjoner til labforsøket (dekker bl.a. \"any other information that could be important for interpreting the test results\" iht. ISO-standard)",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "nadag-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "avvik"
+          ],
+          "description": "eventuelle avvik til labforsøket (dekker bl.a. \"deviation from the specified test procedure\" iht. ISO-standard)",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "nadag-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "produsertPrøve"
+          ],
+          "description": "hvordan prøven ble til. Ved bindemiddelstabilisert prøve skal innblandingsforhold/bindemiddel og herdetid angis i merknadsfelt.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "lab",
+              "ProdusertPrøveKode"
+            ]
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        }
+      ]
+    },
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "lab",
+        "ProdusertPrøveKode"
+      ],
+      "description": "Hvordan prøven ble til",
+      "tags": [],
+      "items": [
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Naturlig"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "StabilisertMedBindemiddelOgEllerSement"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Stampet"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Rekonsolidert"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "AnnetProdusert"
+          ],
+          "tags": []
+        }
+      ],
+      "asDictionary": false
+    },
+    {
+      "elementType": "layerType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "lab",
+        "AvansertGeotekniskLabTest"
+      ],
+      "description": "Avanserte geotekniske laboratorieforsøk",
+      "tags": [],
+      "abstract": true,
+      "superType": {
+        "qName": [
+          "no",
+          "ngu",
+          "nadag",
+          "lab",
+          "GeotekniskLabTest"
+        ]
+      },
+      "properties": [
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "prøvediameterFørForsøk"
+          ],
+          "description": "diameter på prøven før forsøk. Enhet: mm.",
+          "tags": [
+            {
+              "name": "scale",
+              "value": "m"
+            }
+          ],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Lengde"
+            ],
+            "sourceFile": "nadag-enheter.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "seriedata"
+          ],
+          "description": "måledata over tid (tidsserie)",
+          "tags": [],
+          "kind": "containment",
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "lab",
+              "AvansertGeotekniskLabTestSeriedata"
+            ]
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": -1
+          }
+        }
+      ]
+    },
+    {
+      "elementType": "layerType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "lab",
+        "AvansertGeotekniskLabTestSeriedata"
+      ],
+      "description": "Tidsseriedata for avanserte geotekniske laboratorieforsøk",
+      "tags": [],
+      "abstract": true,
+      "properties": [
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "tidSidenForsøksstart"
+          ],
+          "description": "tid siden forsøksstart. Enhet: s.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Tid"
+            ],
+            "sourceFile": "nadag-enheter.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "fasenummer"
+          ],
+          "description": "brukes på noen utstyrstyper",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
+              "Integer"
+            ],
+            "sourceFile": "nadag-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "vertikalTøyning"
+          ],
+          "description": "\"strain (with compression being a positive number)\" iht. NS-EN ISO 17892-9:2018. Angitt i % av initiell prøvehøyde. Enhet: %.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Prosent"
+            ],
+            "sourceFile": "nadag-enheter.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "vertikalTotalspenning"
+          ],
+          "description": "\"vertical total stress at the mid height of the specimen\" iht. NS-EN ISO 17892-9:2018. Spenning som påføres prøven. Det kan være behov for å behandle resultat fra lastcelle, avhengig av utstyret. Tilsvarer aksialspenning. Enhet: kPa.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Trykk"
+            ],
+            "sourceFile": "nadag-enheter.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        }
+      ]
+    },
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "lab",
+        "StandardVanninnholdKode"
+      ],
+      "description": "Standard som er lagt til grunn for vanninnholdsforsøket: NS-EN ISO 17892-1:2014, SN-CEN ISO/TS 17892-1:2004 eller NS 8013:1982",
+      "tags": [],
+      "items": [
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "NS_EN_ISO_17892_1_2014"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "SN_CEN_ISO_TS_17892_1_2004"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "NS_8013_1982"
+          ],
+          "tags": []
+        }
+      ],
+      "asDictionary": false
+    },
+    {
+      "elementType": "layerType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "lab",
+        "VannInnhold"
+      ],
+      "description": "Bestemmelse av vanninnhold",
+      "tags": [],
+      "abstract": false,
+      "superType": {
+        "qName": [
+          "no",
+          "ngu",
+          "nadag",
+          "lab",
+          "GeotekniskLabTest"
+        ]
+      },
+      "properties": [
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "standard"
+          ],
+          "description": "standard som er benyttet:\nNS-EN ISO 17892-1:2014\nSN-CEN ISO/TS 17892-1:2004\nNS 8013:1982",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "lab",
+              "StandardVanninnholdKode"
+            ]
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "vanninnhold"
+          ],
+          "description": "\"water content\" iht. NS-EN ISO 17892-1:2014. Enhet: %.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Prosent"
+            ],
+            "sourceFile": "nadag-enheter.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        }
+      ]
+    },
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "lab",
+        "StandardKlassifiseringKode"
+      ],
+      "description": "Standard som er lagt til grunn for klassifiseringen: NS-EN ISO 14688-1:2018 eller NS-EN ISO 14688-2:2018",
+      "tags": [],
+      "items": [
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "NS_EN_ISO_14688_1_2018"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "NS_EN_ISO_14688_2_2018"
+          ],
+          "tags": []
+        }
+      ],
+      "asDictionary": false
+    },
+    {
+      "elementType": "layerType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "lab",
+        "Klassifisering"
+      ],
+      "description": "Klassifisering av prøve",
+      "tags": [],
+      "abstract": false,
+      "superType": {
+        "qName": [
+          "no",
+          "ngu",
+          "nadag",
+          "lab",
+          "GeotekniskLabTest"
+        ]
+      },
+      "properties": [
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "standard"
+          ],
+          "description": "standard som er benyttet:\nNS-EN ISO 14688-1:2018\nNS-EN ISO 14688-2:2018",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "lab",
+              "StandardKlassifiseringKode"
+            ]
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "klassifisering"
+          ],
+          "description": "samlet klassifisering av prøven",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "nadag-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        }
+      ]
+    },
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "lab",
+        "StandardTorvklassifiseringKode"
+      ],
+      "description": "Standard som er lagt til grunn for torvklassifiseringen: SVV R210:2025, SVV R210:2024, SVV R210:2016, SVV R210:2014 eller SVV 014:2005",
+      "tags": [],
+      "items": [
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "SVV_R210_2025"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "SVV_R210_2024"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "SVV_R210_2016"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "SVV_R210_2014"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "SVV_014_2005"
+          ],
+          "tags": []
+        }
+      ],
+      "asDictionary": false
+    },
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "lab",
+        "VonPostKode"
+      ],
+      "description": "Klassifisering av torv etter von Post skala",
+      "tags": [],
+      "items": [
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "H1"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "H2"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "H3"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "H4"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "H5"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "H6"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "H7"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "H8"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "H9"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "H10"
+          ],
+          "tags": []
+        }
+      ],
+      "asDictionary": false
+    },
+    {
+      "elementType": "layerType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "lab",
+        "Torvklassifisering"
+      ],
+      "description": "Klassifisering av torv",
+      "tags": [],
+      "abstract": false,
+      "superType": {
+        "qName": [
+          "no",
+          "ngu",
+          "nadag",
+          "lab",
+          "GeotekniskLabTest"
+        ]
+      },
+      "properties": [
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "standard"
+          ],
+          "description": "standard som er benyttet:\nSVV R210:2025\nSVV R210:2024\nSVV R210:2016\nSVV R210:2014\nSVV 014:2005",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "lab",
+              "StandardTorvklassifiseringKode"
+            ]
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "vonPost"
+          ],
+          "description": "klassifisering av torv etter von Post skala",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "lab",
+              "VonPostKode"
+            ]
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        }
+      ]
+    },
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "lab",
+        "StandardSurhetsgradKode"
+      ],
+      "description": "Standard som er lagt til grunn for måling av surhetsgrad",
+      "tags": [],
+      "items": [],
+      "asDictionary": false
+    },
+    {
+      "elementType": "layerType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "lab",
+        "Surhetsgrad"
+      ],
+      "description": "Bestemmelse av surhetsgrad",
+      "tags": [],
+      "abstract": false,
+      "superType": {
+        "qName": [
+          "no",
+          "ngu",
+          "nadag",
+          "lab",
+          "GeotekniskLabTest"
+        ]
+      },
+      "properties": [
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "standard"
+          ],
+          "description": "standard som er benyttet",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "lab",
+              "StandardSurhetsgradKode"
+            ]
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "pH"
+          ],
+          "description": "surhetsgrad (pH)",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
+              "Real"
+            ],
+            "sourceFile": "nadag-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "metode"
+          ],
+          "description": "metode som er brukt for å bestemme surhetsgraden",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "nadag-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        }
+      ]
+    },
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "lab",
+        "StandardDensitetKode"
+      ],
+      "description": "Standard som er lagt til grunn for densitetsforsøket: NS-EN ISO 17892-2:2014, SN-CEN ISO/TS 17892-2:2004 eller NS 8011:1982",
+      "tags": [],
+      "items": [
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "NS_EN_ISO_17892_2_2014"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "SN_CEN_ISO_TS_17892_2_2004"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "NS_8011_1982"
+          ],
+          "tags": []
+        }
+      ],
+      "asDictionary": false
+    },
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "lab",
+        "TypeForsøkKode"
+      ],
+      "description": "Type forsøk for densitetsbestemmelse",
+      "tags": [],
+      "items": [
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "HelSylinder"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "LitenRing"
+          ],
+          "tags": []
+        }
+      ],
+      "asDictionary": false
+    },
+    {
+      "elementType": "layerType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "lab",
+        "Densitet"
+      ],
+      "description": "Bestemmelse av densitet",
+      "tags": [],
+      "abstract": false,
+      "superType": {
+        "qName": [
+          "no",
+          "ngu",
+          "nadag",
+          "lab",
+          "GeotekniskLabTest"
+        ]
+      },
+      "properties": [
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "standard"
+          ],
+          "description": "standard som er benyttet:\nNS-EN ISO 17892-2:2014\nSN-CEN ISO/TS 17892-2:2004\nNS 8011:1982",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "lab",
+              "StandardDensitetKode"
+            ]
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "densitet"
+          ],
+          "description": "\"bulk density\" iht. NS-EN ISO 17892-2:2014. Enhet: Mg/m3 = g/cm3. Om mulig: påkrevd for hydrometer og falling drop.",
+          "tags": [
+            {
+              "name": "scale",
+              "value": "k"
+            }
+          ],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Densitet"
+            ],
+            "sourceFile": "nadag-enheter.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "typeForsøk"
+          ],
+          "description": "type forsøk. Liten ring er ved måling i ødometer f.eks.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "lab",
+              "TypeForsøkKode"
+            ]
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        }
+      ]
+    },
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "lab",
+        "StandardDensitetsgrenserKode"
+      ],
+      "description": "Standard som er lagt til grunn for bestemmelse av densitetsgrenser",
+      "tags": [],
+      "items": [],
+      "asDictionary": false
+    },
+    {
+      "elementType": "layerType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "lab",
+        "Densitetsgrenser"
+      ],
+      "description": "Bestemmelse av densitetsgrenser",
+      "tags": [],
+      "abstract": false,
+      "superType": {
+        "qName": [
+          "no",
+          "ngu",
+          "nadag",
+          "lab",
+          "GeotekniskLabTest"
+        ]
+      },
+      "properties": [
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "standard"
+          ],
+          "description": "standard som er benyttet",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "lab",
+              "StandardDensitetsgrenserKode"
+            ]
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "densitetLøsesteLagring"
+          ],
+          "description": "densitet ved løsest lagring. Enhet: Mg/m3 = g/cm3.",
+          "tags": [
+            {
+              "name": "scale",
+              "value": "k"
+            }
+          ],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Densitet"
+            ],
+            "sourceFile": "nadag-enheter.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "densitetFastesteLagring"
+          ],
+          "description": "densitet ved fasteste lagring. Enhet: Mg/m3 = g/cm3.",
+          "tags": [
+            {
+              "name": "scale",
+              "value": "k"
+            }
+          ],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Densitet"
+            ],
+            "sourceFile": "nadag-enheter.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        }
+      ]
+    },
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "lab",
+        "StandardKorndensitetKode"
+      ],
+      "description": "Standard som er lagt til grunn for bestemmelse av korndensitet: NS-EN ISO 17892-3:2015, SN-CEN ISO/TS 10272-3:2010/AC:2011, SN-CEN ISO/TS 10272-3:2010 eller SN-CEN ISO/TS 17892-3:2004",
+      "tags": [],
+      "items": [
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "NS_EN_ISO_17892_3_2015"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "SN_CEN_ISO_TS_10272_3_2010_AC_2011"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "SN_CEN_ISO_TS_10272_3_2010"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "SN_CEN_ISO_TS_17892_3_2004"
+          ],
+          "tags": []
+        }
+      ],
+      "asDictionary": false
+    },
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "lab",
+        "MetodeKorndensitetKode"
+      ],
+      "description": "Metode for bestemmelse av korndensitet",
+      "tags": [],
+      "items": [
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "PyknometerMedVæske"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "PyknometerMedGass"
+          ],
+          "tags": []
+        }
+      ],
+      "asDictionary": false
+    },
+    {
+      "elementType": "layerType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "lab",
+        "Korndensitet"
+      ],
+      "description": "Bestemmelse av korndensitet",
+      "tags": [],
+      "abstract": false,
+      "superType": {
+        "qName": [
+          "no",
+          "ngu",
+          "nadag",
+          "lab",
+          "GeotekniskLabTest"
+        ]
+      },
+      "properties": [
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "standard"
+          ],
+          "description": "standard som er benyttet:\nNS-EN ISO 17892-3:2015\nSN-CEN ISO/TS 10272-3:2010/AC:2011\nSN-CEN ISO/TS 10272-3:2010\nSN-CEN ISO/TS 17892-3:2004",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "lab",
+              "StandardKorndensitetKode"
+            ]
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "korndensitet"
+          ],
+          "description": "\"mean value for the particle density\" iht. NS-EN ISO 17892-3:2015. Enhet: Mg/m3 = g/cm3.",
+          "tags": [
+            {
+              "name": "scale",
+              "value": "k"
+            }
+          ],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Densitet"
+            ],
+            "sourceFile": "nadag-enheter.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "metode"
+          ],
+          "description": "\"method of test used\" iht. NS-EN ISO 17892-3:2015.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "lab",
+              "MetodeKorndensitetKode"
+            ]
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        }
+      ]
+    },
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "lab",
+        "StandardKonusKode"
+      ],
+      "description": "Standard som er lagt til grunn for konusforsøket: NS-EN ISO 17892-6:2017, SN-CEN ISO/TS 17892-6:2004 eller NS 8015:1988",
+      "tags": [],
+      "items": [
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "NS_EN_ISO_17892_6_2017"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "SN_CEN_ISO_TS_17892_6_2004"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "NS_8015_1988"
+          ],
+          "tags": []
+        }
+      ],
+      "asDictionary": false
+    },
+    {
+      "elementType": "layerType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "lab",
+        "Konus"
+      ],
+      "description": "Konusforsøk",
+      "tags": [],
+      "abstract": false,
+      "superType": {
+        "qName": [
+          "no",
+          "ngu",
+          "nadag",
+          "lab",
+          "GeotekniskLabTest"
+        ]
+      },
+      "properties": [
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "standard"
+          ],
+          "description": "standard som er benyttet:\nNS-EN ISO 17892-6:2017\nSN-CEN ISO/TS 17892-6:2004\nNS 8015:1988",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "lab",
+              "StandardKonusKode"
+            ]
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "skjærfasthetOmrørt"
+          ],
+          "description": "\"undrained shear strength of remoulded soil\" iht. NS-EN ISO 17892-6:2017. Enhet: kPa.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Skjærfasthet"
+            ],
+            "sourceFile": "nadag-enheter.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "skjærfasthetUforstyrret"
+          ],
+          "description": "\"undrained shear strength of the undisturbed soil specimen in its tested state\" iht. ISO-standard. Enhet: kPa.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Skjærfasthet"
+            ],
+            "sourceFile": "nadag-enheter.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        }
+      ]
+    },
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "lab",
+        "StandardAtterbergGrenserKode"
+      ],
+      "description": "Standard som er lagt til grunn for bestemmelse av Atterberggrenser: NS-EN ISO 17892-12:2018, SN-CEN ISO/TS 17892-12:2004, NS 8001:1982 og NS 8003:1982, eller NS 8002:1982 og NS 8003:1982",
+      "tags": [],
+      "items": [
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "NS_EN_ISO_17892_12_2018"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "SN_CEN_ISO_TS_17892_12_2004"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "NS_8001_1982_og_NS_8003_1982"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "NS_8002_1982_og_NS_8003_1982"
+          ],
+          "tags": []
+        }
+      ],
+      "asDictionary": false
+    },
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "lab",
+        "FlytegrenseMetodeKode"
+      ],
+      "description": "Metode brukt for å bestemme flytegrensen",
+      "tags": [],
+      "items": [
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "FirePunktsKonus"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "EttPunktsKonus"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Casagrande"
+          ],
+          "tags": []
+        }
+      ],
+      "asDictionary": false
+    },
+    {
+      "elementType": "layerType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "lab",
+        "AtterbergGrenser"
+      ],
+      "description": "Bestemmelse av Atterberggrenser",
+      "tags": [],
+      "abstract": false,
+      "superType": {
+        "qName": [
+          "no",
+          "ngu",
+          "nadag",
+          "lab",
+          "GeotekniskLabTest"
+        ]
+      },
+      "properties": [
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "standard"
+          ],
+          "description": "standard som er benyttet:\nNS-EN ISO 17892-12:2018\nSN-CEN ISO/TS 17892-12:2004\nNS 8001:1982 og NS 8003:1982\nNS 8002:1982 og NS 8003:1982",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "lab",
+              "StandardAtterbergGrenserKode"
+            ]
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "flyteGrense"
+          ],
+          "description": "\"value of the liquid limit\" iht. NS-EN ISO 17892-12:2018. Enhet: %.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Prosent"
+            ],
+            "sourceFile": "nadag-enheter.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "flytegrenseMetode"
+          ],
+          "description": "\"method used to obtain the liquid limit\" iht. NS-EN ISO 17892-12:2018. Påkrevd hvis flytegrense er definert.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "lab",
+              "FlytegrenseMetodeKode"
+            ]
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "plastisitetsGrense"
+          ],
+          "description": "\"value of the plastic limit\" iht. NS-EN ISO 17892-12:2018. Enhet: %.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Prosent"
+            ],
+            "sourceFile": "nadag-enheter.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "plastisitetsgrenseMetode"
+          ],
+          "description": "metode brukt for å bestemme plastisitetsgrensen",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "nadag-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "krympegrense"
+          ],
+          "description": "krympegrense. Enhet: %.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Prosent"
+            ],
+            "sourceFile": "nadag-enheter.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        }
+      ]
+    },
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "lab",
+        "StandardOrganiskInnholdKode"
+      ],
+      "description": "Standard som er lagt til grunn for bestemmelse av organisk innhold: SVV R210:2025, SVV R210:2024, SVV R210:2016, SVV R210:2014 eller SVV 014:2005",
+      "tags": [],
+      "items": [
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "SVV_R210_2025"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "SVV_R210_2024"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "SVV_R210_2016"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "SVV_R210_2014"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "SVV_014_2005"
+          ],
+          "tags": []
+        }
+      ],
+      "asDictionary": false
+    },
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "lab",
+        "MetodeOrganiskInnholdKode"
+      ],
+      "description": "Metode for bestemmelse av organisk innhold",
+      "tags": [],
+      "items": [
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Glødetap"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "NaOH"
+          ],
+          "tags": []
+        }
+      ],
+      "asDictionary": false
+    },
+    {
+      "elementType": "layerType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "lab",
+        "OrganiskInnhold"
+      ],
+      "description": "Bestemmelse av organisk innhold",
+      "tags": [],
+      "abstract": false,
+      "superType": {
+        "qName": [
+          "no",
+          "ngu",
+          "nadag",
+          "lab",
+          "GeotekniskLabTest"
+        ]
+      },
+      "properties": [
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "standard"
+          ],
+          "description": "standard som er benyttet:\nSVV R210:2025\nSVV R210:2024\nSVV R210:2016\nSVV R210:2014\nSVV 014:2005",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "lab",
+              "StandardOrganiskInnholdKode"
+            ]
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "organiskInnhold"
+          ],
+          "description": "\"humusinnhold i masseprosent av materiale mindre enn 500 [mikrometer]\" iht. SVV R210:2025. Enhet: %.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Prosent"
+            ],
+            "sourceFile": "nadag-enheter.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "masseprosentAvPrøvenSomErTestet"
+          ],
+          "description": "\"prøvens innhold av materiale mindre enn 500 [mikrometer] (ved testing av grusmaterialer o.l.)\" iht. SVV R210:2025. Enhet: %.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Prosent"
+            ],
+            "sourceFile": "nadag-enheter.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "metode"
+          ],
+          "description": "metode for bestemmelse av organisk innhold",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "lab",
+              "MetodeOrganiskInnholdKode"
+            ]
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        }
+      ]
+    },
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "lab",
+        "StandardSaltinnholdKode"
+      ],
+      "description": "Standard som er lagt til grunn for bestemmelse av saltinnhold",
+      "tags": [],
+      "items": [],
+      "asDictionary": false
+    },
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "lab",
+        "MetodeSaltinnholdKode"
+      ],
+      "description": "Metode for bestemmelse av saltinnhold",
+      "tags": [],
+      "items": [
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Titrering"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Refraktometer"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Konduktivitet"
+          ],
+          "tags": []
+        }
+      ],
+      "asDictionary": false
+    },
+    {
+      "elementType": "layerType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "lab",
+        "Saltinnhold"
+      ],
+      "description": "Bestemmelse av saltinnhold",
+      "tags": [],
+      "abstract": false,
+      "superType": {
+        "qName": [
+          "no",
+          "ngu",
+          "nadag",
+          "lab",
+          "GeotekniskLabTest"
+        ]
+      },
+      "properties": [
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "standard"
+          ],
+          "description": "standard som er benyttet",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "lab",
+              "StandardSaltinnholdKode"
+            ]
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "saltinnhold"
+          ],
+          "description": "saltinnhold",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
+              "Real"
+            ],
+            "sourceFile": "nadag-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "metode"
+          ],
+          "description": "metode for bestemmelse av saltinnhold",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "lab",
+              "MetodeSaltinnholdKode"
+            ]
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        }
+      ]
+    },
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "lab",
+        "StandardLabVingeKode"
+      ],
+      "description": "Standard som er lagt til grunn for lab-vingeforsøk",
+      "tags": [],
+      "items": [],
+      "asDictionary": false
+    },
+    {
+      "elementType": "layerType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "lab",
+        "LabVinge"
+      ],
+      "description": "Lab-vingeforsøk",
+      "tags": [],
+      "abstract": false,
+      "superType": {
+        "qName": [
+          "no",
+          "ngu",
+          "nadag",
+          "lab",
+          "GeotekniskLabTest"
+        ]
+      },
+      "properties": [
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "standard"
+          ],
+          "description": "standard som er benyttet",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "lab",
+              "StandardLabVingeKode"
+            ]
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "skjærfasthetOmrørt"
+          ],
+          "description": "skjærfasthet for omrørt prøve. Enhet: kPa.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Skjærfasthet"
+            ],
+            "sourceFile": "nadag-enheter.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "skjærfasthetUforstyrret"
+          ],
+          "description": "skjærfasthet for uforstyrret prøve. Enhet: kPa.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Skjærfasthet"
+            ],
+            "sourceFile": "nadag-enheter.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        }
+      ]
+    },
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "lab",
+        "StandardPocketpenKode"
+      ],
+      "description": "Standard som er lagt til grunn for pocketpenetrometerforsøk",
+      "tags": [],
+      "items": [],
+      "asDictionary": false
+    },
+    {
+      "elementType": "layerType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "lab",
+        "Pocketpen"
+      ],
+      "description": "Pocketpenetrometerforsøk",
+      "tags": [],
+      "abstract": false,
+      "superType": {
+        "qName": [
+          "no",
+          "ngu",
+          "nadag",
+          "lab",
+          "GeotekniskLabTest"
+        ]
+      },
+      "properties": [
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "standard"
+          ],
+          "description": "standard som er benyttet",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "lab",
+              "StandardPocketpenKode"
+            ]
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "skjærfasthetOmrørt"
+          ],
+          "description": "skjærfasthet for omrørt prøve. Enhet: kPa.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Skjærfasthet"
+            ],
+            "sourceFile": "nadag-enheter.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "skjærfasthetUforstyrret"
+          ],
+          "description": "skjærfasthet for uforstyrret prøve. Enhet: kPa.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Skjærfasthet"
+            ],
+            "sourceFile": "nadag-enheter.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        }
+      ]
+    },
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "lab",
+        "StandardTorVaneKode"
+      ],
+      "description": "Standard som er lagt til grunn for TorVane-forsøk",
+      "tags": [],
+      "items": [],
+      "asDictionary": false
+    },
+    {
+      "elementType": "layerType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "lab",
+        "TorVane"
+      ],
+      "description": "TorVane-forsøk",
+      "tags": [],
+      "abstract": false,
+      "superType": {
+        "qName": [
+          "no",
+          "ngu",
+          "nadag",
+          "lab",
+          "GeotekniskLabTest"
+        ]
+      },
+      "properties": [
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "standard"
+          ],
+          "description": "standard som er benyttet",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "lab",
+              "StandardTorVaneKode"
+            ]
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "skjærfasthetOmrørt"
+          ],
+          "description": "skjærfasthet for omrørt prøve. Enhet: kPa.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Skjærfasthet"
+            ],
+            "sourceFile": "nadag-enheter.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "skjærfasthetUforstyrret"
+          ],
+          "description": "skjærfasthet for uforstyrret prøve. Enhet: kPa.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Skjærfasthet"
+            ],
+            "sourceFile": "nadag-enheter.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        }
+      ]
+    },
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "lab",
+        "StandardKarbonatinnholdKode"
+      ],
+      "description": "Standard som er lagt til grunn for bestemmelse av karbonatinnhold",
+      "tags": [],
+      "items": [],
+      "asDictionary": false
+    },
+    {
+      "elementType": "layerType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "lab",
+        "Karbonatinnhold"
+      ],
+      "description": "Bestemmelse av karbonatinnhold",
+      "tags": [],
+      "abstract": false,
+      "superType": {
+        "qName": [
+          "no",
+          "ngu",
+          "nadag",
+          "lab",
+          "GeotekniskLabTest"
+        ]
+      },
+      "properties": [
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "standard"
+          ],
+          "description": "standard som er benyttet",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "lab",
+              "StandardKarbonatinnholdKode"
+            ]
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "karbonatinnhold"
+          ],
+          "description": "karbonatinnhold. Enhet: %.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Prosent"
+            ],
+            "sourceFile": "nadag-enheter.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        }
+      ]
+    },
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "lab",
+        "StandardKornfordelingKode"
+      ],
+      "description": "Standard som er lagt til grunn for kornfordelingsanalyse: NS-EN ISO 17892-4:2016, SN-CEN ISO/TS 17892-4:2004 eller NS 8005:1990",
+      "tags": [],
+      "items": [
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "NS_EN_ISO_17892_4_2016"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "SN_CEN_ISO_TS_17892_4_2004"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "NS_8005_1990"
+          ],
+          "tags": []
+        }
+      ],
+      "asDictionary": false
+    },
+    {
+      "elementType": "layerType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "lab",
+        "Kornfordeling"
+      ],
+      "description": "Kornfordelingsanalyse",
+      "tags": [],
+      "abstract": false,
+      "superType": {
+        "qName": [
+          "no",
+          "ngu",
+          "nadag",
+          "lab",
+          "GeotekniskLabTest"
+        ]
+      },
+      "properties": [
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "standard"
+          ],
+          "description": "standard som er benyttet:\nNS-EN ISO 17892-4:2016\nSN-CEN ISO/TS 17892-4:2004\nNS 8005:1990",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "lab",
+              "StandardKornfordelingKode"
+            ]
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "våtsiktingBrukt"
+          ],
+          "description": "\"wet preparation\" iht. NS-EN ISO 17892-4:2016",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
+              "Boolean"
+            ],
+            "sourceFile": "nadag-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "tørrsiktingBrukt"
+          ],
+          "description": "\"dry separation method\" iht. NS-EN ISO 17892-4:2016",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
+              "Boolean"
+            ],
+            "sourceFile": "nadag-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "hydrometerBrukt"
+          ],
+          "description": "\"sedimentation test\" iht. NS-EN ISO 17892-4:2016",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
+              "Boolean"
+            ],
+            "sourceFile": "nadag-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "pipetteMetodeBrukt"
+          ],
+          "description": "\"pipette method\" iht. NS-EN ISO 17892-4:2016",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
+              "Boolean"
+            ],
+            "sourceFile": "nadag-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "bruktTilstrekkeligMasseForSikting"
+          ],
+          "description": "om anbefalt minimummasse iht. valgt standard er brukt (Tabell 1 i NS-EN ISO 17892-4:2016, f.eks.). Påkrevd hvis sikting.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
+              "Boolean"
+            ],
+            "sourceFile": "nadag-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "masseForSikting"
+          ],
+          "description": "\"mass for sieving\" iht. NS-EN ISO 17892-4:2016. Enhet: g. Påkrevd hvis sikting.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Masse"
+            ],
+            "sourceFile": "nadag-enheter.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "metodeForForbehandlingAvPrøven"
+          ],
+          "description": "\"method of pre-treatment\" iht. NS-EN ISO 17892-4:2016. Fritekst. Angi dersom det er brukt.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "nadag-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "korndensitetAntattForHydrometer"
+          ],
+          "description": "\"density of solid particles\" iht. NS-EN ISO 17892-4:2016. Enhet: Mg/m3 = g/cm3. Påkrevd hvis hydrometer er brukt.",
+          "tags": [
+            {
+              "name": "scale",
+              "value": "k"
+            }
+          ],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Densitet"
+            ],
+            "sourceFile": "nadag-enheter.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "kornfordelingData"
+          ],
+          "description": "måledata (punkter på kornfordelingskurven)",
+          "tags": [],
+          "kind": "containment",
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "lab",
+              "KornfordelingData"
+            ]
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": -1
+          }
+        }
+      ]
+    },
+    {
+      "elementType": "layerType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "lab",
+        "KornfordelingData"
+      ],
+      "description": "Måledata for kornfordelingsanalyse (ett punkt på kornfordelingskurven)",
+      "tags": [],
+      "abstract": false,
+      "properties": [
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "åpningsstørrelse"
+          ],
+          "description": "\"sieve size\" (sikting)/\"equivalent particle diameter\" (hydrometer) iht. NS-EN ISO 17892-4:2016. Enhet: mm.",
+          "tags": [
+            {
+              "name": "scale",
+              "value": "m"
+            }
+          ],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Lengde"
+            ],
+            "sourceFile": "nadag-enheter.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "gjennomgang"
+          ],
+          "description": "\"fraction passing the given sieve size\" (sikting)/\"fraction smaller than equivalent particle diameter\" (hydrometer) iht. NS-EN ISO 17892-4:2016. Enhet: %.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Prosent"
+            ],
+            "sourceFile": "nadag-enheter.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        }
+      ]
+    },
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "lab",
+        "StandardEnaksialKode"
+      ],
+      "description": "Standard som er lagt til grunn for enaksialt trykkforsøk: NS-EN ISO 17892-7:2018, SN-CEN ISO/TS 17892-7:2004 eller NS 8016:1988",
+      "tags": [],
+      "items": [
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "NS_EN_ISO_17892_7_2018"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "SN_CEN_ISO_TS_17892_7_2004"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "NS_8016_1988"
+          ],
+          "tags": []
+        }
+      ],
+      "asDictionary": false
+    },
+    {
+      "elementType": "layerType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "lab",
+        "Enaksial"
+      ],
+      "description": "Enaksialt trykkforsøk",
+      "tags": [],
+      "abstract": false,
+      "superType": {
+        "qName": [
+          "no",
+          "ngu",
+          "nadag",
+          "lab",
+          "AvansertGeotekniskLabTest"
+        ]
+      },
+      "properties": [
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "standard"
+          ],
+          "description": "standard som er benyttet:\nNS-EN ISO 17892-7:2018\nSN-CEN ISO/TS 17892-7:2004\nNS 8016:1988",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "lab",
+              "StandardEnaksialKode"
+            ]
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "aksiellTøyningVedBrudd"
+          ],
+          "description": "\"strain at failure\" iht. NS-EN ISO 17892-7:2018. Enhet: %.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Prosent"
+            ],
+            "sourceFile": "nadag-enheter.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "skjærfasthetUdrenert"
+          ],
+          "description": "\"unconfined compressive strength\" iht. NS-EN ISO 17892-7:2018. Enhet: kPa.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Skjærfasthet"
+            ],
+            "sourceFile": "nadag-enheter.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        }
+      ]
+    },
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "lab",
+        "StandardØdometerKode"
+      ],
+      "description": "Standard som er lagt til grunn for ødometerforsøk: NS-EN ISO 17892-5:2017, SN-CEN ISO/TS 17892-5:2004 eller NS 8017:1991",
+      "tags": [],
+      "items": [
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "NS_EN_ISO_17892_5_2017"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "SN_CEN_ISO_TS_17892_5_2004"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "NS_8017_1991"
+          ],
+          "tags": []
+        }
+      ],
+      "asDictionary": false
+    },
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "lab",
+        "KorrigertForUtstyrsdeformasjonKode"
+      ],
+      "description": "Om resultatene er korrigert for utstyrsdeformasjon",
+      "tags": [],
+      "items": [
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "IkkeAngitt"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Ja"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Nei"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "IkkeRelevantPgaMålerplassering"
+          ],
+          "tags": []
+        }
+      ],
+      "asDictionary": false
+    },
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "lab",
+        "BelastningstypeKode"
+      ],
+      "description": "Belastningstype i ødometerforsøk.\nIL: Incremental Loading\nCRS: Constant Rate of Strain\nCPR: Constant Porepressure Ratio\nCG: Controlled Gradient",
+      "tags": [],
+      "items": [
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "IL"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "CRS"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "CPR"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "CG"
+          ],
+          "tags": []
+        }
+      ],
+      "asDictionary": false
+    },
+    {
+      "elementType": "layerType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "lab",
+        "Ødometer"
+      ],
+      "description": "Ødometerforsøk",
+      "tags": [],
+      "abstract": false,
+      "superType": {
+        "qName": [
+          "no",
+          "ngu",
+          "nadag",
+          "lab",
+          "AvansertGeotekniskLabTest"
+        ]
+      },
+      "properties": [
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "standard"
+          ],
+          "description": "standard som er benyttet:\nNS-EN ISO 17892-5:2017\nSN-CEN ISO/TS 17892-5:2004\nNS 8017:1991",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "lab",
+              "StandardØdometerKode"
+            ]
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "gjennomsnittligTemperatur"
+          ],
+          "description": "\"Average laboratory temperature at which the test was performed\" iht. NS-EN ISO 17892-5:2017. Enhet: °C.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Temperatur"
+            ],
+            "sourceFile": "nadag-enheter.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "korrigertForUtstyrsdeformasjon"
+          ],
+          "description": "\"Whether the results have been corrected for equipment deformation\" iht. NS-EN ISO 17892-5:2017.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "lab",
+              "KorrigertForUtstyrsdeformasjonKode"
+            ]
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "belastningstype"
+          ],
+          "description": "belastningstype.\nIL: Incremental Loading\nCRS: Constant Rate of Strain\nCPR: Constant Porepressure Ratio\nCG: Controlled Gradient",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "lab",
+              "BelastningstypeKode"
+            ]
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "statiskForsøk"
+          ],
+          "description": "ved nei: syklisk forsøk",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
+              "Boolean"
+            ],
+            "sourceFile": "nadag-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        }
+      ]
+    },
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "lab",
+        "StandardTreaksialKode"
+      ],
+      "description": "Standard som er lagt til grunn for treaksialforsøk: NS-EN ISO 17892-9:2018 eller SN-CEN ISO/TS 17892-8:2004",
+      "tags": [],
+      "items": [
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "NS_EN_ISO_17892_9_2018"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "SN_CEN_ISO_TS_17892_8_2004"
+          ],
+          "tags": []
+        }
+      ],
+      "asDictionary": false
+    },
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "lab",
+        "BelastningstypeUnderKonsolideringKode"
+      ],
+      "description": "Belastningstype under konsolidering",
+      "tags": [],
+      "items": [
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Isotrop"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Anisotrop"
+          ],
+          "tags": []
+        }
+      ],
+      "asDictionary": false
+    },
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "lab",
+        "DreneringstypeUnderSkjærKode"
+      ],
+      "description": "Dreneringstype under skjær",
+      "tags": [],
+      "items": [
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Drenert"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Udrenert"
+          ],
+          "tags": []
+        }
+      ],
+      "asDictionary": false
+    },
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "lab",
+        "BelastningstypeUnderSkjærKode"
+      ],
+      "description": "Belastningstype under skjær",
+      "tags": [],
+      "items": [
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Aktiv"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Passiv"
+          ],
+          "tags": []
+        }
+      ],
+      "asDictionary": false
+    },
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "lab",
+        "DreneringstypeUnderKonsolideringKode"
+      ],
+      "description": "Dreneringstype under konsolidering",
+      "tags": [],
+      "items": [
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Ensidig"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Tosidig"
+          ],
+          "tags": []
+        }
+      ],
+      "asDictionary": false
+    },
+    {
+      "elementType": "layerType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "lab",
+        "Treaksial"
+      ],
+      "description": "Treaksialforsøk",
+      "tags": [],
+      "abstract": false,
+      "superType": {
+        "qName": [
+          "no",
+          "ngu",
+          "nadag",
+          "lab",
+          "AvansertGeotekniskLabTest"
+        ]
+      },
+      "properties": [
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "standard"
+          ],
+          "description": "standard som er benyttet:\nNS-EN ISO 17892-9:2018\nSN-CEN ISO/TS 17892-8:2004",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "lab",
+              "StandardTreaksialKode"
+            ]
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "belastningstypeUnderKonsolidering"
+          ],
+          "description": "belastningstype under konsolidering",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "lab",
+              "BelastningstypeUnderKonsolideringKode"
+            ]
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "dreneringstypeUnderSkjær"
+          ],
+          "description": "dreneringstype under skjær",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "lab",
+              "DreneringstypeUnderSkjærKode"
+            ]
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "belastningstypeUnderSkjær"
+          ],
+          "description": "belastningstype under skjær",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "lab",
+              "BelastningstypeUnderSkjærKode"
+            ]
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "dreneringstypeUnderKonsolidering"
+          ],
+          "description": "\"type of drainage conditions used during consolidation\" iht. NS-EN ISO 17892-9:2018.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "lab",
+              "DreneringstypeUnderKonsolideringKode"
+            ]
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "finalBVerdi"
+          ],
+          "description": "\"final B-value\" iht. NS-EN ISO 17892-9:2018.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
+              "Real"
+            ],
+            "sourceFile": "nadag-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "tidTilFinalBVerdi"
+          ],
+          "description": "tid til final B-verdi er oppnådd. Enhet: s.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Tid"
+            ],
+            "sourceFile": "nadag-enheter.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "volumtøyningUnderKonsolidering"
+          ],
+          "description": "\"volumetric strain\" iht. NS-EN ISO 17892-9:2018. Enhet: %.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Prosent"
+            ],
+            "sourceFile": "nadag-enheter.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "gjennomsnittligTemperatur"
+          ],
+          "description": "gjennomsnittlig temperatur. Enhet: °C.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Temperatur"
+            ],
+            "sourceFile": "nadag-enheter.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "statiskForsøk"
+          ],
+          "description": "ved nei: syklisk forsøk",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
+              "Boolean"
+            ],
+            "sourceFile": "nadag-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        }
+      ]
+    },
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "lab",
+        "StandardPermeabilitetKode"
+      ],
+      "description": "Standard som er lagt til grunn for permeabilitetsforsøk: NS-EN ISO 17892-11:2019 eller SN-CEN ISO/TS 17892-11:2004",
+      "tags": [],
+      "items": [
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "NS_EN_ISO_17892_11_2019"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "SN_CEN_ISO_TS_17892_11_2004"
+          ],
+          "tags": []
+        }
+      ],
+      "asDictionary": false
+    },
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "lab",
+        "PermeameterTypeKode"
+      ],
+      "description": "Type permeameter som er brukt",
+      "tags": [],
+      "items": [],
+      "asDictionary": false
+    },
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "lab",
+        "StrømningstypeKode"
+      ],
+      "description": "Strømningstype i permeabilitetsforsøk",
+      "tags": [],
+      "items": [
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "ØkendeNivå"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "SynkendeNivå"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "KonstantNivå"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "KonstantStrømning"
+          ],
+          "tags": []
+        }
+      ],
+      "asDictionary": false
+    },
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "lab",
+        "VannkildeKode"
+      ],
+      "description": "Kilde til vannet som er brukt i permeabilitetsforsøket",
+      "tags": [],
+      "items": [
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Tappevann"
+          ],
+          "tags": []
+        }
+      ],
+      "asDictionary": false
+    },
+    {
+      "elementType": "layerType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "lab",
+        "Permeabilitet"
+      ],
+      "description": "Permeabilitetsforsøk",
+      "tags": [],
+      "abstract": false,
+      "superType": {
+        "qName": [
+          "no",
+          "ngu",
+          "nadag",
+          "lab",
+          "AvansertGeotekniskLabTest"
+        ]
+      },
+      "properties": [
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "standard"
+          ],
+          "description": "standard som er benyttet:\nNS-EN ISO 17892-11:2019\nSN-CEN ISO/TS 17892-11:2004",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "lab",
+              "StandardPermeabilitetKode"
+            ]
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "permeameterType"
+          ],
+          "description": "\"type of permeameter used\" iht. NS-EN ISO 17892-11:2019",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "lab",
+              "PermeameterTypeKode"
+            ]
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "strømningstype"
+          ],
+          "description": "\"rising, falling or constant head or constant flow test\" iht. NS-EN ISO 17892-11:2019",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "lab",
+              "StrømningstypeKode"
+            ]
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "metningsgradVedForsøksslutt"
+          ],
+          "description": "\"degree of saturation at the end of the test\" iht. NS-EN ISO 17892-11:2019. Enhet: %.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Prosent"
+            ],
+            "sourceFile": "nadag-enheter.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "gjennomsnittligPermeabilitetskoeffisient"
+          ],
+          "description": "\"average coefficient of permeability\" iht. NS-EN ISO 17892-11:2019. Enhet: m/s.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Hastighet"
+            ],
+            "sourceFile": "nadag-enheter.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "konsolideringstrykk"
+          ],
+          "description": "\"consolidation stress level at which the permeability measurement was taken\" iht. NS-EN ISO 17892-11:2019. Enhet: kPa.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Trykk"
+            ],
+            "sourceFile": "nadag-enheter.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "gjennomsnittligTemperatur"
+          ],
+          "description": "\"average laboratory temperature at which the test was performed\" iht. NS-EN ISO 17892-11:2019. Enhet: °C.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Temperatur"
+            ],
+            "sourceFile": "nadag-enheter.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "vannkilde"
+          ],
+          "description": "\"source of the permeant water\" iht. NS-EN ISO 17892-11:2019.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "lab",
+              "VannkildeKode"
+            ]
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "hydrauliskGradient"
+          ],
+          "description": "\"hydraulic gradient applied during the permeability test\" iht. NS-EN ISO 17892-11:2019",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
+              "Real"
+            ],
+            "sourceFile": "nadag-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "korndensitet"
+          ],
+          "description": "\"particle density used\" iht. NS-EN ISO 17892-11:2019. Enhet: Mg/m3 = g/cm3.",
+          "tags": [
+            {
+              "name": "scale",
+              "value": "k"
+            }
+          ],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Densitet"
+            ],
+            "sourceFile": "nadag-enheter.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "korndensitetMålt"
+          ],
+          "description": "\"wheather [particle density used] has been measured according to ISO 17892-3\" iht. NS-EN ISO 17892-11:2019.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
+              "Boolean"
+            ],
+            "sourceFile": "nadag-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        }
+      ]
+    },
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "lab",
+        "StandardDSSKode"
+      ],
+      "description": "Standard som er lagt til grunn for Direct Simple Shear-forsøk: NS-EN ISO 17892-10:2018 eller SN-CEN ISO/TS 17892-10:2004",
+      "tags": [],
+      "items": [
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "NS_EN_ISO_17892_10_2018"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "SN_CEN_ISO_TS_17892_10_2004"
+          ],
+          "tags": []
+        }
+      ],
+      "asDictionary": false
+    },
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "lab",
+        "DrenasjeUnderSkjærKode"
+      ],
+      "description": "Drenasje under skjær i Direct Simple Shear-forsøk",
+      "tags": [],
+      "items": [
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "KonstantVolumCV"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "KonstantLastCL"
+          ],
+          "tags": []
+        }
+      ],
+      "asDictionary": false
+    },
+    {
+      "elementType": "layerType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "lab",
+        "DirectSimpleShear"
+      ],
+      "description": "Direct Simple Shear-forsøk",
+      "tags": [],
+      "abstract": false,
+      "superType": {
+        "qName": [
+          "no",
+          "ngu",
+          "nadag",
+          "lab",
+          "AvansertGeotekniskLabTest"
+        ]
+      },
+      "properties": [
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "standard"
+          ],
+          "description": "standard som er benyttet:\nNS-EN ISO 17892-10:2018\nSN-CEN ISO/TS 17892-10:2004",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "lab",
+              "StandardDSSKode"
+            ]
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "metningsgrad"
+          ],
+          "description": "metningsgrad. Enhet: %.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Prosent"
+            ],
+            "sourceFile": "nadag-enheter.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "aksialspenningEtterKonsolidering"
+          ],
+          "description": "aksialspenning etter konsolidering. Enhet: kPa.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Trykk"
+            ],
+            "sourceFile": "nadag-enheter.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "volumtøyningUnderKonsolideringDirectSimpleShear"
+          ],
+          "description": "volumtøyning under konsolidering. Enhet: %.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Prosent"
+            ],
+            "sourceFile": "nadag-enheter.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "aksialtøyningUnderKonsolidering"
+          ],
+          "description": "aksialtøyning under konsolidering. Enhet: %.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Prosent"
+            ],
+            "sourceFile": "nadag-enheter.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "drenasjeUnderSkjær"
+          ],
+          "description": "I DSS simulerer man udrenert tilstand under skjærfasen ved å regulere aksiallasten (øke eller senke) for å holde konstant volum (constant volume, CV). Drenert tilstand simuleres ved å holde konstant last (constant load, CL).",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "lab",
+              "DrenasjeUnderSkjærKode"
+            ]
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "statiskForsøk"
+          ],
+          "description": "ved nei: syklisk forsøk",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
+              "Boolean"
+            ],
+            "sourceFile": "nadag-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        }
+      ]
+    },
+    {
+      "elementType": "layerType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "lab",
+        "EnaksialSeriedata"
+      ],
+      "description": "Tidsseriedata for enaksialt trykkforsøk",
+      "tags": [],
+      "abstract": false,
+      "superType": {
+        "qName": [
+          "no",
+          "ngu",
+          "nadag",
+          "lab",
+          "AvansertGeotekniskLabTestSeriedata"
+        ]
+      },
+      "properties": []
+    },
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "lab",
+        "FasetypeØdometerKode"
+      ],
+      "description": "Fasetype i ødometerforsøk",
+      "tags": [],
+      "items": [
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Belastning"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Avlastning"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Kryp"
+          ],
+          "tags": []
+        }
+      ],
+      "asDictionary": false
+    },
+    {
+      "elementType": "layerType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "lab",
+        "ØdometerSeriedata"
+      ],
+      "description": "Tidsseriedata for ødometerforsøk",
+      "tags": [],
+      "abstract": false,
+      "superType": {
+        "qName": [
+          "no",
+          "ngu",
+          "nadag",
+          "lab",
+          "AvansertGeotekniskLabTestSeriedata"
+        ]
+      },
+      "properties": [
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "poretrykk"
+          ],
+          "description": "poretrykk. Enhet: kPa.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Poretrykk"
+            ],
+            "sourceFile": "nadag-enheter.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "fasetype"
+          ],
+          "description": "fasetype",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "lab",
+              "FasetypeØdometerKode"
+            ]
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        }
+      ]
+    },
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "lab",
+        "FasetypeTreaksialKode"
+      ],
+      "description": "Fasetype i treaksialforsøk",
+      "tags": [],
+      "items": [
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Metning"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "B_sjekk"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Konsolidering"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Pre_shearing"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Skjær"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Permeabilitet"
+          ],
+          "tags": []
+        }
+      ],
+      "asDictionary": false
+    },
+    {
+      "elementType": "layerType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "lab",
+        "TreaksialSeriedata"
+      ],
+      "description": "Tidsseriedata for treaksialforsøk",
+      "tags": [],
+      "abstract": false,
+      "superType": {
+        "qName": [
+          "no",
+          "ngu",
+          "nadag",
+          "lab",
+          "AvansertGeotekniskLabTestSeriedata"
+        ]
+      },
+      "properties": [
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "fasetype"
+          ],
+          "description": "fasetype",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "lab",
+              "FasetypeTreaksialKode"
+            ]
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "poretrykkIMidtenAvPrøven"
+          ],
+          "description": "\"pore pressure at the mid height of the specimen\" iht. NS-EN ISO 17892-9:2018. Enhet: kPa.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Poretrykk"
+            ],
+            "sourceFile": "nadag-enheter.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "baktrykk"
+          ],
+          "description": "\"back pressure\" iht. NS-EN ISO 17892-9:2018. Enhet: kPa.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Trykk"
+            ],
+            "sourceFile": "nadag-enheter.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "volumtøyning"
+          ],
+          "description": "\"volumetric strain\" iht. NS-EN ISO 17892-9:2018. Angitt i % av initiell prøvevolum. Vær obs på at dette kan være misvisende under metning. Enhet: %.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Prosent"
+            ],
+            "sourceFile": "nadag-enheter.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "membranKorreksjonBrukt"
+          ],
+          "description": "\"membrane correction applied\" iht. NS-EN ISO 17892-9:2018. Skal være hensyntatt i spenninger som rapporteres. Beregnes etter NS-EN ISO 17892-9:2018 7.2.3. Enhet: kPa.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Trykk"
+            ],
+            "sourceFile": "nadag-enheter.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "filterpapirKorreksjonBrukt"
+          ],
+          "description": "\"filter paper correction applied\" iht. NS-EN ISO 17892-9:2018. Skal være hensyntatt i spenninger som rapporteres. Beregnes etter NS-EN ISO 17892-9:2018 7.2.4. Enhet: kPa.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Trykk"
+            ],
+            "sourceFile": "nadag-enheter.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "horisontalTotalspenning"
+          ],
+          "description": "\"horizontal total stress at the mid height of the specimen\" iht. NS-EN ISO 17892-9:2018. Tilsvarer radialspenning. Enhet: kPa.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Trykk"
+            ],
+            "sourceFile": "nadag-enheter.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        }
+      ]
+    },
+    {
+      "elementType": "layerType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "lab",
+        "PermeabilitetSeriedata"
+      ],
+      "description": "Tidsseriedata for permeabilitetsforsøk",
+      "tags": [],
+      "abstract": false,
+      "superType": {
+        "qName": [
+          "no",
+          "ngu",
+          "nadag",
+          "lab",
+          "AvansertGeotekniskLabTestSeriedata"
+        ]
+      },
+      "properties": [
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "strømningshastighet"
+          ],
+          "description": "\"flow rate\" iht. NS-EN ISO 17892-11:2019. Enhet: m/s.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Hastighet"
+            ],
+            "sourceFile": "nadag-enheter.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "permeabilitetsKoeffisient"
+          ],
+          "description": "\"coefficient of permeability\" iht. NS-EN ISO 17892-11:2019. Enhet: m/s.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Hastighet"
+            ],
+            "sourceFile": "nadag-enheter.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "gradient"
+          ],
+          "description": "\"hydraulic gradient\" iht. NS-EN ISO 17892-11:2019. Dimensjonsløs.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
+              "Real"
+            ],
+            "sourceFile": "nadag-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "permeabilitetsKoeffisientTemperaturKorrigert"
+          ],
+          "description": "\"coefficient of permeability corrected to a specific reference temperature\" iht. NS-EN ISO 17892-11:2019. Enhet: m/s.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Hastighet"
+            ],
+            "sourceFile": "nadag-enheter.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "poretall"
+          ],
+          "description": "\"void ratio\" iht. NS-EN ISO 17892-11:2019. Dimensjonsløs.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
+              "Real"
+            ],
+            "sourceFile": "nadag-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "strømningsvolumInn"
+          ],
+          "description": "\"inflow volume\" iht. NS-EN ISO 17892-11:2019. Enhet: mm3/s.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Volumstrøm"
+            ],
+            "sourceFile": "nadag-enheter.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "strømningsvolumUt"
+          ],
+          "description": "\"outflow volume\" iht. NS-EN ISO 17892-11:2019. Enhet: mm3/s.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Volumstrøm"
+            ],
+            "sourceFile": "nadag-enheter.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        }
+      ]
+    },
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "lab",
+        "FasetypeKode"
+      ],
+      "description": "Fasetype i Direct Simple Shear-forsøk",
+      "tags": [],
+      "items": [
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Konsolidering"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Skjær"
+          ],
+          "tags": []
+        }
+      ],
+      "asDictionary": false
+    },
+    {
+      "elementType": "layerType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "lab",
+        "DirectSimpleShearSeriedata"
+      ],
+      "description": "Tidsseriedata for Direct Simple Shear-forsøk",
+      "tags": [],
+      "abstract": false,
+      "superType": {
+        "qName": [
+          "no",
+          "ngu",
+          "nadag",
+          "lab",
+          "AvansertGeotekniskLabTestSeriedata"
+        ]
+      },
+      "properties": [
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "fasetype"
+          ],
+          "description": "fasetype",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "lab",
+              "FasetypeKode"
+            ]
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "volumtøyning"
+          ],
+          "description": "volumtøyning. Angitt i % av initiell prøvevolum. Enhet: %.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Prosent"
+            ],
+            "sourceFile": "nadag-enheter.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "skjærtøyning"
+          ],
+          "description": "skjærtøyning. Angitt i % av initiell prøvevolum. Enhet: %.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Prosent"
+            ],
+            "sourceFile": "nadag-enheter.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "horisontalSkjærspenning"
+          ],
+          "description": "horisontal skjærspenning. Enhet: kPa.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Trykk"
+            ],
+            "sourceFile": "nadag-enheter.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "poretrykk"
+          ],
+          "description": "poretrykk. Angitt i kPa. Under CV DSS er dette poretrykket \"simulert\" ved å logge endringen i aksialspenning som er nødvendig for å holde konstant volum av prøven.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Poretrykk"
+            ],
+            "sourceFile": "nadag-enheter.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "poretall"
+          ],
+          "description": "poretall. Dimensjonsløs.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
+              "Real"
+            ],
+            "sourceFile": "nadag-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        }
+      ]
+    }
+  ]
+}

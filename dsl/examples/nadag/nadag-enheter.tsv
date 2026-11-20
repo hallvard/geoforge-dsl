@@ -1,0 +1,36 @@
+﻿Type	Basetype	Enhet	Standard skala	Standard enhet	Beskrivelse (no)	Description (en)	Antall egenskaper	Med annen skala
+Lengde	Real	m		m	lengde	length	78	6
+LengdeHeltall	Integer	m	c	cm	lengde som heltall, normalt i centimeter	length as an integer, normally in centimetres	2	0
+Poretrykk	Real	Pa	k	kPa	trykk i porevann	pore water pressure	14	0
+Trykk	Real	Pa	k	kPa	trykk	pressure	4	1
+Skjærfasthet	Real	Pa	k	kPa	skjærfasthet	shear strength	6	0
+Sidefriksjon	Real	Pa	k	kPa	sidefriksjon, friksjonskraft pr. areal av friksjonshylse	sleeve friction, friction force per area of the friction sleeve	4	1
+Spissmotstand	Real	Pa	M	MPa	spissmotstand, spisskraft pr. tverrsnittsareal av trykksonde	cone resistance, tip force per cross-section area of the probe	3	0
+Kraft	Real	N	k	kN	kraft	force	2	0
+Nedpressingskraft	Real	N	k	kN	kraft ved nedpressing av sonderingsutstyr	force applied when pushing sounding equipment	7	0
+Dreiemoment	Real	N·m	k	kN·m	dreiemoment / vridningsmoment	torque	4	0
+Prosent	Real	%		%	andel i prosent	percentage	6	0
+ProsentHeltall	Integer	%		%	andel i prosent som heltall	percentage as an integer	1	0
+Vinkel	Real	°		°	vinkel i grader	angle in degrees	3	0
+VinkelHeltall	Integer	°		°	vinkel i hele grader	angle in whole degrees	2	0
+Temperatur	Real	°C		°C	temperatur	temperature	2	0
+Densitet	Real	kg/m3		kg/m3	densitet (masse pr. volum)	density (mass per volume)	3	0
+Masse	Real	g		g	masse	mass	1	0
+Tyngde	Real	N/m3	k	kN/m3	tyngde (vekt pr. volum)	unit weight (weight per volume)	1	0
+Flateinnhold	Real	m2		m2	areal	area	1	0
+Hastighet	Real	m/s		m/s	hastighet	velocity	2	1
+Volumstrøm	Real	mm3/s		mm3/s	volumstrøm	volume flow rate	2	0
+HastighetPerMinutt	Real	m/min		m/min	hastighet angitt i meter pr. minutt	velocity in metres per minute	4	0
+Omdreiningshastighet	Real	omdr/min		omdr/min	omdreininger pr. minutt	revolutions per minute	3	0
+Slagfrekvens	Real	slag/min		slag/min	antall slag pr. minutt	blows per minute	2	0
+SlagPerMeter	Real	slag/m		slag/m	antall slag pr. meter	blows per metre	1	0
+Rammotstand	Real	slag/0,2m		slag/0,2m	antall slag pr. 0,2 meter	blows per 0.2 metre	1	0
+Vannføring	Real	l/min		l/min	vannmengde pr. minutt	water flow per minute	1	0
+ElektriskSpenning	Real	V	m	mV	elektrisk spenning (potensial)	electric potential	1	0
+Resistivitet	Real	Ω·m		Ω·m	elektrisk resistivitet	electrical resistivity	1	0
+Ledningsevne	Real	S/cm	µ	µS/cm	elektrisk ledningsevne	electrical conductivity	1	0
+Turbiditet	Real	NTU		NTU	turbiditet (uklarhet)	turbidity	1	0
+TidSekund	Integer	s		s	tid i sekunder	time in seconds	1	0
+Tid	Real	s		s	tid som desimaltall	time as a real number	2	0
+TidMinutt	Integer	min		min	tid i minutter	time in minutes	1	0
+SekunderPerMeter	Integer	s/m		s/m	tid i sekunder pr. meter	time in seconds per metre	3	0

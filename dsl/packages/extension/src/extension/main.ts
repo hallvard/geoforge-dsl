@@ -1,12 +1,10 @@
 import * as path from 'node:path';
 import * as fs from 'node:fs';
-import * as fsp from 'node:fs/promises';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import * as vscode from 'vscode';
 import type { LanguageClientOptions, ServerOptions } from 'vscode-languageclient/node.js';
 import { LanguageClient, TransportKind } from 'vscode-languageclient/node.js';
-import type { JavaGeneratorConfig } from './java-generator-config.js';
 import { discoverGeneratorTargets, runGeneratorTarget } from './generator-targets.js';
 
 let client: LanguageClient;
@@ -141,14 +139,9 @@ async function generateJavaDto(context: vscode.ExtensionContext): Promise<void> 
         return;
     }
 
-    const workspaceRoot = getWorkspaceRoot(modelFile) ?? path.dirname(modelFile);
-    const configPath = await ensureJavaGeneratorConfigFile(workspaceRoot);
-    if (!configPath) {
-        vscode.window.showErrorMessage('Java generator config file not found. Create geoforge-java-generator.json in workspace root.');
-        return;
-    }
-
-    await runJavaDtoGeneratorMain(jarPath, modelFile, configPath);
+    // The generator merges the java-options.json files from the workspace root down to the model's
+    // folder (see java-gen's JavaOptionsLoader), and generates every file reachable from the model.
+    await runJavaDtoGeneratorMain(jarPath, modelFile, getWorkspaceRoot(modelFile));
 }
 
 export function deactivate(): Thenable<void> | undefined {
@@ -205,7 +198,7 @@ async function runGeoforgeCli(args: string[], sourceFilePath: string, extensionP
 async function runJavaDtoGeneratorMain(
     jarPath: string,
     modelFile: string,
-    configPath: string
+    workspaceRoot: string | undefined
 ): Promise<boolean> {
     try {
         const classpath = [jarPath, path.join(path.dirname(jarPath), 'libs', '*')].join(path.delimiter);
@@ -216,17 +209,14 @@ async function runJavaDtoGeneratorMain(
                 classpath,
                 'no.geoforge.dtogen.GeoForgeDtoGeneratorMain',
                 modelFile,
-                configPath
+                ...(workspaceRoot ? ['--workspace', workspaceRoot] : [])
             ],
             {
                 cwd: path.dirname(modelFile)
             }
         );
 
-        const { outputDirectory, basePackage } = await resolveJavaDtoOutputOptions(configPath);
-        const details = [`Input file: ${modelFile}`, `Output folder: ${outputDirectory}`, `Base package: ${basePackage}`].join('\n');
-        const message = stdout.trim() || `Java DTO generator finished.\n${details}`;
-
+        const message = stdout.trim() || `Java DTO generator finished.\nInput file: ${modelFile}`;
         if (stderr.trim()) {
             vscode.window.showWarningMessage(`${message}\n${stderr.trim()}`);
         } else {
@@ -241,40 +231,9 @@ async function runJavaDtoGeneratorMain(
     }
 }
 
-async function ensureJavaGeneratorConfigFile(workspaceRoot: string): Promise<string | undefined> {
-    const candidates = [
-        path.join(workspaceRoot, 'geoforge-java-generator.json'),
-        path.join(workspaceRoot, '.geoforge-java-generator.json'),
-        path.join(workspaceRoot, '.vscode', 'geoforge-java-generator.json')
-    ];
-
-    for (const candidate of candidates) {
-        if (fs.existsSync(candidate)) {
-            return candidate;
-        }
-    }
-
-    return undefined;
-}
-
-async function resolveJavaDtoOutputOptions(configPath: string): Promise<{ outputDirectory: string; basePackage: string }> {
-    const content = await fsp.readFile(configPath, 'utf-8');
-    const parsed = JSON.parse(content) as JavaGeneratorConfig;
-    const configDir = path.dirname(configPath);
-
-    const outputDirectory = parsed.destinationFolder
-        ? path.resolve(configDir, parsed.destinationFolder)
-        : path.resolve(configDir, 'generated-sources');
-    const basePackage = parsed.packagePrefix && parsed.packagePrefix.trim().length > 0
-        ? parsed.packagePrefix.trim()
-        : 'no.ngu.generated';
-
-    return { outputDirectory, basePackage };
-}
-
 /**
  * Opens the diagram(s) just generated: "<model>.geoforge.puml" for default options, or one
- * "<model>.<options name>.puml" per *.puml.options.json file (see cli's plantuml-options) -- told
+ * "<model>.<diagram name>.puml" per diagram in "<model>.puml-options.json" (see cli's plantuml-options) -- told
  * apart from stale ones left over from earlier runs by having been written since `startedAt`.
  * They are opened least recently visited first, so the one you were last looking at ends up focused.
  */

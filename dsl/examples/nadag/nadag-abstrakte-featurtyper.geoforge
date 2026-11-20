@@ -1,17 +1,20 @@
 package no.ngu.nadag.abstrakte_featurtyper
 
-import geoforge.lib
+import no.ngu.nadag.builtins
+import no.ngu.nadag.enheter
 import no.ngu.nadag
 import no.ngu.nadag.datatyper
 import no.ngu.nadag.generelle_typer
 import no.ngu.nadag.kodelister
 
+// import no.ngu.nadag.lab
+
 "metode som brukes i en geoteknisk borhullundersøkelse for å observere og måle egenskaper til de forskjellige jordlag <engelsk>method used in a geotechnical borehole investigation to observe and measure properties of the different soil layers</engelsk>"
   abstract feature GeotekniskInsituTest $alias="GeotechnicalInsituTest" extends Geotekniskmetode {
-  "lengde målt fra toppen av kurven/linja som beskriver borehullforløpet [m] <engelsk>distance measured from the top of  the curve describing the borehole geometry</engelsk>"
-    fraBorlengde?: Real
-  "lengde målt fra toppen av kurven/linja som beskriver borehullforløpet [m] <engelsk>distance measured from the top of  the curve describing the borehole geometry</engelsk>"
-    tilBorlengde?: Real
+  "lengde målt fra toppen av kurven/linja som beskriver borehullforløpet <engelsk>distance measured from the top of  the curve describing the borehole geometry</engelsk>"
+    fraBorlengde?: Lengde
+  "lengde målt fra toppen av kurven/linja som beskriver borehullforløpet <engelsk>distance measured from the top of  the curve describing the borehole geometry</engelsk>"
+    tilBorlengde?: Lengde
   "tidspunkt for start av in situ prøvningen<engelsk>start time for in situ testing</engelsk>"
     insituTestStartTidspunkt?: DateTime $alias="investigationStartDate"
   "tidspunkt for stopp av in situ prøvningen<engelsk>stop time for in situ testing</engelsk>"
@@ -42,8 +45,8 @@ import no.ngu.nadag.kodelister
     lenkeTilTileggsinfo?: CharacterString
   "beskrivelse av værforhold under utførelsen av borehullundersøkelsen\r\n<engelsk>\r\nWeather conditions - general description.\r\n</engelsk>"
     værforholdVedBoring?: CharacterString $alias="weatherConditions"
-  "Høyde for observasjon ved start observasjon [m]"
-    høyde?: Real
+  "Høyde for observasjon ved start observasjon"
+    høyde?: Lengde
   "Referansesystem for høydeangivelse, som EPSG-kode."
     høydeReferanse?: NADAG_Høyderef
   "Nummer på observasjon benyttet i den geotekniske undersøkelsen"
@@ -52,42 +55,51 @@ import no.ngu.nadag.kodelister
     eksternIdentifikasjon?: EksternIdentifikasjon
   "Når objektet ble opprettet i database (Nadag)"
     opprettetDato: DateTime
-  "dybde [m] fra terrengoverflaten til det nivå i grunnen der alle porene i jorden er mettet med vann og poretrykket begynner å stige <engelsk>depth [m] from the terrain surface to the level in the ground where all voids are saturated with water, and where the pore pressure starts to increase</engelsk>"
-    dybdeGrunnvannstand?: Real $alias="groundWaterDept, groundWaterLevel"
-  "diameter [mm] av forboret hull i en borhullundersøkelse <engelsk>diameter (mm)     of a predrilled hole in a borehole investigation</engelsk>"
-    forboretDiameter?: Real $alias="preBoringDiameter"
-  "Lengde[m] av forboret hull i en borhullundersøkelse <engelsk>Length[m] of a predrilled borehole in a borehole investigation<engelsk>"
-    forboretLengde?: Real $alias="preBoringLength"
+  "dybde fra terrengoverflaten til det nivå i grunnen der alle porene i jorden er mettet med vann og poretrykket begynner å stige <engelsk>depth from the terrain surface to the level in the ground where all voids are saturated with water, and where the pore pressure starts to increase</engelsk>"
+    dybdeGrunnvannstand?: Lengde $alias="groundWaterDept, groundWaterLevel"
+  "diameter av forboret hull i en borhullundersøkelse <engelsk>diameter (mm)     of a predrilled hole in a borehole investigation</engelsk>"
+    forboretDiameter?: Lengde $scale="m" $alias="preBoringDiameter"
+  "Lengde av forboret hull i en borhullundersøkelse <engelsk>Length of a predrilled borehole in a borehole investigation<engelsk>"
+    forboretLengde?: Lengde $alias="preBoringLength"
   "metode brukt til boring uten registrering av data<engelsk>pre boring method</engelsk>"
     forboringMetode?: CharacterString $alias="preBoringmethod"
   "tosifret tall som benyttes for å angi årsak til avslutning av borehullundersøkelse<engelsk>code used to explain the reason for termination of a borehole investigation<engelsk>"
     stoppKode?: GeotekniskStoppkode $alias="terminationCode"
-  "startlengde[m] for hvor forboring startet i en borhullundersøkelse <engelsk>start depth[m] where the predrilling in the  borehole investigation started<engelsk>"
-    forboretStartLengde?: Real $alias="preBoringStartLength"
+  "startlengde for hvor forboring startet i en borhullundersøkelse <engelsk>start depth where the predrilling in the  borehole investigation started<engelsk>"
+    forboretStartLengde?: Lengde $alias="preBoringStartLength"
 }
 
 "innsamling av fysisk prøvemateriale som inndeles i prøvedeler hvor det for hver prøvedel kan utføres ett eller flere geotekniske laboratorieforsøk <engelsk>sampling of physical material separated into sample parts, where one or several laboratory tests can be carried out on each part</engelsk>"
   abstract feature GeotekniskPrøvetaking $alias="GeotechnicalSampling" extends Geotekniskmetode {
-  "lengde målt fra toppen av kurven/linja som beskriver borehullforløpet [m] <engelsk>distance measured from the top of  the curve describing the borehole geometry</engelsk>"
-    fraBorlengde?: Real
-  "lengde målt fra toppen av kurven/linja som beskriver borehullforløpet [m] <engelsk>distance measured from the top of  the curve describing the borehole geometry</engelsk>"
-    tilBorlengde?: Real
+  "lengde målt fra toppen av kurven/linja som beskriver borehullforløpet <engelsk>distance measured from the top of  the curve describing the borehole geometry</engelsk>"
+    fraBorlengde?: Lengde
+  "lengde målt fra toppen av kurven/linja som beskriver borehullforløpet <engelsk>distance measured from the top of  the curve describing the borehole geometry</engelsk>"
+    tilBorlengde?: Lengde
   "klassifisering av fysisk prøvemateriale, avhengig av type prøvetaking og jordart<engelsk>classification of sampled material, depending on type of sampling and soil type</engelsk>"
     prøvetype?: PrøvetakingType
-  "vekt pr. volumenhet [kg/m3] <engelsk>weight by unit of space (kg/m3)</engelsk>"
-    densitetPrøvetaking?: Real
+  prøvemetode: GeotekniskMetodeKode
+  "vekt pr. volumenhet <engelsk>weight by unit of space (kg/m3)</engelsk>"
+    densitetPrøvetaking?: Densitet
   "beskrivelse og resultater fra miljøteknisk undersøkelse <engelsk>description and results from environmental investigation<engelsk>"
     miljøtekniskUndersøkelse?: CharacterString
+
+  prøvedel*: GeotekniskPrøveDel
+}
+
+"del av fysisk prøvemateriale som det utføres ett eller flere geotekniske laboratorieforsøk på"
+abstract feature GeotekniskPrøveDel $alias="GeotechnicalSamplePart" {
+    fraBorlengdePrøvedel: Lengde
+    labundersøkelse*: no.ngu.nadag.lab.GeotekniskLabTest
 }
 
 "metode som brukes i en grunnundersøkelse for å måle penetrasjonsmotstanden i de forskjellige jordlag <engelsk>method used in a ground investigation to measure the penetration resistance of various soil layers</engelsk>"
   abstract feature GeotekniskSondering $alias="GeotechnicalSounding" extends Geotekniskmetode {
-  "lengde målt fra toppen av kurven/linja som beskriver borehullforløpet [m] <engelsk>distance measured from the top of  the curve describing the borehole geometry</engelsk>"
-    fraBorlengde?: Real
-  "lengde målt fra toppen av kurven/linja som beskriver borehullforløpet [m] <engelsk>distance measured from the top of  the curve describing the borehole geometry</engelsk>"
-    tilBorlengde?: Real
-  "tykkelse på torvlag i meter [m] <engelsk>thickness of peat in meter</engelsk>"
-    torvTykkelse?: Real
+  "lengde målt fra toppen av kurven/linja som beskriver borehullforløpet <engelsk>distance measured from the top of  the curve describing the borehole geometry</engelsk>"
+    fraBorlengde?: Lengde
+  "lengde målt fra toppen av kurven/linja som beskriver borehullforløpet <engelsk>distance measured from the top of  the curve describing the borehole geometry</engelsk>"
+    tilBorlengde?: Lengde
+  "tykkelse på torvlag i meter <engelsk>thickness of peat in meter</engelsk>"
+    torvTykkelse?: Lengde
 }
 
 "Abstrakt objekttype for å samle felles-egenskaper for en del geotekniske prøver."
@@ -172,18 +184,18 @@ import no.ngu.nadag.kodelister
     boreBeskrivelse?: CharacterString $alias="description"
   "detaljert beskrivelse av borhullets geometri, dvs. et en-dimensjonalt referansesystem nedover i senterlinjen av borehullet\r\n\r\n<engelsk>\r\ndetailed description of the borehole geometry, i.e. a one-dimensional reference system along the borehole centerline\r\n</engelsk>"
     geometry borehullForløp?: Kurve $alias="drilledCurve,  geometryCurve..."
-  "vinkelen mellom en referansevektor i et referanseplan og en annen vektor i det samme planet som peker mot noe av interesse [°]\r\n\r\n<engelsk>\r\nThe vector from an observer (origin) to a point of interest is projected perpendicularly onto a reference plane, the angle between the projected vector and the reference vector on the reference plane is called the azimuth\r\n</engelsk>"
-    boretAzimuth?: Real
-  "helning hvor 90 grader er vertikalt, 0 grader er horisontalt [°]\r\n\r\n<engelsk>\r\nthe inclination of the borehole\r\n\r\nNote: 90 degrees represent the vertical inclination and 0 degrees the horizontal\r\n</engelsk>"
-    boretHelningsgrad?: Real $alias="inclination, slope"
-  "total lengde av borehullets forløp, tilsvarer dyp ved vertikal boring [m]\r\n\r\n<engelsk>\r\ntotal length of the investigation in the physical borehole, the same as depth in a vertical borehole\r\n</engelsk>"
-    boretLengde?: Real $alias="boringLength (Depth),"
+  "vinkelen mellom en referansevektor i et referanseplan og en annen vektor i det samme planet som peker mot noe av interesse\r\n\r\n<engelsk>\r\nThe vector from an observer (origin) to a point of interest is projected perpendicularly onto a reference plane, the angle between the projected vector and the reference vector on the reference plane is called the azimuth\r\n</engelsk>"
+    boretAzimuth?: Vinkel
+  "helning hvor 90 grader er vertikalt, 0 grader er horisontalt\r\n\r\n<engelsk>\r\nthe inclination of the borehole\r\n\r\nNote: 90 degrees represent the vertical inclination and 0 degrees the horizontal\r\n</engelsk>"
+    boretHelningsgrad?: Vinkel $alias="inclination, slope"
+  "total lengde av borehullets forløp, tilsvarer dyp ved vertikal boring\r\n\r\n<engelsk>\r\ntotal length of the investigation in the physical borehole, the same as depth in a vertical borehole\r\n</engelsk>"
+    boretLengde?: Lengde $alias="boringLength (Depth),"
   "dybde til fjell som ikke er målt men basert på tolkning\r\n\r\n<engelsk>\r\ndepth to bedrock based on interpretation\r\n</engelsk>"
     boretLengdeTilBerg?: BorlengdeTilBerg
-  "avstanden fra måleutstyret og ned til det punkt på jordoverflaten hvor boring/måling faktisk starter [m]\r\n\r\nMerknad: Borehullundersøkelsens posisjon er vanligvis angitt med x,y,z-koordinat. Disse verdiene representerer vanligvis et punkt på jordoverflaten. Dybden fra denne gitte posisjon vil da være 0. Hvis boringen derimot er utført fra flåte,  skip eller is, er det viktig at dybdeFraGittPosisjon blir angitt. Denne vil da være avstanden fra måleutstyrets senter (0 dybde) og ned til havbunnen, innsjøbunnen eller elvebunnen hvor sonderingen/boringen faktisk starter fra).\r\n\r\n<engelsk>\r\ndistance from the drill or measure equipment down to the vertical level where the borehole/measurement actually begins\r\n\r\nNote: This is important to specify if the drilling/sounding is performed from e.g. a raft, ship or from ice. The depth will then be the depth from the measuring equipments origin (0 depth) and down to where drilling/sounding actually begins (on the sea surface, bottom of a lake or river, etc.)\r\n\r\n</engelsk>"
-    dybdeFraGittPosisjon?: Real $alias="depthFromRaft"
-  "den lengden hvor sonderingsutstyret befinner seg i vann [m]\r\n\r\nMerknad: Av spesiell interesse hvis boring er utført fra is eller fra flåte/skip.\r\n\r\n<engelsk>\r\nfree water depth at the location of the sounding [m] \r\n\r\nNote: Of special interest if drilling is performed from raft or ice.\r\n</engelsk>"
-    dybdeFraVannoverflaten?: Real $alias="freeWaterDepth"
+  "avstanden fra måleutstyret og ned til det punkt på jordoverflaten hvor boring/måling faktisk starter\r\n\r\nMerknad: Borehullundersøkelsens posisjon er vanligvis angitt med x,y,z-koordinat. Disse verdiene representerer vanligvis et punkt på jordoverflaten. Dybden fra denne gitte posisjon vil da være 0. Hvis boringen derimot er utført fra flåte,  skip eller is, er det viktig at dybdeFraGittPosisjon blir angitt. Denne vil da være avstanden fra måleutstyrets senter (0 dybde) og ned til havbunnen, innsjøbunnen eller elvebunnen hvor sonderingen/boringen faktisk starter fra).\r\n\r\n<engelsk>\r\ndistance from the drill or measure equipment down to the vertical level where the borehole/measurement actually begins\r\n\r\nNote: This is important to specify if the drilling/sounding is performed from e.g. a raft, ship or from ice. The depth will then be the depth from the measuring equipments origin (0 depth) and down to where drilling/sounding actually begins (on the sea surface, bottom of a lake or river, etc.)\r\n\r\n</engelsk>"
+    dybdeFraGittPosisjon?: Lengde $alias="depthFromRaft"
+  "den lengden hvor sonderingsutstyret befinner seg i vann\r\n\r\nMerknad: Av spesiell interesse hvis boring er utført fra is eller fra flåte/skip.\r\n\r\n<engelsk>\r\nfree water depth at the location of the sounding \r\n\r\nNote: Of special interest if drilling is performed from raft or ice.\r\n</engelsk>"
+    dybdeFraVannoverflaten?: Lengde $alias="freeWaterDepth"
   "lenke til hvor en finner tilleggsinformasjon om borehullsundersøkelsen\r\n\r\nMerknad: URL/URI for aktuelt dokument, bilde, video etc. \r\n\r\n<engelsk>\r\nlink to extra information about the borehole investigation\r\nNote: URL/URI for the particular document, picture, video \r\n</engelsk>"
     lenkeTilTileggsinfo?: CharacterString
   "referanse til opphavsmaterialet, kildematerialet, organisasjons/publiseringskilde\r\n\r\nMerknad: \r\nKan også beskrive navn på person og årsak til oppdatering\r\n\r\n<engelsk>\r\nreference to copyright, source, organization/publication source\r\n\r\nNote: May also include name of person and cause of update\r\n\r\n</engelsk>"

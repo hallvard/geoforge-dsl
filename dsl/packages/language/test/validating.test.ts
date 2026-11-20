@@ -78,6 +78,47 @@ describe('Validating', () => {
         const errors = (document.diagnostics ?? []).filter(d => d.severity === 1);
         expect(errors).toHaveLength(0);
       });
+
+      const quantityModel = `
+          model ngu.nadag
+
+          builtin Real
+          builtin Trykk(base=Real, unit="Pa", scale="k")
+          datatype Data {
+            fasthet: Trykk
+            spiss: Trykk $scale="M"
+          }
+      `;
+
+      test('allow changing the scale of a quantity', async () => {
+        document = await parse(quantityModel);
+        const errors = (document.diagnostics ?? []).filter(d => d.severity === 1);
+        expect(errors).toHaveLength(0);
+      });
+
+      test('reject changing the unit of a quantity', async () => {
+        document = await parse(quantityModel.replace('spiss: Trykk $scale="M"', 'spiss: Trykk $unit="bar"'));
+        const errors = (document.diagnostics ?? []).filter(d => d.severity === 1);
+        expect(errors.some(d => d.message.includes('cannot change the unit'))).toBe(true);
+      });
+
+      test('reject a scale that is not an SI prefix', async () => {
+        document = await parse(quantityModel.replace('$scale="M"', '$scale="X"'));
+        const errors = (document.diagnostics ?? []).filter(d => d.severity === 1);
+        expect(errors.some(d => d.message.includes('SI prefix'))).toBe(true);
+      });
+
+      test('reject a scale on a type that is not a quantity', async () => {
+        document = await parse(quantityModel.replace('spiss: Trykk $scale="M"', 'spiss: Real $scale="M"'));
+        const errors = (document.diagnostics ?? []).filter(d => d.severity === 1);
+        expect(errors.some(d => d.message.includes('quantity'))).toBe(true);
+      });
+
+      test('require a numeric base for a quantity', async () => {
+        document = await parse(quantityModel.replace('base=Real', 'base=Date'));
+        const errors = (document.diagnostics ?? []).filter(d => d.severity === 1);
+        expect(errors.some(d => d.message.includes('base=Real or base=Integer'))).toBe(true);
+      });
 });
 
 function checkDocumentValid(document: LangiumDocument): string | undefined {

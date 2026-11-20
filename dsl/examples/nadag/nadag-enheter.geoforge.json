@@ -1,0 +1,830 @@
+{
+  "elementType": "package",
+  "name": [
+    "no",
+    "ngu",
+    "nadag",
+    "enheter"
+  ],
+  "tags": [],
+  "types": [
+    {
+      "elementType": "builtinType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "enheter",
+        "Lengde"
+      ],
+      "description": "lengde. Enhet: m. <engelsk>length. Unit: m.</engelsk>",
+      "tags": [],
+      "params": [
+        {
+          "name": "base",
+          "value": "Real"
+        },
+        {
+          "name": "unit",
+          "value": "m"
+        }
+      ]
+    },
+    {
+      "elementType": "builtinType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "enheter",
+        "LengdeHeltall"
+      ],
+      "description": "lengde som heltall, normalt i centimeter. Enhet: cm. <engelsk>length as an integer, normally in centimetres. Unit: cm.</engelsk>",
+      "tags": [],
+      "params": [
+        {
+          "name": "base",
+          "value": "Integer"
+        },
+        {
+          "name": "unit",
+          "value": "m"
+        },
+        {
+          "name": "scale",
+          "value": "c"
+        }
+      ]
+    },
+    {
+      "elementType": "builtinType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "enheter",
+        "Poretrykk"
+      ],
+      "description": "trykk i porevann. Enhet: kPa. <engelsk>pore water pressure. Unit: kPa.</engelsk>",
+      "tags": [],
+      "params": [
+        {
+          "name": "base",
+          "value": "Real"
+        },
+        {
+          "name": "unit",
+          "value": "Pa"
+        },
+        {
+          "name": "scale",
+          "value": "k"
+        }
+      ]
+    },
+    {
+      "elementType": "builtinType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "enheter",
+        "Trykk"
+      ],
+      "description": "trykk. Enhet: kPa. <engelsk>pressure. Unit: kPa.</engelsk>",
+      "tags": [],
+      "params": [
+        {
+          "name": "base",
+          "value": "Real"
+        },
+        {
+          "name": "unit",
+          "value": "Pa"
+        },
+        {
+          "name": "scale",
+          "value": "k"
+        }
+      ]
+    },
+    {
+      "elementType": "builtinType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "enheter",
+        "Skjærfasthet"
+      ],
+      "description": "skjærfasthet. Enhet: kPa. <engelsk>shear strength. Unit: kPa.</engelsk>",
+      "tags": [],
+      "params": [
+        {
+          "name": "base",
+          "value": "Real"
+        },
+        {
+          "name": "unit",
+          "value": "Pa"
+        },
+        {
+          "name": "scale",
+          "value": "k"
+        }
+      ]
+    },
+    {
+      "elementType": "builtinType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "enheter",
+        "Sidefriksjon"
+      ],
+      "description": "sidefriksjon, friksjonskraft pr. areal av friksjonshylse. Enhet: kPa. <engelsk>sleeve friction, friction force per area of the friction sleeve. Unit: kPa.</engelsk>",
+      "tags": [],
+      "params": [
+        {
+          "name": "base",
+          "value": "Real"
+        },
+        {
+          "name": "unit",
+          "value": "Pa"
+        },
+        {
+          "name": "scale",
+          "value": "k"
+        }
+      ]
+    },
+    {
+      "elementType": "builtinType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "enheter",
+        "Spissmotstand"
+      ],
+      "description": "spissmotstand, spisskraft pr. tverrsnittsareal av trykksonde. Enhet: MPa. <engelsk>cone resistance, tip force per cross-section area of the probe. Unit: MPa.</engelsk>",
+      "tags": [],
+      "params": [
+        {
+          "name": "base",
+          "value": "Real"
+        },
+        {
+          "name": "unit",
+          "value": "Pa"
+        },
+        {
+          "name": "scale",
+          "value": "M"
+        }
+      ]
+    },
+    {
+      "elementType": "builtinType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "enheter",
+        "Kraft"
+      ],
+      "description": "kraft. Enhet: kN. <engelsk>force. Unit: kN.</engelsk>",
+      "tags": [],
+      "params": [
+        {
+          "name": "base",
+          "value": "Real"
+        },
+        {
+          "name": "unit",
+          "value": "N"
+        },
+        {
+          "name": "scale",
+          "value": "k"
+        }
+      ]
+    },
+    {
+      "elementType": "builtinType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "enheter",
+        "Nedpressingskraft"
+      ],
+      "description": "kraft ved nedpressing av sonderingsutstyr. Enhet: kN. <engelsk>force applied when pushing sounding equipment. Unit: kN.</engelsk>",
+      "tags": [],
+      "params": [
+        {
+          "name": "base",
+          "value": "Real"
+        },
+        {
+          "name": "unit",
+          "value": "N"
+        },
+        {
+          "name": "scale",
+          "value": "k"
+        }
+      ]
+    },
+    {
+      "elementType": "builtinType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "enheter",
+        "Dreiemoment"
+      ],
+      "description": "dreiemoment / vridningsmoment. Enhet: kN·m. <engelsk>torque. Unit: kN·m.</engelsk>",
+      "tags": [],
+      "params": [
+        {
+          "name": "base",
+          "value": "Real"
+        },
+        {
+          "name": "unit",
+          "value": "N·m"
+        },
+        {
+          "name": "scale",
+          "value": "k"
+        }
+      ]
+    },
+    {
+      "elementType": "builtinType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "enheter",
+        "Prosent"
+      ],
+      "description": "andel i prosent. Enhet: %. <engelsk>percentage. Unit: %.</engelsk>",
+      "tags": [],
+      "params": [
+        {
+          "name": "base",
+          "value": "Real"
+        },
+        {
+          "name": "unit",
+          "value": "%"
+        }
+      ]
+    },
+    {
+      "elementType": "builtinType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "enheter",
+        "ProsentHeltall"
+      ],
+      "description": "andel i prosent som heltall. Enhet: %. <engelsk>percentage as an integer. Unit: %.</engelsk>",
+      "tags": [],
+      "params": [
+        {
+          "name": "base",
+          "value": "Integer"
+        },
+        {
+          "name": "unit",
+          "value": "%"
+        }
+      ]
+    },
+    {
+      "elementType": "builtinType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "enheter",
+        "Vinkel"
+      ],
+      "description": "vinkel i grader. Enhet: °. <engelsk>angle in degrees. Unit: °.</engelsk>",
+      "tags": [],
+      "params": [
+        {
+          "name": "base",
+          "value": "Real"
+        },
+        {
+          "name": "unit",
+          "value": "°"
+        }
+      ]
+    },
+    {
+      "elementType": "builtinType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "enheter",
+        "VinkelHeltall"
+      ],
+      "description": "vinkel i hele grader. Enhet: °. <engelsk>angle in whole degrees. Unit: °.</engelsk>",
+      "tags": [],
+      "params": [
+        {
+          "name": "base",
+          "value": "Integer"
+        },
+        {
+          "name": "unit",
+          "value": "°"
+        }
+      ]
+    },
+    {
+      "elementType": "builtinType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "enheter",
+        "Temperatur"
+      ],
+      "description": "temperatur. Enhet: °C. <engelsk>temperature. Unit: °C.</engelsk>",
+      "tags": [],
+      "params": [
+        {
+          "name": "base",
+          "value": "Real"
+        },
+        {
+          "name": "unit",
+          "value": "°C"
+        }
+      ]
+    },
+    {
+      "elementType": "builtinType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "enheter",
+        "Densitet"
+      ],
+      "description": "densitet (masse pr. volum). Enhet: kg/m3. <engelsk>density (mass per volume). Unit: kg/m3.</engelsk>",
+      "tags": [],
+      "params": [
+        {
+          "name": "base",
+          "value": "Real"
+        },
+        {
+          "name": "unit",
+          "value": "kg/m3"
+        }
+      ]
+    },
+    {
+      "elementType": "builtinType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "enheter",
+        "Masse"
+      ],
+      "description": "masse. Enhet: g. <engelsk>mass. Unit: g.</engelsk>",
+      "tags": [],
+      "params": [
+        {
+          "name": "base",
+          "value": "Real"
+        },
+        {
+          "name": "unit",
+          "value": "g"
+        }
+      ]
+    },
+    {
+      "elementType": "builtinType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "enheter",
+        "Tyngde"
+      ],
+      "description": "tyngde (vekt pr. volum). Enhet: kN/m3. <engelsk>unit weight (weight per volume). Unit: kN/m3.</engelsk>",
+      "tags": [],
+      "params": [
+        {
+          "name": "base",
+          "value": "Real"
+        },
+        {
+          "name": "unit",
+          "value": "N/m3"
+        },
+        {
+          "name": "scale",
+          "value": "k"
+        }
+      ]
+    },
+    {
+      "elementType": "builtinType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "enheter",
+        "Flateinnhold"
+      ],
+      "description": "areal. Enhet: m2. <engelsk>area. Unit: m2.</engelsk>",
+      "tags": [],
+      "params": [
+        {
+          "name": "base",
+          "value": "Real"
+        },
+        {
+          "name": "unit",
+          "value": "m2"
+        }
+      ]
+    },
+    {
+      "elementType": "builtinType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "enheter",
+        "Hastighet"
+      ],
+      "description": "hastighet. Enhet: m/s. <engelsk>velocity. Unit: m/s.</engelsk>",
+      "tags": [],
+      "params": [
+        {
+          "name": "base",
+          "value": "Real"
+        },
+        {
+          "name": "unit",
+          "value": "m/s"
+        }
+      ]
+    },
+    {
+      "elementType": "builtinType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "enheter",
+        "Volumstrøm"
+      ],
+      "description": "volumstrøm. Enhet: mm3/s. <engelsk>volume flow rate. Unit: mm3/s.</engelsk>",
+      "tags": [],
+      "params": [
+        {
+          "name": "base",
+          "value": "Real"
+        },
+        {
+          "name": "unit",
+          "value": "mm3/s"
+        }
+      ]
+    },
+    {
+      "elementType": "builtinType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "enheter",
+        "HastighetPerMinutt"
+      ],
+      "description": "hastighet angitt i meter pr. minutt. Enhet: m/min. <engelsk>velocity in metres per minute. Unit: m/min.</engelsk>",
+      "tags": [],
+      "params": [
+        {
+          "name": "base",
+          "value": "Real"
+        },
+        {
+          "name": "unit",
+          "value": "m/min"
+        }
+      ]
+    },
+    {
+      "elementType": "builtinType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "enheter",
+        "Omdreiningshastighet"
+      ],
+      "description": "omdreininger pr. minutt. Enhet: omdr/min. <engelsk>revolutions per minute. Unit: omdr/min.</engelsk>",
+      "tags": [],
+      "params": [
+        {
+          "name": "base",
+          "value": "Real"
+        },
+        {
+          "name": "unit",
+          "value": "omdr/min"
+        }
+      ]
+    },
+    {
+      "elementType": "builtinType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "enheter",
+        "Slagfrekvens"
+      ],
+      "description": "antall slag pr. minutt. Enhet: slag/min. <engelsk>blows per minute. Unit: slag/min.</engelsk>",
+      "tags": [],
+      "params": [
+        {
+          "name": "base",
+          "value": "Real"
+        },
+        {
+          "name": "unit",
+          "value": "slag/min"
+        }
+      ]
+    },
+    {
+      "elementType": "builtinType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "enheter",
+        "SlagPerMeter"
+      ],
+      "description": "antall slag pr. meter. Enhet: slag/m. <engelsk>blows per metre. Unit: slag/m.</engelsk>",
+      "tags": [],
+      "params": [
+        {
+          "name": "base",
+          "value": "Real"
+        },
+        {
+          "name": "unit",
+          "value": "slag/m"
+        }
+      ]
+    },
+    {
+      "elementType": "builtinType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "enheter",
+        "Rammotstand"
+      ],
+      "description": "antall slag pr. 0,2 meter. Enhet: slag/0,2m. <engelsk>blows per 0.2 metre. Unit: slag/0,2m.</engelsk>",
+      "tags": [],
+      "params": [
+        {
+          "name": "base",
+          "value": "Real"
+        },
+        {
+          "name": "unit",
+          "value": "slag/0,2m"
+        }
+      ]
+    },
+    {
+      "elementType": "builtinType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "enheter",
+        "Vannføring"
+      ],
+      "description": "vannmengde pr. minutt. Enhet: l/min. <engelsk>water flow per minute. Unit: l/min.</engelsk>",
+      "tags": [],
+      "params": [
+        {
+          "name": "base",
+          "value": "Real"
+        },
+        {
+          "name": "unit",
+          "value": "l/min"
+        }
+      ]
+    },
+    {
+      "elementType": "builtinType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "enheter",
+        "ElektriskSpenning"
+      ],
+      "description": "elektrisk spenning (potensial). Enhet: mV. <engelsk>electric potential. Unit: mV.</engelsk>",
+      "tags": [],
+      "params": [
+        {
+          "name": "base",
+          "value": "Real"
+        },
+        {
+          "name": "unit",
+          "value": "V"
+        },
+        {
+          "name": "scale",
+          "value": "m"
+        }
+      ]
+    },
+    {
+      "elementType": "builtinType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "enheter",
+        "Resistivitet"
+      ],
+      "description": "elektrisk resistivitet. Enhet: Ω·m. <engelsk>electrical resistivity. Unit: Ω·m.</engelsk>",
+      "tags": [],
+      "params": [
+        {
+          "name": "base",
+          "value": "Real"
+        },
+        {
+          "name": "unit",
+          "value": "Ω·m"
+        }
+      ]
+    },
+    {
+      "elementType": "builtinType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "enheter",
+        "Ledningsevne"
+      ],
+      "description": "elektrisk ledningsevne. Enhet: µS/cm. <engelsk>electrical conductivity. Unit: µS/cm.</engelsk>",
+      "tags": [],
+      "params": [
+        {
+          "name": "base",
+          "value": "Real"
+        },
+        {
+          "name": "unit",
+          "value": "S/cm"
+        },
+        {
+          "name": "scale",
+          "value": "µ"
+        }
+      ]
+    },
+    {
+      "elementType": "builtinType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "enheter",
+        "Turbiditet"
+      ],
+      "description": "turbiditet (uklarhet). Enhet: NTU. <engelsk>turbidity. Unit: NTU.</engelsk>",
+      "tags": [],
+      "params": [
+        {
+          "name": "base",
+          "value": "Real"
+        },
+        {
+          "name": "unit",
+          "value": "NTU"
+        }
+      ]
+    },
+    {
+      "elementType": "builtinType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "enheter",
+        "TidSekund"
+      ],
+      "description": "tid i sekunder. Enhet: s. <engelsk>time in seconds. Unit: s.</engelsk>",
+      "tags": [],
+      "params": [
+        {
+          "name": "base",
+          "value": "Integer"
+        },
+        {
+          "name": "unit",
+          "value": "s"
+        }
+      ]
+    },
+    {
+      "elementType": "builtinType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "enheter",
+        "Tid"
+      ],
+      "description": "tid som desimaltall. Enhet: s. <engelsk>time as a real number. Unit: s.</engelsk>",
+      "tags": [],
+      "params": [
+        {
+          "name": "base",
+          "value": "Real"
+        },
+        {
+          "name": "unit",
+          "value": "s"
+        }
+      ]
+    },
+    {
+      "elementType": "builtinType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "enheter",
+        "TidMinutt"
+      ],
+      "description": "tid i minutter. Enhet: min. <engelsk>time in minutes. Unit: min.</engelsk>",
+      "tags": [],
+      "params": [
+        {
+          "name": "base",
+          "value": "Integer"
+        },
+        {
+          "name": "unit",
+          "value": "min"
+        }
+      ]
+    },
+    {
+      "elementType": "builtinType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "enheter",
+        "SekunderPerMeter"
+      ],
+      "description": "tid i sekunder pr. meter. Enhet: s/m. <engelsk>time in seconds per metre. Unit: s/m.</engelsk>",
+      "tags": [],
+      "params": [
+        {
+          "name": "base",
+          "value": "Integer"
+        },
+        {
+          "name": "unit",
+          "value": "s/m"
+        }
+      ]
+    }
+  ]
+}
