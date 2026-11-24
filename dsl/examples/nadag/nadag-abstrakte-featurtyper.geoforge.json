@@ -1122,6 +1122,27 @@
         {
           "elementType": "compositeTypeProperty",
           "name": [
+            "prøvemetode"
+          ],
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "kodelister",
+              "GeotekniskMetodeKode"
+            ],
+            "sourceFile": "nadag-kodelister.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
             "densitetPrøvetaking"
           ],
           "description": "vekt pr. volumenhet <engelsk>weight by unit of space (kg/m3)</engelsk>",
@@ -1161,6 +1182,88 @@
           "multiplicity": {
             "lower": 0,
             "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "prøvedel"
+          ],
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "abstrakte_featurtyper",
+              "GeotekniskPrøveDel"
+            ]
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": -1
+          }
+        }
+      ]
+    },
+    {
+      "elementType": "layerType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "abstrakte_featurtyper",
+        "GeotekniskPrøveDel"
+      ],
+      "description": "del av fysisk prøvemateriale som det utføres ett eller flere geotekniske laboratorieforsøk på",
+      "tags": [
+        {
+          "name": "alias",
+          "value": "GeotechnicalSamplePart"
+        }
+      ],
+      "abstract": true,
+      "properties": [
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "fraBorlengdePrøvedel"
+          ],
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Lengde"
+            ],
+            "sourceFile": "nadag-enheter.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "labundersøkelse"
+          ],
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "lab",
+              "GeotekniskLabTest"
+            ],
+            "sourceFile": "nadag-lab.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": -1
           }
         }
       ]
