@@ -1,0 +1,19 @@
+@startuml "Nadag: GeotekniskLabTest og kodelistene den bruker"
+abstract class GeotekniskLabTest {
+    testID: CharacterString
+    dybde: Lengde
+    prøvehøyde: Lengde
+    undersøkelseStart: DateTime
+    undersøkelseSlutt: DateTime
+    merknad: CharacterString
+    avvik: CharacterString
+    produsertPrøve: <<codelist>> ProdusertPrøveKode
+}
+enum ProdusertPrøveKode {
+    Naturlig
+    StabilisertMedBindemiddelOgEllerSement
+    Stampet
+    Rekonsolidert
+    AnnetProdusert
+}
+@enduml

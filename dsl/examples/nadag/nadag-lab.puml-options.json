@@ -1,0 +1,66 @@
+{
+  "$schema": "../../packages/extension/schemas/puml-options.schema.json",
+  "diagrams": [
+    {
+      "name": "lab-test",
+      "title": "Nadag: GeotekniskLabTest med subtyper og relaterte typer",
+      "attributes": { "hide-kind": "identity|geometry", "hide-type-kind": "datatype|codelist|builtin" },
+      "unselected-references": "field",
+      "layout": { "direction": "left-to-right" },
+      "select": {
+        "lab": {
+          "where": { "name": "^GeotekniskLabTest$" }
+        },
+        "labSubs": [ "extends", "lab" ],
+        "composites": {
+          "from": "labSubs",
+          "where": {
+            "has": { "follow": [ "child", "relation", "parent" ] }
+          }
+        },
+        "compositeSubs": [ "extends", "composites" ],
+        "owned": [ "composites", "child|relation|parent" ],
+        "ownedSubs": [ "extends", "owned" ]
+      },
+      "show": [
+        { "from": "lab" },
+        {
+          "from": "labSubs",
+          "collapse": {
+            "keep": {
+              "has": { "follow": [ "child", "relation", "parent" ] }
+            },
+            "collapse-index": [ 2, -2 ]
+          }
+        },
+        {
+          "from": "compositeSubs",
+          "collapse": { "keep-index": [ 0, 2 ] }
+        },
+        { "from": "owned" },
+        {
+          "from": "ownedSubs",
+          "collapse": { "keep-index": [ 0, 1 ] }
+        }
+      ]
+    },
+    {
+      "name": "lab-codelists",
+      "title": "Nadag: GeotekniskLabTest og kodelistene den bruker",
+      "attributes": { "hide-kind": "identity|geometry" },
+      "select": {
+        "lab": {
+          "where": { "name": "^GeotekniskLabTest$" }
+        },
+        "codes": {
+          "from": [ "lab", "attribute" ],
+          "where": { "is": "codelist" }
+        }
+      },
+      "show": [
+        { "from": "lab" },
+        { "from": "codes" }
+      ]
+    }
+  ]
+}

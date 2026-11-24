@@ -4,37 +4,64 @@
     {
       "name": "overview",
       "title": "Nadag: overview",
-      "selection": { "include-package": ["nadag$"] },
-      "diagram": { "hide-property": [".*"] }
+      "select": {
+        "nadag": {
+          "where": { "package": "nadag$" }
+        }
+      },
+      "show": [
+        { "from": "nadag", "attributes": false, "edges": false }
+      ]
     },
     {
       "name": "backbone",
       "title": "Nadag: Backbone",
-      "selection": {
-        "include": ["^GeotekniskUnders$"],
-        "include-related": [
-          { "relations": ["relation", "child"], "direction": "out", "depth": 3 }
-        ]
+      "attributes": { "hide-kind": "identity|geometry", "hide-type-kind": "datatype|codelist|builtin" },
+      "unselected-references": "field",
+      "select": {
+        "root": {
+          "where": { "name": "^GeotekniskUnders$" }
+        },
+        "reach": { "from": "root", "follow": [ "relation", "child" ], "direction": "out", "depth": 3 }
       },
-      "diagram": {
-        "hide-property-kind": "identity|geometry",
-        "hide-property-type-kind": "datatype|codelist|builtin",
-        "unselected-references": "field"
-      }
+      "show": [
+        { "from": [ "union", "root", "reach" ] }
+      ]
     },
     {
       "name": "metoder",
       "title": "Nadag: Metoder",
-      "selection": {
-        "include": ["^Geotekniskmetode$"],
-        "include-related": [
-          { "relations": ["extends"], "direction": "in", "depth": -1 }
+      "unselected-references": "field",
+      "select": {
+        "root": {
+          "where": { "name": "^Geotekniskmetode$" }
+        },
+        "subs": [ "extends*", "root" ]
+      },
+      "show": [
+        { "from": [ "union", "root", "subs" ], "attributes": false, "edges": false }
+      ]
+    },
+    {
+      "name": "lab-metode",
+      "title": "Nadag: GeotekniskLabTest og Geotekniskmetode",
+      "attributes": { "hide-kind": "identity|geometry" },
+      "select": {
+        "lab": {
+          "where": { "name": "^GeotekniskLabTest$" }
+        },
+        "referrers": { "from": "lab", "follow": [ "relation", "child", "parent" ], "direction": "in", "depth": 2 },
+        "metode": [
+          {
+            "from": "referrers",
+            "where": { "name": "^GeotekniskPrøvetaking$" }
+          },
+          "extends"
         ]
       },
-      "diagram": {
-        "hide-property-kind": ".*",
-        "unselected-references": "field"
-      }
+      "show": [
+        { "from": [ "union", "lab", "referrers", "metode" ] }
+      ]
     }
   ]
 }

@@ -1,0 +1,28 @@
+@startuml "Nadag: GeotekniskLabTest og Geotekniskmetode"
+abstract class GeotekniskPrøvetaking {
+    fraBorlengde: Lengde
+    tilBorlengde: Lengde
+    prøvetype: <<codelist>> PrøvetakingType
+    prøvemetode: <<codelist>> GeotekniskMetodeKode
+    densitetPrøvetaking: Densitet
+    miljøtekniskUndersøkelse: CharacterString
+}
+abstract class Geotekniskmetode {
+}
+abstract class GeotekniskPrøveDel {
+    fraBorlengdePrøvedel: Lengde
+}
+abstract class GeotekniskLabTest {
+    testID: CharacterString
+    dybde: Lengde
+    prøvehøyde: Lengde
+    undersøkelseStart: DateTime
+    undersøkelseSlutt: DateTime
+    merknad: CharacterString
+    avvik: CharacterString
+    produsertPrøve: <<codelist>> ProdusertPrøveKode
+}
+Geotekniskmetode <|-- GeotekniskPrøvetaking
+GeotekniskPrøvetaking *-> "*" GeotekniskPrøveDel: prøvedel
+GeotekniskPrøveDel *-> "*" GeotekniskLabTest: labundersøkelse
+@enduml

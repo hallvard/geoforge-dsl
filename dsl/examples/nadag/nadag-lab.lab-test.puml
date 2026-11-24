@@ -1,0 +1,41 @@
+@startuml "Nadag: GeotekniskLabTest med subtyper og relaterte typer"
+left to right direction
+abstract class GeotekniskLabTest {
+}
+abstract class AvansertGeotekniskLabTest {
+}
+abstract class AvansertGeotekniskLabTestSeriedata {
+}
+class VannInnhold {
+}
+class "...13..." as GeotekniskLabTest_collapsed0 {
+}
+class Karbonatinnhold {
+}
+class Kornfordeling {
+}
+class KornfordelingData {
+}
+class Enaksial {
+}
+class Ødometer {
+}
+class "...3..." as AvansertGeotekniskLabTest_collapsed1 {
+}
+class EnaksialSeriedata {
+}
+class "...4..." as AvansertGeotekniskLabTestSeriedata_collapsed2 {
+}
+GeotekniskLabTest <|-- AvansertGeotekniskLabTest
+AvansertGeotekniskLabTest *-> "*" AvansertGeotekniskLabTestSeriedata: seriedata
+GeotekniskLabTest <|-- VannInnhold
+GeotekniskLabTest <|-- GeotekniskLabTest_collapsed0
+GeotekniskLabTest <|-- Karbonatinnhold
+GeotekniskLabTest <|-- Kornfordeling
+Kornfordeling *-> "*" KornfordelingData: kornfordelingData
+AvansertGeotekniskLabTest <|-- Enaksial
+AvansertGeotekniskLabTest <|-- Ødometer
+AvansertGeotekniskLabTest <|-- AvansertGeotekniskLabTest_collapsed1
+AvansertGeotekniskLabTestSeriedata <|-- EnaksialSeriedata
+AvansertGeotekniskLabTestSeriedata <|-- AvansertGeotekniskLabTestSeriedata_collapsed2
+@enduml
