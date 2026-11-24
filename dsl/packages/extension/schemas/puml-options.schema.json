@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://geoforge.example/schemas/puml-options.schema.json",
   "title": "GeoForge PlantUML options",
-  "description": "Describes the PlantUML diagrams generated from the model '<model>.geoforge' by the file '<model>.puml-options.json'. One '<model>.<name>.puml' is written per diagram.",
+  "description": "Describes the PlantUML diagrams generated from the model '<model>.geoforge' by '<model>.puml-options.json', one '<model>.<name>.puml' per diagram. Each diagram has named queries ('select', like SQL's WITH) and a list of what to 'show'.",
   "oneOf": [
     {
       "type": "object",
@@ -26,31 +26,9 @@
   "definitions": {
     "diagrams": {
       "type": "array",
-      "description": "The diagrams to generate from the model.",
       "items": {
         "$ref": "#/definitions/diagram"
       }
-    },
-    "diagram": {
-      "type": "object",
-      "properties": {
-        "name": {
-          "type": "string",
-          "description": "Names the diagram: it is written to '<model>.<name>.puml'. Defaults to 'diagram<n>'.",
-          "pattern": "^[^/\\\\]+$"
-        },
-        "title": {
-          "type": "string",
-          "description": "Diagram title. Defaults to the model's name."
-        },
-        "selection": {
-          "$ref": "#/definitions/selection"
-        },
-        "diagram": {
-          "$ref": "#/definitions/diagramOptions"
-        }
-      },
-      "additionalProperties": false
     },
     "patterns": {
       "description": "A regular expression, or a list of them of which any may match.",
@@ -68,152 +46,30 @@
         }
       ]
     },
-    "selection": {
-      "type": "object",
-      "description": "Which types become classes in the diagram. Patterns are JavaScript regular expressions, matched unanchored (use ^ and $ to anchor). Applied in order: (1) the 'include*' options (all must match; with none, every type -- or none if only 'include-related' is given); (2) the 'exclude*' options remove matching types; (3) 'include-related' adds types (not subject to the excludes in 2); (4) 'exclude-related' removes types.",
-      "properties": {
-        "include-package": {
-          "allOf": [
-            {
-              "$ref": "#/definitions/patterns"
-            }
-          ],
-          "description": "Include types whose package (qualified name without the type's own name, dotted) matches any of these."
-        },
-        "exclude-package": {
-          "allOf": [
-            {
-              "$ref": "#/definitions/patterns"
-            }
-          ],
-          "description": "Exclude types whose package matches any of these."
-        },
-        "include": {
-          "allOf": [
-            {
-              "$ref": "#/definitions/patterns"
-            }
-          ],
-          "description": "Include types whose qualified (dotted) or simple name matches any of these."
-        },
-        "exclude": {
-          "allOf": [
-            {
-              "$ref": "#/definitions/patterns"
-            }
-          ],
-          "description": "Exclude types whose qualified (dotted) or simple name matches any of these."
-        },
-        "include-kind": {
-          "allOf": [
-            {
-              "$ref": "#/definitions/patterns"
-            }
-          ],
-          "description": "Include types whose kind matches any of these: feature, datatype, codelist or builtin (e.g. 'feature|datatype'). Only feature and datatype types are drawn as classes."
-        },
-        "exclude-kind": {
-          "allOf": [
-            {
-              "$ref": "#/definitions/patterns"
-            }
-          ],
-          "description": "Exclude types whose kind matches any of these: feature, datatype, codelist or builtin."
-        },
-        "include-related": {
-          "type": "array",
-          "description": "Add the named types and the types related to them. Added after the excludes, so they are not affected by them.",
-          "items": {
-            "$ref": "#/definitions/related"
-          }
-        },
-        "exclude-related": {
-          "type": "array",
-          "description": "Remove the named types and the types related to them. Applied last.",
-          "items": {
-            "$ref": "#/definitions/related"
-          }
-        }
-      },
-      "additionalProperties": false
+    "follow-kind": {
+      "enum": [
+        "extends",
+        "parent",
+        "child",
+        "relation",
+        "attribute"
+      ]
     },
-    "related": {
+    "diagram": {
       "type": "object",
       "properties": {
         "name": {
-          "description": "Pattern(s) selecting the starting types (matched against qualified or simple name). The starting types themselves are included (or excluded). If left out, the starting types are those selected by the include*/exclude* options, before any *-related is applied.",
-          "allOf": [
-            {
-              "$ref": "#/definitions/patterns"
-            }
-          ]
+          "type": "string",
+          "pattern": "^[^/\\\\]+$",
+          "description": "Names the diagram: it is written to '<model>.<name>.puml'. Defaults to 'diagram<n>'."
         },
-        "relations": {
-          "type": "array",
-          "description": "Relations to follow, named like the keywords in the language. Default: all. 'extends': the supertype; 'parent', 'child', 'relation': the type of a property of that kind (a plain property of a feature type is a 'relation'). Only properties of feature types are followed; properties of datatypes, codelists and builtins are attributes.",
-          "items": {
-            "enum": [
-              "extends",
-              "parent",
-              "child",
-              "relation"
-            ]
-          },
-          "uniqueItems": true
+        "title": {
+          "type": "string",
+          "description": "Diagram title. Defaults to the model's name."
         },
-        "direction": {
-          "enum": [
-            "out",
-            "in",
-            "both"
-          ],
-          "default": "both",
-          "description": "'out' follows from the type (to its supertype, to the types of its properties); 'in' follows towards it (to its subtypes, to the types referring to it)."
-        },
-        "depth": {
-          "type": "integer",
-          "minimum": -1,
-          "default": -1,
-          "description": "Number of relation steps to follow from the starting types. -1 (the default) for unlimited."
-        }
-      },
-      "additionalProperties": false
-    },
-    "diagramOptions": {
-      "type": "object",
-      "description": "Show/hide of properties, by simple name (regular expressions) and kind. A property is shown if it matches all given 'show-*' options (none: all) and no 'hide-*' option. A hidden property is also left out as a relation.",
-      "properties": {
-        "show-property": {
-          "allOf": [
-            {
-              "$ref": "#/definitions/patterns"
-            }
-          ],
-          "description": "Show only properties whose name matches any of these."
-        },
-        "hide-property": {
-          "allOf": [
-            {
-              "$ref": "#/definitions/patterns"
-            }
-          ],
-          "description": "Hide properties whose name matches any of these."
-        },
-        "show-property-kind": {
-          "allOf": [
-            {
-              "$ref": "#/definitions/patterns"
-            }
-          ],
-          "description": "Show only properties whose kind matches any of these: identity, geometry, parent, child or relation (e.g. 'parent|child'). A property without a keyword is a 'relation' if its type is a feature type, otherwise implicitly a 'child'."
-        },
-        "hide-property-kind": {
-          "allOf": [
-            {
-              "$ref": "#/definitions/patterns"
-            }
-          ],
-          "description": "Hide properties whose kind matches any of these: identity, geometry, parent, child or relation."
+        "attributes": {
+          "$ref": "#/definitions/attributeFilter",
+          "description": "Default for which attributes (fields) are drawn."
         },
         "unselected-references": {
           "enum": [
@@ -221,23 +77,292 @@
             "field"
           ],
           "default": "hide",
-          "description": "What to do with a property whose type is a feature type that is not selected: 'hide' it, or show it as a 'field' instead of as a relation."
+          "description": "What to do with a property whose type is a feature type that is not shown: 'hide' it, or show it as a 'field'."
         },
-        "show-property-type-kind": {
-          "allOf": [
+        "layout": {
+          "type": "object",
+          "properties": {
+            "direction": {
+              "enum": [
+                "top-to-bottom",
+                "left-to-right"
+              ],
+              "default": "top-to-bottom",
+              "description": "Layout direction of the whole diagram. With 'left-to-right', supertypes are placed left of their subtypes, which stack up vertically."
+            },
+            "inheritance-direction": {
+              "$ref": "#/definitions/arrowDirection"
+            },
+            "relation-direction": {
+              "$ref": "#/definitions/arrowDirection"
+            }
+          },
+          "additionalProperties": false
+        },
+        "select": {
+          "type": "object",
+          "description": "Named queries (any source), to refer to in 'from'. Each is evaluated once. The names 'types', union, intersect, except and the relation words (extends, parent, child, relation, attribute) are reserved.",
+          "additionalProperties": {
+            "$ref": "#/definitions/source"
+          }
+        },
+        "show": {
+          "type": "array",
+          "description": "What to draw. A type shown by several entries is drawn as the first of them says.",
+          "items": {
+            "$ref": "#/definitions/showEntry"
+          }
+        }
+      },
+      "required": [
+        "show"
+      ],
+      "additionalProperties": false
+    },
+    "arrowDirection": {
+      "enum": [
+        "up",
+        "down",
+        "left",
+        "right"
+      ],
+      "description": "Hint to PlantUML for where the arrow's target is placed."
+    },
+    "source": {
+      "description": "A set of types: 'types' (the universe, see 'query'); the name of a query in 'select'; an inline query; [relation, source], the types that have that relation to the types of source, e.g. [\"extends\", \"lab\"] for the subtypes of lab; [source, relation], the types the types of source have that relation to, e.g. [\"lab\", \"extends\"] for its supertypes ('relation' is one or more of extends|parent|child|relation|attribute separated by '|', one step, or any number with a trailing '*'); or [operator, source, ...] with operator union, intersect or except (the first without the rest).",
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "#/definitions/query"
+        },
+        {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/definitions/source"
+          }
+        }
+      ]
+    },
+    "query": {
+      "type": "object",
+      "description": "Selects types, always in the model's order. 'from' gives the candidates; with 'follow', the candidates are instead the types reached from them (not including them). 'where' keeps the candidates it holds for. A query over 'types' only considers feature and datatype types, unless its 'where' has an 'is'.",
+      "properties": {
+        "from": {
+          "$ref": "#/definitions/source"
+        },
+        "where": {
+          "$ref": "#/definitions/where"
+        },
+        "follow": {
+          "description": "Relations to follow: 'extends' (the supertype), 'parent', 'child', 'relation' (the type of a property of that kind, if it is a feature type) or 'attribute' (the type of a property that is not a relation, i.e. not a feature type).",
+          "oneOf": [
+            {
+              "$ref": "#/definitions/follow-kind"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/follow-kind"
+              },
+              "uniqueItems": true
+            }
+          ]
+        },
+        "direction": {
+          "enum": [
+            "out",
+            "in",
+            "both"
+          ],
+          "default": "out",
+          "description": "'out' follows from the type (to its supertype, to the types of its properties); 'in' follows towards it (to its subtypes, to the types referring to it)."
+        },
+        "depth": {
+          "type": "integer",
+          "minimum": -1,
+          "default": 1,
+          "description": "Number of steps to follow; default 1, -1 for unlimited."
+        }
+      },
+      "additionalProperties": false
+    },
+    "where": {
+      "type": "object",
+      "description": "All given conditions must hold. Patterns are regular expressions, matched unanchored.",
+      "properties": {
+        "name": {
+          "$ref": "#/definitions/patterns",
+          "description": "Matches the qualified (dotted) or simple name."
+        },
+        "package": {
+          "$ref": "#/definitions/patterns",
+          "description": "Matches the dotted qualified name of the package."
+        },
+        "is": {
+          "$ref": "#/definitions/patterns",
+          "description": "Matches the kind of the type: feature, datatype, codelist or builtin."
+        },
+        "has": {
+          "$ref": "#/definitions/traversal",
+          "description": "Holds if the traversal, started from the type, reaches at least one type (that satisfies the traversal's own 'where', if given)."
+        },
+        "and": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/where"
+          }
+        },
+        "or": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/where"
+          }
+        },
+        "not": {
+          "$ref": "#/definitions/where"
+        }
+      },
+      "additionalProperties": false
+    },
+    "traversal": {
+      "type": "object",
+      "properties": {
+        "follow": {
+          "description": "Relations to follow: 'extends' (the supertype), 'parent', 'child', 'relation' (the type of a property of that kind, if it is a feature type) or 'attribute' (the type of a property that is not a relation, i.e. not a feature type).",
+          "oneOf": [
+            {
+              "$ref": "#/definitions/follow-kind"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/follow-kind"
+              },
+              "uniqueItems": true
+            }
+          ]
+        },
+        "direction": {
+          "enum": [
+            "out",
+            "in",
+            "both"
+          ],
+          "default": "out",
+          "description": "'out' follows from the type (to its supertype, to the types of its properties); 'in' follows towards it (to its subtypes, to the types referring to it)."
+        },
+        "depth": {
+          "type": "integer",
+          "minimum": -1,
+          "default": 1,
+          "description": "Number of steps to follow; default 1, -1 for unlimited."
+        },
+        "where": {
+          "$ref": "#/definitions/where"
+        }
+      },
+      "required": [
+        "follow"
+      ],
+      "additionalProperties": false
+    },
+    "attributeFilter": {
+      "type": "object",
+      "description": "A property is drawn if it matches all given 'show*' options (none: all) and no 'hide*' option. A hidden property is also left out as a relation.",
+      "properties": {
+        "show": {
+          "$ref": "#/definitions/patterns",
+          "description": "Show only properties whose name matches."
+        },
+        "hide": {
+          "$ref": "#/definitions/patterns",
+          "description": "Hide properties whose name matches."
+        },
+        "show-kind": {
+          "$ref": "#/definitions/patterns",
+          "description": "Show only properties whose kind matches: identity, geometry, parent, child or relation."
+        },
+        "hide-kind": {
+          "$ref": "#/definitions/patterns",
+          "description": "Hide properties whose kind matches: identity, geometry, parent, child or relation."
+        },
+        "show-type-kind": {
+          "$ref": "#/definitions/patterns",
+          "description": "Show only properties whose type's kind matches: feature, datatype, codelist or builtin."
+        },
+        "hide-type-kind": {
+          "$ref": "#/definitions/patterns",
+          "description": "Hide properties whose type's kind matches: feature, datatype, codelist or builtin."
+        }
+      },
+      "additionalProperties": false
+    },
+    "showEntry": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "$ref": "#/definitions/source"
+        },
+        "attributes": {
+          "description": "false: no fields. An object: filter the properties like that instead of the diagram's default. Default true.",
+          "oneOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "$ref": "#/definitions/attributeFilter"
+            }
+          ]
+        },
+        "edges": {
+          "type": "boolean",
+          "default": true,
+          "description": "false: no arrows for the relations of these types (inheritance is still drawn)."
+        },
+        "collapse": {
+          "$ref": "#/definitions/collapse"
+        }
+      },
+      "required": [
+        "from"
+      ],
+      "additionalProperties": false
+    },
+    "collapse": {
+      "type": "object",
+      "description": "Collapses the types of the set that are not kept, and all their subtypes in the diagram, into one '...n...' placeholder per supertype. A type is kept if it matches 'keep', is in 'keep-index', or (if 'collapse-index' is given) is outside it. With none given, everything is collapsed.",
+      "properties": {
+        "keep": {
+          "description": "Name patterns, or a 'where'.",
+          "oneOf": [
             {
               "$ref": "#/definitions/patterns"
-            }
-          ],
-          "description": "Show only properties whose type's kind matches any of these: feature, datatype, codelist or builtin. A property of a selected feature type is drawn as an arrow, one of any other type as a field, so 'feature' leaves only the arrows."
-        },
-        "hide-property-type-kind": {
-          "allOf": [
+            },
             {
-              "$ref": "#/definitions/patterns"
+              "$ref": "#/definitions/where"
             }
-          ],
-          "description": "Hide properties whose type's kind matches any of these: feature, datatype, codelist or builtin. 'datatype|codelist|builtin' hides the fields and keeps the arrows."
+          ]
+        },
+        "keep-index": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "[from, to]: indices from (inclusive) to to (exclusive), counted from 0 in the set's order; negative ones count from the end."
+        },
+        "collapse-index": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "[from, to]: like keep-index, but the types in the range are collapsed and those outside are kept. [2, -2] keeps the two first and the two last."
         }
       },
       "additionalProperties": false

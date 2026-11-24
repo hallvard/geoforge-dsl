@@ -71,7 +71,12 @@ export function generatePlantumlFiles(model: Namespace, modelFilePath: string, d
 
   return runs.map(({ fileName, options }) => {
     const outPath = path.join(outDir, fileName);
-    generatePlantuml(model, resolver, node => fs.writeFileSync(outPath, toString(node), 'utf-8'), options);
+    try {
+      generatePlantuml(model, resolver, node => fs.writeFileSync(outPath, toString(node), 'utf-8'), options);
+    } catch (error) {
+      console.error(chalk.red(`${fileName}: ${(error as Error).message}`));
+      process.exit(1);
+    }
     return outPath;
   });
 }
