@@ -79,6 +79,9 @@ import no.ngu.nadag.kodelister
   "Lengste boret lengde for borehullsundersøkelsene i dette borhullet"
     maksBoretLengde?: Lengde
   child harUndersøkelse*: GeotekniskBorehullUnders
+  child harTolkning*: GeotekniskTolketPunkt
+  child harDokument*: GeotekniskDokument
+  child harObservasjon*: GeotekniskObservasjon
   parent undersOmr*: GeotekniskUnders
 }
 
@@ -109,6 +112,7 @@ import no.ngu.nadag.kodelister
   "startlengde for hvor forboring startet i en borhullundersøkelse <engelsk>start depth where the predrilling in the  borehole investigation started<engelsk>"
     forboretStartLengde?: Lengde $alias="preBoringStartLength"
   child metode*: Geotekniskmetode
+  child harDokument*: GeotekniskDokument
   parent undersPkt?: GeotekniskBorehull
 }
 
@@ -167,6 +171,7 @@ import no.ngu.nadag.kodelister
     høydeReferanse?: NADAG_Høyderef
   "Nummer på feltundersøkelse benyttet i den geotekniske undersøkelsen"
     feltundersNr?: CharacterString
+  child harDokument*: GeotekniskDokument
   parent tilhørerGU?: GeotekniskUnders
 }
 
@@ -184,6 +189,7 @@ import no.ngu.nadag.kodelister
     erOmrørt?: Boolean $alias="isDisturbed"
   "om prøvserien er uforstyrret<engelsk>indicating whether a soil test is undisturbed</engelsk>"
     erUforstyrret?: Boolean $alias="isUndisturbed"
+  child harPrøveseriedel*: GeotekniskPrøveseriedel
 }
 
 "Lag med geoteknisk tolkning"
@@ -245,6 +251,7 @@ import no.ngu.nadag.kodelister
     oppdateringsdato?: DateTime
   "kort tilleggsinformasjon om punktet for tolkning/er \r\n<engelsk>\r\na short description</engelsk>"
     beskrivelse?: CharacterString
+  child harTolketLag*: GeotekniskTolketLag
   parent tilhørerGU?: GeotekniskUnders
   parent tilhørerGB?: GeotekniskBorehull
 }
@@ -264,6 +271,9 @@ import no.ngu.nadag.kodelister
   "Antatt år for gjennomføring av den geotekniske undersøkelsen. For største delen av de leverte dataene har det vært dårlig infomasjon i egenskapene for undersøkelseperiode og derfor utvides det med denne egenskapen. Årstallet her er hentet fra ulike kilder i leveransene og avhengig av hva for leveranser det er varierer usikkerheten på på det antatte årstallet."
     undersøkelseÅrAntatt?: Integer
   child undersPkt*: GeotekniskBorehull
+  child feltUnders*: GeotekniskFeltUnders
+  child harTolkning*: GeotekniskTolketPunkt
+  child harDokument*: GeotekniskDokument
 }
 
 "avgrensning av et område for geotekniske undersøkelser. Merk: Benyttes kun for de formater som krever egen geometri for avgrensning av flate. <engelsk>demarcation of an area with soil investigations. Only used for delivery formats that requier it.</engelsk>"

@@ -799,6 +799,68 @@
         {
           "elementType": "compositeTypeProperty",
           "name": [
+            "harTolkning"
+          ],
+          "tags": [],
+          "kind": "containment",
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "GeotekniskTolketPunkt"
+            ]
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": -1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "harDokument"
+          ],
+          "tags": [],
+          "kind": "containment",
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "GeotekniskDokument"
+            ]
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": -1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "harObservasjon"
+          ],
+          "tags": [],
+          "kind": "containment",
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "abstrakte_featurtyper",
+              "GeotekniskObservasjon"
+            ],
+            "sourceFile": "nadag-abstrakte-featurtyper.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": -1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
             "undersOmr"
           ],
           "tags": [],
@@ -1173,6 +1235,26 @@
         {
           "elementType": "compositeTypeProperty",
           "name": [
+            "harDokument"
+          ],
+          "tags": [],
+          "kind": "containment",
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "GeotekniskDokument"
+            ]
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": -1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
             "undersPkt"
           ],
           "tags": [],
@@ -1188,192 +1270,6 @@
           "multiplicity": {
             "lower": 0,
             "upper": 1
-          }
-        }
-      ]
-    },
-    {
-      "elementType": "layerType",
-      "name": [
-        "no",
-        "ngu",
-        "nadag",
-        "GeotekniskUnders"
-      ],
-      "description": "geografisk område hvor det finnes eller er planlagt geotekniske borehull tilhørende et gitt prosjekt <engelsk>geographical area where there are or are planned geotechnical boreholes for a given project</engelsk>",
-      "tags": [
-        {
-          "name": "alias",
-          "value": "GeotechnicalInvestigation"
-        }
-      ],
-      "abstract": false,
-      "superType": {
-        "qName": [
-          "no",
-          "ngu",
-          "nadag",
-          "abstrakte_featurtyper",
-          "GeovitenskapeligUndersøkelse"
-        ],
-        "sourceFile": "nadag-abstrakte-featurtyper.geoforge"
-      },
-      "properties": [
-        {
-          "elementType": "compositeTypeProperty",
-          "name": [
-            "eksternIdentifikasjon"
-          ],
-          "description": "Identifikasjon av et objekt, ivaretatt av den ansvarlige leverandør, som kan benyttes av eksterne applikasjoner som referanse til objektet.",
-          "tags": [],
-          "type": {
-            "qName": [
-              "no",
-              "ngu",
-              "nadag",
-              "datatyper",
-              "EksternIdentifikasjon"
-            ],
-            "sourceFile": "nadag-datatyper.geoforge"
-          },
-          "multiplicity": {
-            "lower": 0,
-            "upper": 1
-          }
-        },
-        {
-          "elementType": "compositeTypeProperty",
-          "name": [
-            "representasjonKvalitet"
-          ],
-          "description": "Angir hva avgrensningen/polygonen for en geoteknisk undersøkelse fysisk representerer.",
-          "tags": [],
-          "type": {
-            "qName": [
-              "no",
-              "ngu",
-              "nadag",
-              "kodelister",
-              "RepresentasjonKvalitet"
-            ],
-            "sourceFile": "nadag-kodelister.geoforge"
-          },
-          "multiplicity": {
-            "lower": 0,
-            "upper": 1
-          }
-        },
-        {
-          "elementType": "compositeTypeProperty",
-          "name": [
-            "opprettetDato"
-          ],
-          "description": "Når objektet ble opprettet i database (Nadag)",
-          "tags": [
-            {
-              "name": "alias",
-              "value": "entryDate"
-            }
-          ],
-          "type": {
-            "qName": [
-              "no",
-              "ngu",
-              "nadag",
-              "builtins",
-              "DateTime"
-            ],
-            "sourceFile": "nadag-builtins.geoforge"
-          },
-          "multiplicity": {
-            "lower": 1,
-            "upper": 1
-          }
-        },
-        {
-          "elementType": "compositeTypeProperty",
-          "name": [
-            "prosjektNr"
-          ],
-          "description": "Nummer på prosjekt benyttet for den geotekniske undersøkelsen",
-          "tags": [],
-          "type": {
-            "qName": [
-              "no",
-              "ngu",
-              "nadag",
-              "builtins",
-              "CharacterString"
-            ],
-            "sourceFile": "nadag-builtins.geoforge"
-          },
-          "multiplicity": {
-            "lower": 0,
-            "upper": 1
-          }
-        },
-        {
-          "elementType": "compositeTypeProperty",
-          "name": [
-            "opphav"
-          ],
-          "description": "referanse til opphavsmaterialet, kildematerialet, organisasjons/publiseringskilde",
-          "tags": [],
-          "type": {
-            "qName": [
-              "no",
-              "ngu",
-              "nadag",
-              "builtins",
-              "CharacterString"
-            ],
-            "sourceFile": "nadag-builtins.geoforge"
-          },
-          "multiplicity": {
-            "lower": 0,
-            "upper": 1
-          }
-        },
-        {
-          "elementType": "compositeTypeProperty",
-          "name": [
-            "undersøkelseÅrAntatt"
-          ],
-          "description": "Antatt år for gjennomføring av den geotekniske undersøkelsen. For største delen av de leverte dataene har det vært dårlig infomasjon i egenskapene for undersøkelseperiode og derfor utvides det med denne egenskapen. Årstallet her er hentet fra ulike kilder i leveransene og avhengig av hva for leveranser det er varierer usikkerheten på på det antatte årstallet.",
-          "tags": [],
-          "type": {
-            "qName": [
-              "no",
-              "ngu",
-              "nadag",
-              "builtins",
-              "Integer"
-            ],
-            "sourceFile": "nadag-builtins.geoforge"
-          },
-          "multiplicity": {
-            "lower": 0,
-            "upper": 1
-          }
-        },
-        {
-          "elementType": "compositeTypeProperty",
-          "name": [
-            "undersPkt"
-          ],
-          "tags": [],
-          "kind": "containment",
-          "type": {
-            "qName": [
-              "no",
-              "ngu",
-              "nadag",
-              "GeotekniskBorehull"
-            ]
-          },
-          "multiplicity": {
-            "lower": 0,
-            "upper": -1
           }
         }
       ]
@@ -2008,6 +1904,26 @@
         {
           "elementType": "compositeTypeProperty",
           "name": [
+            "harDokument"
+          ],
+          "tags": [],
+          "kind": "containment",
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "GeotekniskDokument"
+            ]
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": -1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
             "tilhørerGU"
           ],
           "tags": [],
@@ -2033,13 +1949,13 @@
         "no",
         "ngu",
         "nadag",
-        "GeotekniskPrøveserie"
+        "GeotekniskUnders"
       ],
-      "description": "Undersøkelse gjort i et borehull i form av en prøveserie<engelsk> Soil     test </engelsk>",
+      "description": "geografisk område hvor det finnes eller er planlagt geotekniske borehull tilhørende et gitt prosjekt <engelsk>geographical area where there are or are planned geotechnical boreholes for a given project</engelsk>",
       "tags": [
         {
           "name": "alias",
-          "value": "SoilTest"
+          "value": "GeotechnicalInvestigation"
         }
       ],
       "abstract": false,
@@ -2049,7 +1965,7 @@
           "ngu",
           "nadag",
           "abstrakte_featurtyper",
-          "GeotekniskPrøvetaking"
+          "GeovitenskapeligUndersøkelse"
         ],
         "sourceFile": "nadag-abstrakte-featurtyper.geoforge"
       },
@@ -2057,13 +1973,57 @@
         {
           "elementType": "compositeTypeProperty",
           "name": [
-            "prøvegrop"
+            "eksternIdentifikasjon"
           ],
-          "description": "om det er benyttet prøvegrop<engelsk> indicating whether a soil test has a bag sample</engelsk>",
+          "description": "Identifikasjon av et objekt, ivaretatt av den ansvarlige leverandør, som kan benyttes av eksterne applikasjoner som referanse til objektet.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "datatyper",
+              "EksternIdentifikasjon"
+            ],
+            "sourceFile": "nadag-datatyper.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "representasjonKvalitet"
+          ],
+          "description": "Angir hva avgrensningen/polygonen for en geoteknisk undersøkelse fysisk representerer.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "kodelister",
+              "RepresentasjonKvalitet"
+            ],
+            "sourceFile": "nadag-kodelister.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "opprettetDato"
+          ],
+          "description": "Når objektet ble opprettet i database (Nadag)",
           "tags": [
             {
               "name": "alias",
-              "value": "hasPgData"
+              "value": "entryDate"
             }
           ],
           "type": {
@@ -2072,7 +2032,29 @@
               "ngu",
               "nadag",
               "builtins",
-              "Boolean"
+              "DateTime"
+            ],
+            "sourceFile": "nadag-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "prosjektNr"
+          ],
+          "description": "Nummer på prosjekt benyttet for den geotekniske undersøkelsen",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
+              "CharacterString"
             ],
             "sourceFile": "nadag-builtins.geoforge"
           },
@@ -2084,22 +2066,17 @@
         {
           "elementType": "compositeTypeProperty",
           "name": [
-            "prøvegropKun"
+            "opphav"
           ],
-          "description": "om det kun er benyttet prøvegrop<engelsk>indicating whether a soil test has only a bag sample</engelsk>",
-          "tags": [
-            {
-              "name": "alias",
-              "value": "hasPgDataOnly"
-            }
-          ],
+          "description": "referanse til opphavsmaterialet, kildematerialet, organisasjons/publiseringskilde",
+          "tags": [],
           "type": {
             "qName": [
               "no",
               "ngu",
               "nadag",
               "builtins",
-              "Boolean"
+              "CharacterString"
             ],
             "sourceFile": "nadag-builtins.geoforge"
           },
@@ -2111,22 +2088,17 @@
         {
           "elementType": "compositeTypeProperty",
           "name": [
-            "skovelprøve"
+            "undersøkelseÅrAntatt"
           ],
-          "description": "om det er benyttet skovlprøve<engelsk>indicating whether a soil test has grab (Skv) sample</engelsk>",
-          "tags": [
-            {
-              "name": "alias",
-              "value": "hasSkvData"
-            }
-          ],
+          "description": "Antatt år for gjennomføring av den geotekniske undersøkelsen. For største delen av de leverte dataene har det vært dårlig infomasjon i egenskapene for undersøkelseperiode og derfor utvides det med denne egenskapen. Årstallet her er hentet fra ulike kilder i leveransene og avhengig av hva for leveranser det er varierer usikkerheten på på det antatte årstallet.",
+          "tags": [],
           "type": {
             "qName": [
               "no",
               "ngu",
               "nadag",
               "builtins",
-              "Boolean"
+              "Integer"
             ],
             "sourceFile": "nadag-builtins.geoforge"
           },
@@ -2138,22 +2110,133 @@
         {
           "elementType": "compositeTypeProperty",
           "name": [
-            "skovelprøveKun"
+            "undersPkt"
           ],
-          "description": "om det kun er benyttet skovlprøve<engelsk> indicating whether a soil test has only a grab (Skv) sample</engelsk>",
-          "tags": [
-            {
-              "name": "alias",
-              "value": "hasSkvDataOnly"
-            }
+          "tags": [],
+          "kind": "containment",
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "GeotekniskBorehull"
+            ]
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": -1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "feltUnders"
           ],
+          "tags": [],
+          "kind": "containment",
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "GeotekniskFeltUnders"
+            ]
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": -1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "harTolkning"
+          ],
+          "tags": [],
+          "kind": "containment",
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "GeotekniskTolketPunkt"
+            ]
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": -1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "harDokument"
+          ],
+          "tags": [],
+          "kind": "containment",
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "GeotekniskDokument"
+            ]
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": -1
+          }
+        }
+      ]
+    },
+    {
+      "elementType": "layerType",
+      "name": [
+        "no",
+        "ngu",
+        "nadag",
+        "GeotekniskTolketPunkt"
+      ],
+      "description": "Punkt med geoteknisk tolkning i GeotekniskTolketLag",
+      "tags": [],
+      "abstract": false,
+      "properties": [
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "identifikasjon"
+          ],
+          "description": "unik identifikasjon av et objekt",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "generelle_typer",
+              "Identifikasjon"
+            ],
+            "sourceFile": "nadag-generelle-typer.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "tolketAv"
+          ],
+          "description": "Hvem som har tolket punktet",
+          "tags": [],
           "type": {
             "qName": [
               "no",
               "ngu",
               "nadag",
               "builtins",
-              "Boolean"
+              "CharacterString"
             ],
             "sourceFile": "nadag-builtins.geoforge"
           },
@@ -2165,22 +2248,17 @@
         {
           "elementType": "compositeTypeProperty",
           "name": [
-            "erOmrørt"
+            "tolketTidspunkt"
           ],
-          "description": "om prøvserien er omrørt<engelsk>indicating whether a soil test is disturbed</engelsk>",
-          "tags": [
-            {
-              "name": "alias",
-              "value": "isDisturbed"
-            }
-          ],
+          "description": "Når tolkning ble utført",
+          "tags": [],
           "type": {
             "qName": [
               "no",
               "ngu",
               "nadag",
               "builtins",
-              "Boolean"
+              "DateTime"
             ],
             "sourceFile": "nadag-builtins.geoforge"
           },
@@ -2192,24 +2270,234 @@
         {
           "elementType": "compositeTypeProperty",
           "name": [
-            "erUforstyrret"
+            "navn"
           ],
-          "description": "om prøvserien er uforstyrret<engelsk>indicating whether a soil test is undisturbed</engelsk>",
-          "tags": [
-            {
-              "name": "alias",
-              "value": "isUndisturbed"
-            }
-          ],
+          "description": "Navn på tolket punkt",
+          "tags": [],
           "type": {
             "qName": [
               "no",
               "ngu",
               "nadag",
               "builtins",
-              "Boolean"
+              "CharacterString"
             ],
             "sourceFile": "nadag-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "posisjon"
+          ],
+          "description": "objektets utstrekning gitt i x.y,z.",
+          "tags": [],
+          "kind": "geometry",
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
+              "Punkt"
+            ],
+            "sourceFile": "nadag-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "høyde"
+          ],
+          "description": "Terrenghøyde overflate for punkt med tolkning(/er)",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "enheter",
+              "Lengde"
+            ],
+            "sourceFile": "nadag-enheter.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "høydeReferanse"
+          ],
+          "description": "Referansesystem for høydeangivelse, som EPSG-kode.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "kodelister",
+              "NADAG_Høyderef"
+            ],
+            "sourceFile": "nadag-kodelister.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "digitaliseringsmålestokk"
+          ],
+          "description": "kartmålestokk registreringene/ datene er hentet fra/ registrert på\r\n\r\nEksempel: 1:50 000 = 50000.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
+              "Integer"
+            ],
+            "sourceFile": "nadag-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "kvalitet"
+          ],
+          "description": "beskrivelse av kvaliteten på stedfestingen",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "datatyper",
+              "PosisjonskvalitetNADAG"
+            ],
+            "sourceFile": "nadag-datatyper.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "oppdateringsdato"
+          ],
+          "description": "dato for siste endring på objektetdataene \r\n\r\nMerknad: \r\nOppdateringsdato kan være forskjellig fra Datafangsdato ved at data som er registrert kan bufres en kortere eller lengre periode før disse legges inn i datasystemet (databasen).\r\n\r\n-Definition-\r\nDate and time at which this version of the spatial object was inserted or changed in the spatial data set.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
+              "DateTime"
+            ],
+            "sourceFile": "nadag-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "beskrivelse"
+          ],
+          "description": "kort tilleggsinformasjon om punktet for tolkning/er \r\n<engelsk>\r\na short description</engelsk>",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "nadag-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "harTolketLag"
+          ],
+          "tags": [],
+          "kind": "containment",
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "GeotekniskTolketLag"
+            ]
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": -1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "tilhørerGU"
+          ],
+          "tags": [],
+          "kind": "container",
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "GeotekniskUnders"
+            ]
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "tilhørerGB"
+          ],
+          "tags": [],
+          "kind": "container",
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "GeotekniskBorehull"
+            ]
           },
           "multiplicity": {
             "lower": 0,
@@ -2589,48 +2877,46 @@
         "no",
         "ngu",
         "nadag",
-        "GeotekniskTolketPunkt"
+        "GeotekniskPrøveserie"
       ],
-      "description": "Punkt med geoteknisk tolkning i GeotekniskTolketLag",
-      "tags": [],
+      "description": "Undersøkelse gjort i et borehull i form av en prøveserie<engelsk> Soil     test </engelsk>",
+      "tags": [
+        {
+          "name": "alias",
+          "value": "SoilTest"
+        }
+      ],
       "abstract": false,
+      "superType": {
+        "qName": [
+          "no",
+          "ngu",
+          "nadag",
+          "abstrakte_featurtyper",
+          "GeotekniskPrøvetaking"
+        ],
+        "sourceFile": "nadag-abstrakte-featurtyper.geoforge"
+      },
       "properties": [
         {
           "elementType": "compositeTypeProperty",
           "name": [
-            "identifikasjon"
+            "prøvegrop"
           ],
-          "description": "unik identifikasjon av et objekt",
-          "tags": [],
-          "type": {
-            "qName": [
-              "no",
-              "ngu",
-              "nadag",
-              "generelle_typer",
-              "Identifikasjon"
-            ],
-            "sourceFile": "nadag-generelle-typer.geoforge"
-          },
-          "multiplicity": {
-            "lower": 1,
-            "upper": 1
-          }
-        },
-        {
-          "elementType": "compositeTypeProperty",
-          "name": [
-            "tolketAv"
+          "description": "om det er benyttet prøvegrop<engelsk> indicating whether a soil test has a bag sample</engelsk>",
+          "tags": [
+            {
+              "name": "alias",
+              "value": "hasPgData"
+            }
           ],
-          "description": "Hvem som har tolket punktet",
-          "tags": [],
           "type": {
             "qName": [
               "no",
               "ngu",
               "nadag",
               "builtins",
-              "CharacterString"
+              "Boolean"
             ],
             "sourceFile": "nadag-builtins.geoforge"
           },
@@ -2642,17 +2928,22 @@
         {
           "elementType": "compositeTypeProperty",
           "name": [
-            "tolketTidspunkt"
+            "prøvegropKun"
           ],
-          "description": "Når tolkning ble utført",
-          "tags": [],
+          "description": "om det kun er benyttet prøvegrop<engelsk>indicating whether a soil test has only a bag sample</engelsk>",
+          "tags": [
+            {
+              "name": "alias",
+              "value": "hasPgDataOnly"
+            }
+          ],
           "type": {
             "qName": [
               "no",
               "ngu",
               "nadag",
               "builtins",
-              "DateTime"
+              "Boolean"
             ],
             "sourceFile": "nadag-builtins.geoforge"
           },
@@ -2664,17 +2955,22 @@
         {
           "elementType": "compositeTypeProperty",
           "name": [
-            "navn"
+            "skovelprøve"
           ],
-          "description": "Navn på tolket punkt",
-          "tags": [],
+          "description": "om det er benyttet skovlprøve<engelsk>indicating whether a soil test has grab (Skv) sample</engelsk>",
+          "tags": [
+            {
+              "name": "alias",
+              "value": "hasSkvData"
+            }
+          ],
           "type": {
             "qName": [
               "no",
               "ngu",
               "nadag",
               "builtins",
-              "CharacterString"
+              "Boolean"
             ],
             "sourceFile": "nadag-builtins.geoforge"
           },
@@ -2686,84 +2982,22 @@
         {
           "elementType": "compositeTypeProperty",
           "name": [
-            "posisjon"
+            "skovelprøveKun"
           ],
-          "description": "objektets utstrekning gitt i x.y,z.",
-          "tags": [],
-          "kind": "geometry",
+          "description": "om det kun er benyttet skovlprøve<engelsk> indicating whether a soil test has only a grab (Skv) sample</engelsk>",
+          "tags": [
+            {
+              "name": "alias",
+              "value": "hasSkvDataOnly"
+            }
+          ],
           "type": {
             "qName": [
               "no",
               "ngu",
               "nadag",
               "builtins",
-              "Punkt"
-            ],
-            "sourceFile": "nadag-builtins.geoforge"
-          },
-          "multiplicity": {
-            "lower": 1,
-            "upper": 1
-          }
-        },
-        {
-          "elementType": "compositeTypeProperty",
-          "name": [
-            "høyde"
-          ],
-          "description": "Terrenghøyde overflate for punkt med tolkning(/er)",
-          "tags": [],
-          "type": {
-            "qName": [
-              "no",
-              "ngu",
-              "nadag",
-              "enheter",
-              "Lengde"
-            ],
-            "sourceFile": "nadag-enheter.geoforge"
-          },
-          "multiplicity": {
-            "lower": 1,
-            "upper": 1
-          }
-        },
-        {
-          "elementType": "compositeTypeProperty",
-          "name": [
-            "høydeReferanse"
-          ],
-          "description": "Referansesystem for høydeangivelse, som EPSG-kode.",
-          "tags": [],
-          "type": {
-            "qName": [
-              "no",
-              "ngu",
-              "nadag",
-              "kodelister",
-              "NADAG_Høyderef"
-            ],
-            "sourceFile": "nadag-kodelister.geoforge"
-          },
-          "multiplicity": {
-            "lower": 1,
-            "upper": 1
-          }
-        },
-        {
-          "elementType": "compositeTypeProperty",
-          "name": [
-            "digitaliseringsmålestokk"
-          ],
-          "description": "kartmålestokk registreringene/ datene er hentet fra/ registrert på\r\n\r\nEksempel: 1:50 000 = 50000.",
-          "tags": [],
-          "type": {
-            "qName": [
-              "no",
-              "ngu",
-              "nadag",
-              "builtins",
-              "Integer"
+              "Boolean"
             ],
             "sourceFile": "nadag-builtins.geoforge"
           },
@@ -2775,107 +3009,77 @@
         {
           "elementType": "compositeTypeProperty",
           "name": [
-            "kvalitet"
+            "erOmrørt"
           ],
-          "description": "beskrivelse av kvaliteten på stedfestingen",
+          "description": "om prøvserien er omrørt<engelsk>indicating whether a soil test is disturbed</engelsk>",
+          "tags": [
+            {
+              "name": "alias",
+              "value": "isDisturbed"
+            }
+          ],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
+              "Boolean"
+            ],
+            "sourceFile": "nadag-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "erUforstyrret"
+          ],
+          "description": "om prøvserien er uforstyrret<engelsk>indicating whether a soil test is undisturbed</engelsk>",
+          "tags": [
+            {
+              "name": "alias",
+              "value": "isUndisturbed"
+            }
+          ],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "builtins",
+              "Boolean"
+            ],
+            "sourceFile": "nadag-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "harPrøveseriedel"
+          ],
           "tags": [],
+          "kind": "containment",
           "type": {
             "qName": [
               "no",
               "ngu",
               "nadag",
               "datatyper",
-              "PosisjonskvalitetNADAG"
+              "GeotekniskPrøveseriedel"
             ],
             "sourceFile": "nadag-datatyper.geoforge"
           },
           "multiplicity": {
             "lower": 0,
-            "upper": 1
-          }
-        },
-        {
-          "elementType": "compositeTypeProperty",
-          "name": [
-            "oppdateringsdato"
-          ],
-          "description": "dato for siste endring på objektetdataene \r\n\r\nMerknad: \r\nOppdateringsdato kan være forskjellig fra Datafangsdato ved at data som er registrert kan bufres en kortere eller lengre periode før disse legges inn i datasystemet (databasen).\r\n\r\n-Definition-\r\nDate and time at which this version of the spatial object was inserted or changed in the spatial data set.",
-          "tags": [],
-          "type": {
-            "qName": [
-              "no",
-              "ngu",
-              "nadag",
-              "builtins",
-              "DateTime"
-            ],
-            "sourceFile": "nadag-builtins.geoforge"
-          },
-          "multiplicity": {
-            "lower": 0,
-            "upper": 1
-          }
-        },
-        {
-          "elementType": "compositeTypeProperty",
-          "name": [
-            "beskrivelse"
-          ],
-          "description": "kort tilleggsinformasjon om punktet for tolkning/er \r\n<engelsk>\r\na short description</engelsk>",
-          "tags": [],
-          "type": {
-            "qName": [
-              "no",
-              "ngu",
-              "nadag",
-              "builtins",
-              "CharacterString"
-            ],
-            "sourceFile": "nadag-builtins.geoforge"
-          },
-          "multiplicity": {
-            "lower": 0,
-            "upper": 1
-          }
-        },
-        {
-          "elementType": "compositeTypeProperty",
-          "name": [
-            "tilhørerGU"
-          ],
-          "tags": [],
-          "kind": "container",
-          "type": {
-            "qName": [
-              "no",
-              "ngu",
-              "nadag",
-              "GeotekniskUnders"
-            ]
-          },
-          "multiplicity": {
-            "lower": 0,
-            "upper": 1
-          }
-        },
-        {
-          "elementType": "compositeTypeProperty",
-          "name": [
-            "tilhørerGB"
-          ],
-          "tags": [],
-          "kind": "container",
-          "type": {
-            "qName": [
-              "no",
-              "ngu",
-              "nadag",
-              "GeotekniskBorehull"
-            ]
-          },
-          "multiplicity": {
-            "lower": 0,
-            "upper": 1
+            "upper": -1
           }
         }
       ]

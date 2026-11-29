@@ -106,6 +106,7 @@ abstract feature GeotekniskPrøveDel $alias="GeotechnicalSamplePart" {
   abstract feature Geotekniskmetode {
   "unik identifikasjon av et objekt"
     identity identifikasjon: Identifikasjon
+    parent tilhørerGBU?: GeotekniskBorehullUnders
 }
 
 "andre typer observasjoner som ikke er samlet inn via fysiske borehull\r\n\r\n<engelsk>\r\nobservations collected by other features, i.e. not borehole.\r\n</engelsk>"

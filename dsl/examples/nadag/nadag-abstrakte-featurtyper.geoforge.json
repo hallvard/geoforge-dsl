@@ -170,6 +170,27 @@
             "lower": 1,
             "upper": 1
           }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "tilhørerGBU"
+          ],
+          "tags": [],
+          "kind": "container",
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "nadag",
+              "GeotekniskBorehullUnders"
+            ],
+            "sourceFile": "nadag.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
         }
       ]
     },
