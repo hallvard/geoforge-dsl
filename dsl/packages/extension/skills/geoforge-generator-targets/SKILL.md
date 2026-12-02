@@ -1,12 +1,12 @@
 ---
 name: geoforge-generator-targets
-description: Add a custom generation target to GeoForge's "Generate..." command -- run any external tool (not just the built-in PlantUML/Feature Catalogue/Java DTO generators) from a templated config. Use when the user wants to wire up a new generator, importer, or shell command as a Generate... target.
+description: Add a custom generation target to GeoForge's "Generate..." command -- run any external tool (not just the built-in generators) from a templated config. Use when the user wants to wire up a new generator, importer, or shell command as a Generate... target.
 ---
 
 # Adding a custom generator target
 
-GeoForge's **Generate...** command isn't limited to its three built-in targets (PlantUML, Feature
-Catalogue, Java DTOs). Any shell command that reads a config/input file can be added as a target
+GeoForge's **Generate...** command isn't limited to its built-in targets (PlantUML, Feature
+Catalogue, Java DTOs, database schema, jdal configuration). Any shell command that reads a config/input file can be added as a target
 by dropping a JSON file (plus, usually, a template) into a `.geoforge/generators/` folder -- no
 extension code change, no rebuild.
 

@@ -1,6 +1,6 @@
 ---
 name: geoforge-commands
-description: Generate output (PlantUML, feature catalogue, Java DTOs, or a custom target) from a .geoforge file, or use the underlying geoforge CLI. Use when the user wants to run a generator, asks what commands are available, or wants to script generation from a terminal.
+description: Generate output (PlantUML, feature catalogue, Java DTOs, database schema, jdal configuration, or a custom target) from a .geoforge file, or use the underlying geoforge CLI. Use when the user wants to run a generator, asks what commands are available, or wants to script generation from a terminal.
 ---
 
 # GeoForge commands
@@ -17,6 +17,15 @@ It shows a quick-pick of targets:
   `java-options.json` files (`destinationFolder`, `packagePrefix`, `supportPackage`,
   `builtinTypeMappings`) found in the model's folder and its parent folders up to the workspace
   root; a file closer to the model overrides the others.
+- **Database schema (PostGIS)** -- the DDL of the database that the model is mapped to: tables,
+  keys, foreign keys and spatial indexes. The mapping is varied by `db-options.json` files
+  (`schema`, `srid`, `tagPrefix`, `letters`, `typeMappings`, `include`/`exclude`,
+  `destinationFile`, ...), merged like `java-options.json`. Code lists have no tables yet.
+- **jdal configuration** -- the configuration of jdal's OGC API - Features server
+  (`jdal serve --config`) over that database. It uses the same `db-options.json` mapping, and
+  `jdal-options.json` for the rest: `service` (title, CRS and the one source with the database
+  settings), `include`/`exclude`, `tagPrefix` and `destinationFile`. What the model asks for but
+  the service leaves out is listed in the GeoForge output channel.
 - Any custom target discovered under a `.geoforge/generators/` folder -- see the
   `geoforge-generator-targets` skill for how those are defined and added.
 

@@ -1,0 +1,25 @@
+{
+  "$schema": "../../packages/extension/schemas/jdal-options.schema.json",
+  "destinationFile": "generated-sources/nadag.jdal.json",
+  "include": {
+    "root-types": "no.ngu.nadag.**"
+  },
+  "service": {
+    "title": "NADAG (jdal)",
+    "crs": [
+      "EPSG:25833"
+    ],
+    "connections": 2,
+    "downloadLimit": 20000,
+    "sources": [
+      {
+        "location": "${nadag.distribution.db.url}",
+        "options": {
+          "USER": "${nadag.distribution.db.user}",
+          "PASSWORD": "${nadag.distribution.db.password}",
+          "ACTIVE_SCHEMA": "grunnundersokelser"
+        }
+      }
+    ]
+  }
+}

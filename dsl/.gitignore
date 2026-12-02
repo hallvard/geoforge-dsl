@@ -10,3 +10,5 @@ syntaxes/
 *.tsbuildinfo
 *.vsix
 .DS_Store
+# the bundled Java generators
+packages/extension/resources/java-gen/

@@ -1,0 +1,90 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "GeoForge jdal options",
+  "description": "What the model and its database mapping cannot say about the jdal service. jdal-options.json files are merged like db-options.json.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "service": {
+      "type": "object",
+      "description": "Members of the jdal server configuration that are copied, with exactly one source (location and options, no layers or mapping)."
+    },
+    "include": {
+      "type": "object",
+      "description": "Qualified name patterns (* within a package, ** across): 'root-types' get a table or collection, 'types' may be used at all. Default: all.",
+      "properties": {
+        "root-types": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "types": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "exclude": {
+      "type": "object",
+      "description": "As include, for what to leave out.",
+      "properties": {
+        "root-types": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "types": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "tagPrefix": {
+      "type": "string",
+      "description": "Whose tags to read, e.g. <prefix>.collection. Default: oapif."
+    },
+    "destinationFile": {
+      "type": "string",
+      "description": "The configuration file, relative to this file's folder. Default: <model>.jdal.json next to the model."
+    }
+  },
+  "additionalProperties": false
+}

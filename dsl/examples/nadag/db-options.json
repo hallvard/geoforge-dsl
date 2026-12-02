@@ -1,0 +1,7 @@
+{
+  "$schema": "../../packages/extension/schemas/db-options.schema.json",
+  "schema": "grunnundersokelser",
+  "srid": 25833,
+  "exclude": {"types": "no.ngu.nadag.lab.**"},
+  "destinationFile": "generated-sources/nadag-distribution.sql"
+}

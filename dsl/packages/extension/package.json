@@ -25,6 +25,12 @@
         }, {
             "fileMatch": "java-options.json",
             "url": "./schemas/java-options.schema.json"
+        }, {
+            "fileMatch": "db-options.json",
+            "url": "./schemas/db-options.schema.json"
+        }, {
+            "fileMatch": "jdal-options.json",
+            "url": "./schemas/jdal-options.schema.json"
         }],
         "languages": [{
             "id": "geoforge",
@@ -65,7 +71,7 @@
     "scripts": {
         "clean": "shx rm -fr *.tsbuildinfo out syntaxes",
         "vscode:prepublish": "npm run build",
-        "build:prepare": "shx mkdir -p ./syntaxes/ && shx cp -f ../language/syntaxes/geoforge.tmLanguage.json ./syntaxes/geoforge.tmLanguage.json && node ./scripts/prepare-java-dto-generator.mjs",
+        "build:prepare": "shx mkdir -p ./syntaxes/ && shx cp -f ../language/syntaxes/geoforge.tmLanguage.json ./syntaxes/geoforge.tmLanguage.json && node ./scripts/prepare-java-generators.mjs",
         "build": "npm run build:prepare && tsc -b tsconfig.json && node esbuild.mjs",
         "build:clean": "npm run clean && npm run build",
         "watch": "npm run build:prepare && concurrently -n tsc,esbuild -c blue,yellow \"tsc -b tsconfig.json --watch\" \"node esbuild.mjs --watch\""

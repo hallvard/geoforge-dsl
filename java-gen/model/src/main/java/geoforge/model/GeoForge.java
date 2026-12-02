@@ -125,7 +125,7 @@ public class GeoForge {
 
     @JsonProperty("value")
     public String value() {
-      return simpleValue.value();
+      return simpleValue == null ? null : simpleValue.value();
     }
   }
 

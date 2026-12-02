@@ -6,8 +6,10 @@ import * as vscode from 'vscode';
 import type { LanguageClientOptions, ServerOptions } from 'vscode-languageclient/node.js';
 import { LanguageClient, TransportKind } from 'vscode-languageclient/node.js';
 import { discoverGeneratorTargets, runGeneratorTarget } from './generator-targets.js';
+import { JAVA_GENERATORS, javaClasspath, type JavaGenerator } from './java-generators.js';
 
 let client: LanguageClient;
+let output: vscode.OutputChannel | undefined;
 const execFileAsync = promisify(execFile);
 
 export async function activate(context: vscode.ExtensionContext): Promise<void> {
@@ -64,7 +66,10 @@ interface GenerateTarget {
 const GENERATE_TARGETS: GenerateTarget[] = [
     { label: 'PlantUML', run: generatePlantuml },
     { label: 'Feature Catalogue', run: generateFeatureCatalogue },
-    { label: 'Java DTOs', run: generateJavaDto }
+    ...JAVA_GENERATORS.map(generator => ({
+        label: generator.label,
+        run: (context: vscode.ExtensionContext) => generateWithJava(generator, context)
+    }))
 ];
 
 /**
@@ -120,7 +125,7 @@ async function generateFeatureCatalogue(context: vscode.ExtensionContext): Promi
     }
 }
 
-async function generateJavaDto(context: vscode.ExtensionContext): Promise<void> {
+async function generateWithJava(generator: JavaGenerator, context: vscode.ExtensionContext): Promise<void> {
     const filePath = await pickGeoforgeFile();
     if (!filePath) {
         vscode.window.showErrorMessage('Could not determine GeoForge input file. Open a .geoforge or .geoforge.json file or select one.');
@@ -131,17 +136,18 @@ async function generateJavaDto(context: vscode.ExtensionContext): Promise<void> 
         return;
     }
 
-    const { jarPath, attemptedPaths } = resolveJavaDtoGeneratorRuntime(modelFile, context.extensionPath);
-    if (!jarPath) {
+    const workspaceRoot = getWorkspaceRoot(modelFile);
+    const { classpath, attemptedPaths } = javaClasspath(generator, context.extensionPath, workspaceRoot);
+    if (!classpath) {
         vscode.window.showErrorMessage(
-            `Java DTO generator jar not found. Tried: ${attemptedPaths.join(', ')}. Build it with mvn package in java-gen/java-dto-generator.`
+            `${generator.module} jar not found. Tried: ${attemptedPaths.join(', ')}. Build it with mvn package in java-gen.`
         );
         return;
     }
 
-    // The generator merges the java-options.json files from the workspace root down to the model's
-    // folder (see java-gen's JavaOptionsLoader), and generates every file reachable from the model.
-    await runJavaDtoGeneratorMain(jarPath, modelFile, getWorkspaceRoot(modelFile));
+    // Each generator merges its options files from the workspace root down to the model's folder,
+    // and reads every file reachable from the model.
+    await runJavaGenerator(generator, classpath, modelFile, workspaceRoot);
 }
 
 export function deactivate(): Thenable<void> | undefined {
@@ -195,38 +201,48 @@ async function runGeoforgeCli(args: string[], sourceFilePath: string, extensionP
     }
 }
 
-async function runJavaDtoGeneratorMain(
-    jarPath: string,
+async function runJavaGenerator(
+    generator: JavaGenerator,
+    classpath: string,
     modelFile: string,
     workspaceRoot: string | undefined
 ): Promise<boolean> {
     try {
-        const classpath = [jarPath, path.join(path.dirname(jarPath), 'libs', '*')].join(path.delimiter);
         const { stdout, stderr } = await execFileAsync(
             'java',
             [
                 '-cp',
                 classpath,
-                'no.geoforge.dtogen.GeoForgeDtoGeneratorMain',
+                generator.mainClass,
                 modelFile,
                 ...(workspaceRoot ? ['--workspace', workspaceRoot] : [])
             ],
             {
-                cwd: path.dirname(modelFile)
+                cwd: path.dirname(modelFile),
+                maxBuffer: 16 * 1024 * 1024
             }
         );
 
-        const message = stdout.trim() || `Java DTO generator finished.\nInput file: ${modelFile}`;
-        if (stderr.trim()) {
-            vscode.window.showWarningMessage(`${message}\n${stderr.trim()}`);
+        const message = stdout.trim() || `${generator.label} finished.\nInput file: ${modelFile}`;
+        const errors = stderr.trim().split('\n').filter(line => line && !line.startsWith('NOTE: '));
+        const notes = stderr.split('\n').filter(line => line.startsWith('NOTE: '));
+        if (notes.length > 0) {
+            // what the model asks for that was left out: too much for a popup
+            output ??= vscode.window.createOutputChannel('GeoForge');
+            output.appendLine(`${generator.label}: ${modelFile}`);
+            notes.forEach(note => output!.appendLine(note));
+        }
+        const summary = notes.length > 0 ? `${message} (${notes.length} notes in the GeoForge output)` : message;
+        if (errors.length > 0) {
+            vscode.window.showWarningMessage(`${summary}\n${errors.join('\n')}`);
         } else {
-            vscode.window.showInformationMessage(message);
+            vscode.window.showInformationMessage(summary);
         }
         return true;
     } catch (error) {
         const err = error as { message?: string; stdout?: string; stderr?: string };
         const details = [err.stderr, err.stdout, err.message].filter(Boolean).join('\n');
-        vscode.window.showErrorMessage(`Java DTO generator failed. ${details}`);
+        vscode.window.showErrorMessage(`${generator.label} failed. ${details}`);
         return false;
     }
 }
@@ -338,54 +354,6 @@ function resolveCliPath(sourceFilePath: string, extensionPath: string): { cliPat
     }
 
     return { attemptedPaths };
-}
-
-function resolveJavaDtoGeneratorRuntime(sourceFilePath: string, extensionPath: string): { jarPath?: string; attemptedPaths: string[] } {
-    const attemptedPaths: string[] = [];
-    const runtimeCandidates: string[] = [];
-
-    runtimeCandidates.push(path.resolve(extensionPath, 'resources', 'java-dto-generator', 'java-dto-generator.jar'));
-
-    const workspaceRoot = getWorkspaceRoot(sourceFilePath);
-    if (workspaceRoot) {
-        const targetRoots = [
-            path.resolve(workspaceRoot, 'java-gen', 'java-dto-generator', 'target'),
-            path.resolve(workspaceRoot, '..', 'java-gen', 'java-dto-generator', 'target'),
-            path.resolve(workspaceRoot, 'dsl', '..', 'java-gen', 'java-dto-generator', 'target')
-        ];
-
-        for (const targetRoot of targetRoots) {
-            const jar = findLatestJavaDtoGeneratorJar(targetRoot);
-            if (jar) {
-                runtimeCandidates.push(jar);
-            } else {
-                attemptedPaths.push(path.join(targetRoot, 'java-dto-generator-*.jar'));
-            }
-        }
-    }
-
-    for (const candidate of runtimeCandidates) {
-        attemptedPaths.push(candidate);
-        if (fs.existsSync(candidate)) {
-            return { jarPath: candidate, attemptedPaths };
-        }
-    }
-
-    return { attemptedPaths };
-}
-
-function findLatestJavaDtoGeneratorJar(targetDir: string): string | undefined {
-    if (!fs.existsSync(targetDir)) {
-        return undefined;
-    }
-
-    const jarFiles = fs.readdirSync(targetDir)
-        .filter(name => /^java-dto-generator-.*\.jar$/.test(name))
-        .map(name => path.join(targetDir, name))
-        .filter(filePath => fs.statSync(filePath).isFile())
-        .sort((left, right) => fs.statSync(right).mtimeMs - fs.statSync(left).mtimeMs);
-
-    return jarFiles[0];
 }
 
 function getWorkspaceRoot(filePath: string): string | undefined {

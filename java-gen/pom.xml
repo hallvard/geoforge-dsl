@@ -15,7 +15,9 @@
   <modules>
     <module>model</module>
     <module>java-dto-generator</module>
-    <module>shapechange</module>
+    <module>db-schema-generator</module>
+    <module>jdal-config-generator</module>
+    <!-- <module>shapechange</module> -->
   </modules>
 
   <properties>

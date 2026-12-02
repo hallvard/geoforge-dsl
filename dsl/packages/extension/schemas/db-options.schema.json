@@ -1,0 +1,157 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "GeoForge database options",
+  "description": "Variations of the mapping from a model to a database. db-options.json files in the model's folder and its parent folders (up to the workspace root) are merged; a file closer to the model overrides the others.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schema": {
+      "type": "string",
+      "description": "Database schema of the tables."
+    },
+    "srid": {
+      "type": "integer",
+      "description": "Reference system of the geometries."
+    },
+    "tagPrefix": {
+      "type": "string",
+      "description": "Whose tags to read, e.g. <prefix>.column. Default: distdb."
+    },
+    "letters": {
+      "type": "object",
+      "description": "Letters that names do not have, and what they become. Default: æ→e, ø→o, å→a.",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "foreignKeySuffix": {
+      "type": "string",
+      "description": "Default: _fk."
+    },
+    "keyColumn": {
+      "type": "string",
+      "description": "Key of a table whose type has no identity. Default: objid."
+    },
+    "typeColumn": {
+      "type": "string",
+      "description": "Column with the type name; empty for none. Default: objtype."
+    },
+    "typeMappings": {
+      "type": "object",
+      "description": "Column type for a builtin, by its name or the name of its base.",
+      "additionalProperties": {
+        "type": "string",
+        "enum": [
+          "TEXT",
+          "INTEGER",
+          "REAL",
+          "BOOLEAN",
+          "DATE",
+          "DATETIME",
+          "GEOMETRY"
+        ]
+      }
+    },
+    "sqlTypes": {
+      "type": "object",
+      "description": "SQL type of each column type.",
+      "properties": {
+        "TEXT": {
+          "type": "string"
+        },
+        "INTEGER": {
+          "type": "string"
+        },
+        "REAL": {
+          "type": "string"
+        },
+        "BOOLEAN": {
+          "type": "string"
+        },
+        "DATE": {
+          "type": "string"
+        },
+        "DATETIME": {
+          "type": "string"
+        },
+        "GEOMETRY": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "include": {
+      "type": "object",
+      "description": "Qualified name patterns (* within a package, ** across): 'root-types' get a table or collection, 'types' may be used at all. Default: all.",
+      "properties": {
+        "root-types": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "types": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "exclude": {
+      "type": "object",
+      "description": "As include, for what to leave out.",
+      "properties": {
+        "root-types": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "types": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "destinationFile": {
+      "type": "string",
+      "description": "The DDL file, relative to this file's folder. Default: <model>.sql next to the model."
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,6 +1,7 @@
 package no.geoforge.dtogen;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import geoforge.generator.OptionFiles;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -78,17 +79,7 @@ public final class JavaOptionsLoader {
 
   /** The folders from `workspaceRoot` down to `modelDirectory`, outermost first; just `modelDirectory` if it isn't under the root. */
   static List<Path> directoryChain(Path modelDirectory, Path workspaceRoot) {
-    if (workspaceRoot != null) {
-      var root = workspaceRoot.toAbsolutePath().normalize();
-      if (modelDirectory.startsWith(root)) {
-        var chain = new ArrayList<Path>();
-        for (var directory = modelDirectory; directory != null && directory.startsWith(root); directory = directory.getParent()) {
-          chain.add(0, directory);
-        }
-        return chain;
-      }
-    }
-    return List.of(modelDirectory);
+    return OptionFiles.directoryChain(modelDirectory, workspaceRoot);
   }
 
   private static JavaGeneratorConfig read(Path file) {
