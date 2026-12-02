@@ -176,7 +176,12 @@
           "name": [
             "tilhørerGBU"
           ],
-          "tags": [],
+          "tags": [
+            {
+              "name": "distdb.column",
+              "value": "geotekniskborehullunders_fk"
+            }
+          ],
           "kind": "container",
           "type": {
             "qName": [
@@ -1145,7 +1150,12 @@
           "name": [
             "prøvemetode"
           ],
-          "tags": [],
+          "tags": [
+            {
+              "name": "distdb.column",
+              "value": "false"
+            }
+          ],
           "type": {
             "qName": [
               "no",

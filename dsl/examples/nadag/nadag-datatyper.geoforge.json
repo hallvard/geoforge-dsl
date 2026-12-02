@@ -1753,7 +1753,12 @@
           "name": [
             "harData"
           ],
-          "tags": [],
+          "tags": [
+            {
+              "name": "distdb.column",
+              "value": "tilhorerproveseriedel_fk"
+            }
+          ],
           "type": {
             "qName": [
               "no",

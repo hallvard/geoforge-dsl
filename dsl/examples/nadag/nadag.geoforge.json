@@ -187,7 +187,12 @@
           "name": [
             "harOvervåkningObservasjon"
           ],
-          "tags": [],
+          "tags": [
+            {
+              "name": "distdb.column",
+              "value": "tilhorerdeformasjonmaling_fk"
+            }
+          ],
           "type": {
             "qName": [
               "no",
@@ -208,7 +213,12 @@
           "name": [
             "harSetningObservasjon"
           ],
-          "tags": [],
+          "tags": [
+            {
+              "name": "distdb.column",
+              "value": "tilhorerdeformasjonmaling_fk"
+            }
+          ],
           "type": {
             "qName": [
               "no",
@@ -1661,6 +1671,7 @@
           ],
           "description": "unik identifikasjon av et objekt",
           "tags": [],
+          "kind": "id",
           "type": {
             "qName": [
               "no",
@@ -1724,7 +1735,7 @@
         {
           "elementType": "compositeTypeProperty",
           "name": [
-            "eksternidentifikasjon"
+            "eksternIdentifikasjon"
           ],
           "description": "Identifikasjon av et objekt, ivaretatt av den ansvarlige leverandør, som kan benyttes av eksterne applikasjoner som referanse til objektet.",
           "tags": [],
@@ -2208,6 +2219,7 @@
           ],
           "description": "unik identifikasjon av et objekt",
           "tags": [],
+          "kind": "id",
           "type": {
             "qName": [
               "no",
@@ -3640,7 +3652,12 @@
           "name": [
             "harData"
           ],
-          "tags": [],
+          "tags": [
+            {
+              "name": "distdb.column",
+              "value": "tilhorerkjerneboring_fk"
+            }
+          ],
           "type": {
             "qName": [
               "no",
