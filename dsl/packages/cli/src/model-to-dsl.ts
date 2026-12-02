@@ -214,10 +214,12 @@ function renderMultiplicity(multiplicity: Multiplicity): string {
 }
 
 function renderTag(tag: Tag): string {
-  if (tag.value === undefined) {
-    return `$${tag.name}!`;
+  if (tag.value === true) {
+    return `+${tag.name}`;
+  } else if (tag.value === false) {
+    return `-${tag.name}`;
   }
-  return `$${tag.name}=${renderSimpleValue(tag.value)}`;
+  return `$${tag.name}=${renderSimpleValue(tag.value ?? '')}`;
 }
 
 function renderTrailingTags(tags: Tag[]): string {

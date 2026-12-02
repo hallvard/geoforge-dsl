@@ -119,7 +119,7 @@ function string2Qname(str: string): string[] {
 function buildTags(tags: Tag[]): geoforgeTag[] {
   return tags.map(tag => ({
     name: tag.name,
-    value: tag.value ? buildSimpleValue(tag.value) : true
+    value: tag.value ? buildSimpleValue(tag.value) : tag.modifier !== '-'
   }));
 }
 
