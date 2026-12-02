@@ -77,7 +77,7 @@ import no.ngu.nadag.kodelister
     tilBorlengde?: Lengde
   "klassifisering av fysisk prøvemateriale, avhengig av type prøvetaking og jordart<engelsk>classification of sampled material, depending on type of sampling and soil type</engelsk>"
     prøvetype?: PrøvetakingType
-  prøvemetode: GeotekniskMetodeKode
+  prøvemetode: GeotekniskMetodeKode $distdb.column="false"
   "vekt pr. volumenhet <engelsk>weight by unit of space (kg/m3)</engelsk>"
     densitetPrøvetaking?: Densitet
   "beskrivelse og resultater fra miljøteknisk undersøkelse <engelsk>description and results from environmental investigation<engelsk>"
@@ -106,7 +106,7 @@ abstract feature GeotekniskPrøveDel $alias="GeotechnicalSamplePart" {
   abstract feature Geotekniskmetode {
   "unik identifikasjon av et objekt"
     identity identifikasjon: Identifikasjon
-    parent tilhørerGBU?: GeotekniskBorehullUnders
+    parent tilhørerGBU?: GeotekniskBorehullUnders $distdb.column="geotekniskborehullunders_fk"
 }
 
 "andre typer observasjoner som ikke er samlet inn via fysiske borehull\r\n\r\n<engelsk>\r\nobservations collected by other features, i.e. not borehole.\r\n</engelsk>"

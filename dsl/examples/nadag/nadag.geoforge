@@ -23,8 +23,8 @@ import no.ngu.nadag.kodelister
     målertype?: CharacterString
   "registrering av referansepunkt for setningsmåling (z-nivå måling). Kan avvike fra installasjonsnivå <engelsk>recording of reference level for settlements (z-level measurements). My deviate from installation level</engelsk>"
     målepunkt?: Lengde $alias="measuringPoint"
-  harOvervåkningObservasjon*: DeformasjonOvervåkningData
-  harSetningObservasjon*: DeformasjonMåleData
+  harOvervåkningObservasjon*: DeformasjonOvervåkningData $distdb.column="tilhorerdeformasjonmaling_fk"
+  harSetningObservasjon*: DeformasjonMåleData $distdb.column="tilhorerdeformasjonmaling_fk"
 }
 
 "en enkel innretning, formet som et flatt blad designet for å trykkes ned i bakken. Merknad: ble utviklet for å bestemme modulus for en jordart.\r\n<engelsk>a simple device, shaped in the form of a flat blade designed to be pushed into the ground Note: It was developed to evaluate the soil modulus.</engelsk>"
@@ -151,13 +151,13 @@ import no.ngu.nadag.kodelister
 "Geoteknisk feltundersøkelse"
   feature GeotekniskFeltUnders {
   "unik identifikasjon av et objekt"
-    identifikasjon: Identifikasjon
+    identity identifikasjon: Identifikasjon
   "sted objektet eksisterer på bestemt av måleutstyr"
     geometry posisjon: Punkt
   "Metoder benyttet ved geotekniske feltundersøkelser"
     geotekniskFeltUndersMetode?: GeotekniskFeltUndersMetodeKode
   "Identifikasjon av et objekt, ivaretatt av den ansvarlige leverandør, som kan benyttes av eksterne applikasjoner som referanse til objektet."
-    eksternidentifikasjon?: EksternIdentifikasjon
+    eksternIdentifikasjon?: EksternIdentifikasjon
   "Når objektet ble opprettet i database (Nadag)"
     opprettetDato?: DateTime $alias="entryDate"
   feltundersType?: FeltUndersTypeKode
@@ -230,7 +230,7 @@ import no.ngu.nadag.kodelister
 "Punkt med geoteknisk tolkning i GeotekniskTolketLag"
   feature GeotekniskTolketPunkt {
   "unik identifikasjon av et objekt"
-    identifikasjon: Identifikasjon
+    identity identifikasjon: Identifikasjon
   "Hvem som har tolket punktet"
     tolketAv?: CharacterString
   "Når tolkning ble utført"
@@ -325,7 +325,7 @@ import no.ngu.nadag.kodelister
   feature KjerneBoring $alias="CoreDrilling" extends GeotekniskPrøvetaking {
   "dybde til bergoverflaten som ikke er målt men basert på tolkning<engelsk>depth to the rock surface based on interpretation and not measurements\r\n</engelsk>"
     boretLengdeTilBerg?: BorlengdeTilBerg
-  harData*: KjerneBoringData
+  harData*: KjerneBoringData $distdb.column="tilhorerkjerneboring_fk"
 }
 
 "kjerneprøve tatt i faste masser eller løst berg <engelsk>core sample</engelsk>"

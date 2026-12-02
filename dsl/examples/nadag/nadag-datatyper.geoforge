@@ -161,7 +161,7 @@ import no.ngu.nadag.kodelister
   "Primærnøkkel for relasjon"
     identity prøveseriedelId: CharacterString
   parent tilhørerPrøveserie?: GeotekniskPrøveserie
-  harData*: GeotekniskPrøveseriedelData
+  harData*: GeotekniskPrøveseriedelData $distdb.column="tilhorerproveseriedel_fk"
 }
 
 "Data som tilhører en geoteknisk prøveseriedel <engelsk>Data for a soil test part </engelsk>"
