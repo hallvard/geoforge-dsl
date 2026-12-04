@@ -23,8 +23,8 @@ feature DeformasjonMåling $alias="DeformationMeasurement" extends GeotekniskObs
   målertype?: CharacterString
   "registrering av referansepunkt for setningsmåling (z-nivå måling). Kan avvike fra installasjonsnivå <engelsk>recording of reference level for settlements (z-level measurements). My deviate from installation level</engelsk>"
   målepunkt?: Lengde $alias="measuringPoint"
-  harOvervåkningObservasjon*: DeformasjonOvervåkningData $distdb.column="tilhorerdeformasjonmaling_fk"
-  harSetningObservasjon*: DeformasjonMåleData $distdb.column="tilhorerdeformasjonmaling_fk"
+  child harOvervåkningObservasjon*: DeformasjonOvervåkningData $distdb.column="tilhorerdeformasjonmaling_fk"
+  child harSetningObservasjon*: DeformasjonMåleData $distdb.column="tilhorerdeformasjonmaling_fk"
 }
 
 "en enkel innretning, formet som et flatt blad designet for å trykkes ned i bakken. Merknad: ble utviklet for å bestemme modulus for en jordart.\r\n<engelsk>a simple device, shaped in the form of a flat blade designed to be pushed into the ground Note: It was developed to evaluate the soil modulus.</engelsk>"
@@ -35,14 +35,14 @@ feature DilatometerTest $alias="DilatometerTest" extends GeotekniskInsituTest {
   horisontalSpenningIndeks?: Real
   "dilatometer modulus (enhetsløs) <engelsk>dilatometer modulus</engelsk>"
   dilatometerModulus?: Real
-  dilatometerObservasjon*: DilatometerTestData
+  child dilatometerObservasjon*: DilatometerTestData
 }
 
 "sondering som benytter slag på borstrengen ved penetrasjon, benevnes også som ramsondering, flere liknende metoder aktuelle<engelsk>sounding using strokes on the drill string during penetration, several similar methods are applicable</engelsk>"
 feature DynamiskSondering $alias="DynamicSounding" extends GeotekniskSondering {
   "antall prøver av fysisk prøvemateriale som er tatt opp under sonderingen<engelsk>number of samples retrieved during sounding</engelsk>"
   antPrøveuttakForstyrretMatr?: Integer
-  dynamiskSonderingObservasjon*: DynamiskSonderingData
+  child dynamiskSonderingObservasjon*: DynamiskSonderingData
 }
 
 "måling av  gass<engelsk>measurement of gas</engelsk>"
@@ -51,7 +51,7 @@ feature GassMåling $alias="GasMeasurement" extends GeotekniskInsituTest {
   plassering?: CharacterString
   "nummer som identifiserer bygg<engelsk>number that identifies building</engelsk>"
   byggNummer?: CharacterString
-  gassObservasjon*: GassData
+  child gassObservasjon*: GassData
 }
 
 "gassprøve fra poreluft<engelsk>gas sample from pore air</engelsk>"
@@ -302,8 +302,8 @@ feature GrunnvannMåling $alias="GroundWaterMeasurement" extends GeotekniskInsit
   rørTopp?: Lengde $alias="topOfTube"
   "type målerør for utførelse av hydraulisk måling<engelsk>\r\ntype of measurement tube for performance of groundwater measurements</engelsk>"
   rørType?: CharacterString $alias="pipeType"
-  grunnvannObservasjon*: GrunnvannData
-  overvåkningObervasjon*: OvervåkningData
+  child grunnvannObservasjon*: GrunnvannData
+  child overvåkningObservasjon*: OvervåkningData
 }
 
 "måling av vannstrømning, vannhastighetsbestemmelse og hydraulisk splitting i felt <engelsk>measurement of hydraulic tests (i.e. water flow, pulse tests and hydraulic fracturing tests) in the field</engelsk>"
@@ -314,7 +314,7 @@ feature HydrauliskTest $alias="HydraulicTest" extends GeotekniskInsituTest {
   rørTopp?: Lengde $alias="topOfTube"
   "type målerør for utførelse av hydraulisk måling<engelsk>type of measurement tube for hydraulic measurements</engelsk>"
   rørType?: CharacterString $alias="pipeType"
-  hydrauliskObservasjon*: HydrauliskeData
+  child hydrauliskObservasjon*: HydrauliskeData
 }
 
 "omrørt fysisk prøvemateriale tatt i organiske materialer eller bløte leirer med enkelt håndoperert utstyr\r\n\r\n<engelsk>disturbed physical soil sample taken from organic material or soft clays with simple hand operated equipment</engelsk>"
@@ -325,7 +325,7 @@ feature KannePrøve $alias="CanSample" extends GeotekniskPrøvetaking {
 feature KjerneBoring $alias="CoreDrilling" extends GeotekniskPrøvetaking {
   "dybde til bergoverflaten som ikke er målt men basert på tolkning<engelsk>depth to the rock surface based on interpretation and not measurements\r\n</engelsk>"
   boretLengdeTilBerg?: BorlengdeTilBerg
-  harData*: KjerneBoringData $distdb.column="tilhorerkjerneboring_fk"
+  child harData*: KjerneBoringData $distdb.column="tilhorerkjerneboring_fk"
 }
 
 "kjerneprøve tatt i faste masser eller løst berg <engelsk>core sample</engelsk>"
@@ -342,7 +342,7 @@ feature KombinasjonSondering $alias="CombinationSounding" extends GeotekniskSond
   boretLengdeTilBerg?: BorlengdeTilBerg
   "maksimal nedpressingskraft registrert på overflaten <engelsk>maximum penetration force recorded on the surface</engelsk>"
   maksLast?: Nedpressingskraft $alias="maxLoad"
-  kombinasjonSonderingObservasjon*: KombinasjonSonderingData
+  child kombinasjonSonderingObservasjon*: KombinasjonSonderingData
 }
 
 "miljøundersøkelse<engelsk>environmental investigation</engelsk>"
@@ -359,7 +359,7 @@ feature Platebelastning $alias="Plate-bearing test" extends GeotekniskInsituTest
   lasttrinnAntall?: Integer
   "areal av skruplate for fordeling av tilleggslast<engelsk>area of screw plate for distribution of additional load</engelsk>"
   arealPlate?: Flateinnhold
-  platebelastningObservasjon*: PlatebelastningData
+  child platebelastningObservasjon*: PlatebelastningData
 }
 
 "måling av poretrykkforhold i grunnen foretatt i løpet av en tidsperiode og / eller i flere dybder. poretrykk er trykket i porevannet angitt som kraft pr. flateenhet, og med atmosfæretrykket som referanse<engelsk>measurement of pore pressure in the groundwater during a time period and / or in several depths. the pore pressure is the pressure in the pore water given as force per area unit, with the atmospheric pressure as reference</engelsk>"
@@ -386,7 +386,7 @@ feature PoretrykkMåling $alias="PorePressureSounding" extends GeotekniskInsituT
   målerKategori?: PoretrykkMåleKategori $alias="measureType"
   "type poretrykksmåler (fabrikat, produsent)<engelsk>type of pore pressure device</engelsk>"
   målerType?: CharacterString $alias="measureType"
-  poretrykkObservasjon*: PoretrykkData
+  child poretrykkObservasjon*: PoretrykkData
 }
 
 "geoteknisk prøvetaking hvor en sylinder slås ned i fast lagrede masser <engelsk>geotechnical sampling where a sylinder is rammed into compact soil</engelsk>"
@@ -405,7 +405,7 @@ feature SkovlPrøve $alias="BucketSample" extends GeotekniskPrøvetaking {
 feature StatiskSondering $alias="StaticSounding" extends GeotekniskSondering {
   "dybde for angivelse av telefront ved sondering i frosset jord <engelsk>depth to frost front for sounding in frozen soils </engelsk>"
   telenivå?: Lengde $alias="groundFrostDepth"
-  statiskSonderingObservasjon*: StatiskSonderingData
+  child statiskSonderingObservasjon*: StatiskSonderingData
 }
 
 "geoteknisk prøvetaking hvor en sylinder slås ned i fast lagrede masser, og hvor sylinder holdes stengt inntil ønsket dybde\r\n<engelsk>geotechnical sampling where a sylinder is rammed into compact soil, and where the sylinder is kept closed until the desired depth</engelsk>"
@@ -448,9 +448,9 @@ feature Trykksondering $alias="PenetrationTest" extends GeotekniskInsituTest {
   atmosferiskTrykkKorreksjon?: Trykk $scale="M" $alias="AtmosphericPressureCorrection"
   "<engelsk>Gets or sets the sleeve distance correction.\r\n@value The sleeve distance correction.</engelsk>"
   hylseRadieKorreksjon?: Lengde $alias="sleeveDistanceCorrection"
-  inSituPoretrykkObservasjon*: PoretrykkDataInsitu
-  trykksonderingObservasjon*: TrykksonderingData
-  dissipasjonObservasjon*: DissipasjonData
+  child inSituPoretrykkObservasjon*: PoretrykkDataInsitu
+  child trykksonderingObservasjon*: TrykksonderingData
+  child dissipasjonObservasjon*: DissipasjonData
 }
 
 "vannprøve<engelsk>water sample</engelsk>"
@@ -469,5 +469,5 @@ feature Vingeboring $alias="VaneTest" extends GeotekniskInsituTest {
   vingeHøyde?: Lengde $scale="m" $alias="vaneHight"
   "identifikasjon for anvendt vingeborutstyr<engelsk>identification of applied vane test equipment</engelsk>"
   vingeIdentitet?: CharacterString $alias="vaneIdentity"
-  vingeboringObservasjon*: VingeboringData
+  child vingeboringObservasjon*: VingeboringData
 }
