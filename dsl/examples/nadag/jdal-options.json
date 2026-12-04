@@ -10,7 +10,6 @@
       "EPSG:25833"
     ],
     "connections": 2,
-    "downloadLimit": 20000,
     "sources": [
       {
         "location": "${nadag.distribution.db.url}",
