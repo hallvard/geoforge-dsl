@@ -81,7 +81,7 @@ class JdalConfigGeneratorTest {
     assertFalse(without.collections().stream().anyMatch(c -> c.id().equals("area")));
     assertTrue(without.collections().stream()
         .flatMap(c -> c.links().stream())
-        .noneMatch(l -> l.to().equals("area")));
+        .noneMatch(l -> l.to().contains("area")));
     // a root type must also be in the types
     assertEquals(
         List.of(), ids("{\"include\": {\"root-types\": \"**.Area\", \"types\": \"**.Hole\"}}"));
@@ -140,7 +140,9 @@ class JdalConfigGeneratorTest {
 
     var in = link(collection(m, "area"), "readings");
     assertEquals(LinkKind.INVERSE_FIELD, in.kind());
-    assertEquals("reading", in.to());
+    assertEquals(List.of("reading"), in.to());
+    assertTrue(in.child(), "data is part of what has it");
+    assertFalse(link(reading, "area").child());
     assertEquals("area_fk", in.column());
     var back = link(reading, "area");
     assertEquals(LinkKind.FIELD, back.kind());
@@ -155,12 +157,12 @@ class JdalConfigGeneratorTest {
     var holes = link(collection(m, "area"), "holes");
     assertEquals(LinkKind.THROUGH, holes.kind());
     assertEquals(
-        List.of("hole", "areas_holes", "areas_fk", "holes_fk"),
+        List.of(List.of("hole"), "areas_holes", "areas_fk", "holes_fk"),
         List.of(holes.to(), holes.table(), holes.from(), holes.toColumn()));
     assertEquals("The holes", holes.description());
     var areas = link(collection(m, "hole"), "areas");
     assertEquals(
-        List.of("area", "areas_holes", "holes_fk", "areas_fk"),
+        List.of(List.of("area"), "areas_holes", "holes_fk", "areas_fk"),
         List.of(areas.to(), areas.table(), areas.from(), areas.toColumn()));
 
     // one parent: a column in the child's table, which a tag can name
@@ -177,11 +179,19 @@ class JdalConfigGeneratorTest {
   }
 
   @Test
+  void aRelationToAnAbstractTypeLeadsToAllItsKinds() throws Exception {
+    var methods = link(collection(bind("{}"), "hole"), "methods");
+    assertEquals(List.of("probe", "sounding"), methods.to().stream().sorted().toList());
+    assertEquals(LinkKind.INVERSE_FIELD, methods.kind());
+    assertEquals("hole_fk", methods.column());
+    assertTrue(methods.child());
+    assertFalse(link(collection(bind("{}"), "probe"), "hole").child(), "the way back");
+  }
+
+  @Test
   void leavesOutWhatItCannotBindAndSaysSo() throws Exception {
     var m = bind("{}");
-    assertThrows(NoSuchElementException.class, () -> link(collection(m, "hole"), "methods"));
     var notes = String.join("\n", m.notes());
-    assertTrue(notes.contains("Hole.methods leads to 2 collections"), notes);
     assertTrue(notes.contains("Sample.lab is a relation without child or parent"), notes);
   }
 
@@ -222,10 +232,10 @@ class JdalConfigGeneratorTest {
     assertEquals("Area", areaCollection.get("title").asText());
     assertEquals(
         "{\"to\":\"hole\",\"through\":{\"table\":\"areas_holes\",\"from\":\"areas_fk\","
-            + "\"to\":\"holes_fk\"},\"description\":\"The holes\"}",
+            + "\"to\":\"holes_fk\"},\"child\":true,\"description\":\"The holes\"}",
         areaCollection.get("links").get("holes").toString());
     assertEquals(
-        "{\"to\":\"note\",\"inverseField\":\"area_ref\"}",
+        "{\"to\":\"note\",\"inverseField\":\"area_ref\",\"child\":true}",
         areaCollection.get("links").get("notes").toString());
   }
 

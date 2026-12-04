@@ -160,12 +160,15 @@ public final class JdalConfigWriter {
 
   private static Map<String, Object> link(Link link) {
     var out = new LinkedHashMap<String, Object>();
-    out.put("to", link.to());
+    out.put("to", link.to().size() == 1 ? link.to().getFirst() : link.to());
     switch (link.kind()) {
       case FIELD -> out.put("field", link.column());
       case INVERSE_FIELD -> out.put("inverseField", link.column());
       case THROUGH -> out.put("through",
           ordered("table", link.table(), "from", link.from(), "to", link.toColumn()));
+    }
+    if (link.child()) {
+      out.put("child", true);
     }
     if (link.description() != null) {
       out.put("description", link.description());

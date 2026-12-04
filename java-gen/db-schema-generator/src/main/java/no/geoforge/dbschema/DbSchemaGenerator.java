@@ -162,7 +162,7 @@ public class DbSchemaGenerator extends AbstractGenerator<DbSchemaGenerator.Table
           table.column(column, ColumnType.GEOMETRY, required(property));
           table.members.add(new Member.Geometry(property, column));
         });
-      } else if (property.kind() != Kind.CONTAINMENT && property.kind() != Kind.CONTAINER) {
+      } else if (!isRelation(property)) {
         var target = model.type(property.type()).orElse(null);
         if (target == null) {
           notes.add(type.simpleName() + "." + property.simpleName() + " has the unknown type "
@@ -179,6 +179,21 @@ public class DbSchemaGenerator extends AbstractGenerator<DbSchemaGenerator.Table
         }
       }
     }
+  }
+
+  /**
+   * Whether a property relates features: a parent or child one. A child of a datatype (or of another
+   * type of values) says only that the values are part of their owner, as all values are.
+   */
+  private boolean isRelation(CompositeTypeProperty property) {
+    if (property.kind() == Kind.CONTAINER) {
+      return true;
+    }
+    if (property.kind() != Kind.CONTAINMENT) {
+      return false;
+    }
+    var target = model.type(property.type()).orElse(null);
+    return target == null || target instanceof LayerType;
   }
 
   /** Adds a property that has at most one value. */
@@ -312,7 +327,7 @@ public class DbSchemaGenerator extends AbstractGenerator<DbSchemaGenerator.Table
   private void relations(TableBuilder table, List<TableBuilder> features) {
     var type = table.type;
     for (var property : model.properties(type)) {
-      if (property.kind() != Kind.CONTAINER && property.kind() != Kind.CONTAINMENT) {
+      if (!isRelation(property)) {
         continue;
       }
       var where = type.simpleName() + "." + property.simpleName();

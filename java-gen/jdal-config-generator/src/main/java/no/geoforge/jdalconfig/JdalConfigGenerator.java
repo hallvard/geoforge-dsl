@@ -35,7 +35,8 @@ import no.geoforge.jdalconfig.ServiceModel.LinkKind;
  *   <li>A concrete feature type is a collection, and so is a datatype that a feature has many of.
  *   <li>A property of a datatype is an object.
  *   <li>The first geometry property is the geometry of the collection.
- *   <li>Parent and child relations, and tables of data, are links.
+ *   <li>Parent and child relations, and tables of data, are links. A child relation to an abstract
+ *       type is one link to the collections of all its kinds.
  *   <li>Titles and descriptions are the model's.
  * </ul>
  */
@@ -108,7 +109,7 @@ public class JdalConfigGenerator extends AbstractGenerator<JdalConfigGenerator.C
     members(collection.table, collection.table.members(), collection.properties, collection);
     codesLeftOut((CompositeType<?>) type);
     for (var relation : collection.table.relations()) {
-      if (relation.property() != null && !isAssociation(relation.property())) {
+      if (relation.property() != null && isData(relation)) {
         data(collection, relation);
       }
     }
@@ -129,7 +130,7 @@ public class JdalConfigGenerator extends AbstractGenerator<JdalConfigGenerator.C
   private void codesLeftOut(CompositeType<?> type) {
     for (var property : model.properties(type)) {
       var upper = property.multiplicity().upper();
-      if (!isAssociation(property) && (upper < 0 || upper > 1)
+      if ((upper < 0 || upper > 1)
           && model.type(property.type()).orElse(null) instanceof CodeListType codeList
           && config.scope().allows(codeList)) {
         notes.add(type.simpleName() + "." + property.simpleName() + " has many values of "
@@ -195,25 +196,28 @@ public class JdalConfigGenerator extends AbstractGenerator<JdalConfigGenerator.C
     var title = owner.title;
     var back = Character.toLowerCase(title.charAt(0)) + title.substring(1);
     data.links.add(new Link(
-        back, null, owner.table.name(), LinkKind.FIELD, relation.column(), null, null, null));
-    owner.links.add(new Link(property.simpleName(), clean(property.description()), table.name(),
-        LinkKind.INVERSE_FIELD, relation.column(), null, null, null));
+        back, null, List.of(owner.table.name()), LinkKind.FIELD, relation.column(), null, null, null,
+        false));
+    owner.links.add(new Link(property.simpleName(), clean(property.description()),
+        List.of(table.name()), LinkKind.INVERSE_FIELD, relation.column(), null, null, null, true));
   }
 
   /** The links that the parent and child relations of a type give. */
   private void links(CompositeType<?> type, CollectionBuilder collection, Set<String> served) {
     for (var relation : collection.table.relations()) {
       var property = relation.property();
-      if (property == null || !isAssociation(property)) {
+      if (property == null || isData(relation)) {
         continue;
       }
       var name = property.simpleName();
       var where = type.simpleName() + "." + name;
       var targets = relation.targets().stream().filter(served::contains).toList();
-      if (targets.size() != 1) {
-        if (targets.size() > 1) {
-          notes.add(where + " leads to " + targets.size() + " collections: left out");
-        }
+      if (targets.isEmpty()) {
+        continue;
+      }
+      // only where the other side has the key can several collections be asked for what belongs here
+      if (targets.size() > 1 && relation.kind() != RelationKind.INVERSE_FIELD) {
+        notes.add(where + " leads to " + targets.size() + " collections: left out");
         continue;
       }
       if (collection.properties.stream().anyMatch(p -> p.name().equalsIgnoreCase(name))) {
@@ -228,13 +232,15 @@ public class JdalConfigGenerator extends AbstractGenerator<JdalConfigGenerator.C
       if (relation.kind() == RelationKind.THROUGH) {
         pairTables.add(relation.through());
       }
-      collection.links.add(new Link(name, clean(property.description()), targets.getFirst(), kind,
-          relation.column(), relation.through(), relation.from(), relation.to()));
+      collection.links.add(new Link(name, clean(property.description()), targets, kind,
+          relation.column(), relation.through(), relation.from(), relation.to(),
+          property.kind() == Kind.CONTAINMENT));
     }
   }
 
-  private static boolean isAssociation(CompositeTypeProperty property) {
-    return property.kind() == Kind.CONTAINER || property.kind() == Kind.CONTAINMENT;
+  /** Whether a relation leads to a table of data, rather than to features. */
+  private boolean isData(Relation relation) {
+    return schema.table(relation.targets().getFirst()).orElseThrow().kind() == TableKind.DATA;
   }
 
   /** The words of a description: the first language, on one line; null if there are none. */

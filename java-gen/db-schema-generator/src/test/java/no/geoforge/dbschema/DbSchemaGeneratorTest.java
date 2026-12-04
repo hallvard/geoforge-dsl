@@ -6,6 +6,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ObjectNode;
+import geoforge.model.GeoForge.LayerType;
 import geoforge.model.ModelIndex;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -23,6 +25,7 @@ import no.geoforge.dbschema.DbSchema.Table;
 import no.geoforge.dbschema.DbSchema.TableKind;
 import org.junit.jupiter.api.Assumptions;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 /** The rules, on a small model with a type for each of them. */
 class DbSchemaGeneratorTest {
@@ -56,6 +59,41 @@ class DbSchemaGeneratorTest {
         schema.tables().stream().map(Table::name).sorted().toList());
     assertEquals(TableKind.DATA, table(schema, "reading").kind());
     assertEquals(TableKind.PAIR, table(schema, "areas_holes").kind());
+  }
+
+  /** Whoever writes a model need not know whether a type is a datatype. */
+  @Test
+  void childOnWhatIsNoFeatureTypeChangesNothing(@TempDir Path dir) throws Exception {
+    var json = new ObjectMapper().readTree(MINI.toFile());
+    var index = ModelIndex.read(MINI);
+    var marked = 0;
+    for (var property : json.findParents("multiplicity")) {
+      var type = property.path("type").path("qName");
+      var name = new StringBuilder();
+      type.forEach(part -> name.append(name.isEmpty() ? "" : ".").append(part.asText()));
+      var target = index.type(name.toString()).orElse(null);
+      if (!property.has("kind") && target != null && !(target instanceof LayerType)) {
+        ((ObjectNode) property).put("kind", "containment");
+        marked++;
+      }
+    }
+    assertTrue(marked > 5, "properties marked: " + marked);
+    Files.copy(MINI.resolveSibling("lab.geoforge.json"), dir.resolve("lab.geoforge.json"));
+    var file = dir.resolve("marked.geoforge.json");
+    new ObjectMapper().writeValue(file.toFile(), json);
+    var config = DbSchemaGeneratorConfig.of(new ObjectMapper().readTree("{}"));
+    var with = new DbSchemaGenerator(ModelIndex.read(file), config).generate();
+    var without = schema("{}");
+    assertEquals(shape(without), shape(with));
+    assertEquals(without.notes(), with.notes());
+  }
+
+  private static List<String> shape(DbSchema schema) {
+    return schema.tables().stream()
+        .map(t -> t.name() + " " + t.kind() + " " + t.columns() + " " + t.primaryKey() + " "
+            + t.foreignKeys() + " " + t.relations().stream().map(Relation::kind).toList())
+        .sorted()
+        .toList();
   }
 
   @Test

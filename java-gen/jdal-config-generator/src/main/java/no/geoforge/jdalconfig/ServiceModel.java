@@ -68,14 +68,20 @@ public record ServiceModel(List<Collection> collections, List<String> pairTables
     THROUGH
   }
 
+  /**
+   * @param to the collections that it leads to; several only for {@link LinkKind#INVERSE_FIELD}, where
+   *     the type linked to is abstract
+   * @param child whether what it leads to is part of what it leads from
+   */
   public record Link(
       String name,
       String description,
-      String to,
+      List<String> to,
       LinkKind kind,
       String column,
       String table,
       String from,
-      String toColumn) {
+      String toColumn,
+      boolean child) {
   }
 }
