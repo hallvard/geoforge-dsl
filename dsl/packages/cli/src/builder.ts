@@ -14,6 +14,7 @@ import {
   isEnumType,
   isIntValue,
   isModel,
+  isNamespace,
   isNameValue,
   isOneOrMoreMultiplicity,
   isPackage,
@@ -22,6 +23,7 @@ import {
   isTimeValue,
   isTypeDef,
   isTypeRef,
+  isTypeUse,
   isUuidValue,
   isZeroOrMoreMultiplicity,
   isZeroOrOneMultiplicity,
@@ -30,9 +32,11 @@ import {
   Namespace,
   Property,
   Tag,
-  TypeDef
+  Type,
+  TypeDef,
+  TypeUse
 } from "geoforge-language";
-import { propertyName, typeName } from "geoforge-language/geoforge-utils";
+import { definition, propertyDefinition, propertyName, propertyUses, typeName } from "geoforge-language/geoforge-utils";
 import {
   BuiltinType as BuiltingeoforgeType,
   CompositeType as CompositegeoforgeType,
@@ -55,9 +59,11 @@ interface BuilderContext {
   typeMap: Map<string, GeoForgeType>;
   documentUri: string;
   documentDir: string;
+  /** What this namespace uses, by the definition: a use stands for its definition in what is built here. */
+  uses: Map<TypeDef, Type>;
 }
 
-function typeQname(type: TypeDef): string[] {
+function typeQname(type: Type): string[] {
   let parent: unknown = type.$container;
   while (parent && !isModel(parent) && !isPackage(parent)) {
     parent = (parent as { $container?: unknown }).$container;
@@ -69,12 +75,36 @@ function typeQname(type: TypeDef): string[] {
   return [localTypeName];
 }
 
+/** What a namespace uses, by the definition; the first use of a definition stands for it. */
+function usesOf(namespace: Namespace): Map<TypeDef, Type> {
+  const uses = new Map<TypeDef, Type>();
+  for (const type of namespace.types) {
+    const used = isTypeUse(type) ? definition(type) : undefined;
+    if (used && !uses.has(used)) {
+      uses.set(used, type);
+    }
+  }
+  return uses;
+}
+
+/** The uses that lead from a use to its definition, starting with the use itself. */
+function useChain(use: TypeUse): TypeUse[] {
+  const chain: TypeUse[] = [];
+  let next: Type | undefined = use;
+  while (next && isTypeUse(next) && !chain.includes(next)) {
+    chain.push(next);
+    next = next.typeRef.ref;
+  }
+  return chain;
+}
+
 export function buildNamespace(namespace: Namespace): GeoForgeModel | GeoForgePackage {
   const documentUri = AstUtils.getDocument(namespace).uri;
   const context: BuilderContext = {
     typeMap: new Map<string, GeoForgeType>(),
     documentUri: documentUri.toString(),
-    documentDir: path.dirname(documentUri.fsPath)
+    documentDir: path.dirname(documentUri.fsPath),
+    uses: usesOf(namespace)
   };
   namespace.types.forEach(type => buildReferencedType(type, context));
   return {
@@ -94,7 +124,11 @@ export function buildNamespace(namespace: Namespace): GeoForgeModel | GeoForgePa
  * another file's whole type graph; a consumer resolves it later via `Ref.sourceFile`
  * (see geoforge-model/model-index).
  */
-function resolveTypeRef(type: TypeDef, context: BuilderContext): Ref<GeoForgeType> {
+function resolveTypeRef(node: Type, context: BuilderContext): Ref<GeoForgeType> {
+  // A use is a type of this namespace. So is the original, as far as this namespace has used it: what
+  // is built here refers to the copy, as if the type was defined here.
+  // A use in another file is a type of that file, like any other.
+  const type = isTypeUse(node) ? node : context.uses.get(node as TypeDef) ?? node;
   const targetDocument = AstUtils.getDocument(type);
   if (targetDocument.uri.toString() === context.documentUri) {
     const geoforgeType = buildReferencedType(type, context);
@@ -123,14 +157,35 @@ function buildTags(tags: Tag[]): geoforgeTag[] {
   }));
 }
 
-function buildType(type: TypeDef, context: BuilderContext): GeoForgeType {
-  const qName = typeQname(type);
+/**
+ * A used type is built like the type it uses, under its own name. A use may be of a use: the tags of
+ * every step are added, and what the namespaces on the way have used stays bound to their copies,
+ * unless this namespace has a use of its own.
+ */
+function buildType(node: Type, context: BuilderContext): GeoForgeType {
+  const qName = typeQname(node);
+  const type = isTypeUse(node) ? definition(node) : node;
+  if (!type) {
+    throw new Error(`Cannot use ${typeName(node)}: it is not defined.`);
+  }
   const qnameString = nameString(qName);
   const existing = context.typeMap.get(qnameString);
   if (existing) {
     return existing;
   }
 
+  if (!isTypeUse(node)) {
+    return buildDefinition(type, qName, context);
+  }
+  const chain = useChain(node).reverse(); // from the definition and out
+  const inherited = chain.slice(0, -1).flatMap(use => [...usesOf(AstUtils.getContainerOfType(use, isNamespace)!)]);
+  const built = buildDefinition(type, qName, { ...context, uses: new Map([...inherited, ...context.uses]) });
+  built.tags = chain.reduce((tags, use) => mergeTags(tags, buildTags(use.tags)), built.tags ?? []);
+  return built;
+}
+
+function buildDefinition(type: TypeDef, qName: string[], context: BuilderContext): GeoForgeType {
+  const qnameString = nameString(qName);
   if (isBuiltinType(type)) {
     const geoforgeType = buildBuiltinType(type, qName);
     context.typeMap.set(qnameString, geoforgeType);
@@ -140,12 +195,12 @@ function buildType(type: TypeDef, context: BuilderContext): GeoForgeType {
     context.typeMap.set(qnameString, geoforgeType);
     return geoforgeType;
   } else if (isCompositeType(type)) {
-    return buildCompositeType(type, context);
+    return buildCompositeType(type, context, qName);
   }
   throw new Error("Unsupported type: " + type);
 }
 
-function buildReferencedType(type: TypeDef, context: BuilderContext): GeoForgeType {
+function buildReferencedType(type: Type, context: BuilderContext): GeoForgeType {
   const qnameString = nameString(typeQname(type));
   if (!context.typeMap.has(qnameString)) {
     const geoforgeType = buildType(type, context);
@@ -154,8 +209,9 @@ function buildReferencedType(type: TypeDef, context: BuilderContext): GeoForgeTy
   return context.typeMap.get(qnameString)!;
 }
 
-function buildCompositeType(type: CompositeType, context: BuilderContext): CompositegeoforgeType {
-  const typeQName = typeQname(type);
+function buildCompositeType(
+  type: CompositeType, context: BuilderContext, typeQName: string[] = typeQname(type)
+): CompositegeoforgeType {
   const typeQNameString = nameString(typeQName);
   const existing = context.typeMap.get(typeQNameString);
   if (existing && isCompositegeoforgeType(existing)) {
@@ -173,7 +229,7 @@ function buildCompositeType(type: CompositeType, context: BuilderContext): Compo
   };
   context.typeMap.set(typeQNameString, compositeType);
 
-  if (type.extends && isTypeDef(type.extends.ref)) {
+  if (type.extends?.ref) {
     const superTypeRef = resolveTypeRef(type.extends.ref, context);
     if (superTypeRef.element === undefined || isCompositegeoforgeType(superTypeRef.element)) {
       compositeType.superType = {
@@ -188,19 +244,29 @@ function buildCompositeType(type: CompositeType, context: BuilderContext): Compo
   return compositeType;
 }
 
-function buildCompositeTypeProperty(prop: Property, context: BuilderContext): CompositeTypeProperty {
-  let propTypeNode: TypeDef | null = null;
+/**
+ * A used property is built like the property it uses: what `as` says it changes (name, multiplicity,
+ * default) is changed, and its tags are added to the tags of the original, which they override. A use
+ * may be of a use: the outermost change wins, and what the namespaces on the way have used stays bound
+ * to their copies.
+ */
+function buildCompositeTypeProperty(use: Property, context: BuilderContext): CompositeTypeProperty {
+  const uses = propertyUses(use); // from this one and in
+  const prop = propertyDefinition(use);
+  if (!prop) {
+    throw new Error(`Cannot use ${propertyName(use)}: it is not defined.`);
+  }
+  let propTypeNode: Type | null = null;
   if (isTypeRef(prop.type)) {
-    if (isTypeDef(prop.type.typeRef.ref)) {
-      propTypeNode = prop.type.typeRef.ref;
-    }
+    propTypeNode = prop.type.typeRef.ref ?? null;
   } else if (isTypeDef(prop.type)) {
     propTypeNode = prop.type;
   }
   if (!propTypeNode) {
     throw new Error(`Property '${propertyName(prop)}' has an unresolved type.`);
   }
-  const typeRef = resolveTypeRef(propTypeNode, context);
+  const inherited = uses.slice(1).reverse().flatMap(step => [...usesOf(AstUtils.getContainerOfType(step, isNamespace)!)]);
+  const typeRef = resolveTypeRef(propTypeNode, { ...context, uses: new Map([...inherited, ...context.uses]) });
 
   // No keyword means no kind: what a plain property is depends on its type (see effectivePropertyKind).
   let kind: PropertyKind | undefined;
@@ -216,14 +282,20 @@ function buildCompositeTypeProperty(prop: Property, context: BuilderContext): Co
 
   return {
     elementType: 'compositeTypeProperty',
-    name: string2Qname(prop.name),
+    name: string2Qname(propertyName(use)),
     description: prop.description,
-    tags: buildTags(prop.tags),
+    tags: uses.reduceRight((tags, step) => mergeTags(tags, buildTags(step.tags)), buildTags(prop.tags)),
     kind,
     type: typeRef,
-    multiplicity: buildMultiplicity(prop.multiplicity),
-    defaultValue: buildSimpleValue(prop.defaultValue)
+    multiplicity: buildMultiplicity(uses.find(step => step.multiplicity)?.multiplicity ?? prop.multiplicity),
+    defaultValue: buildSimpleValue(uses.find(step => step.defaultValue)?.defaultValue ?? prop.defaultValue)
   };
+}
+
+/** The tags of a use are added to those of the original, and replace the ones with the same name. */
+function mergeTags(original: geoforgeTag[], own: geoforgeTag[]): geoforgeTag[] {
+  const names = new Set(own.map(tag => tag.name));
+  return [...original.filter(tag => !names.has(tag.name)), ...own];
 }
 
 function buildMultiplicity(multiplicity: Multiplicity | undefined): geoforgeMultiplicity {

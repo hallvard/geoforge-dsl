@@ -1,6 +1,19 @@
-import { AstNode, AstNodeDescription, AstUtils, DefaultScopeComputation, DefaultScopeProvider, DocumentSegment, LangiumDocument, LocalSymbols, MultiMap, ReferenceInfo, Scope, stream, Stream, URI } from "langium";
-import { isNamespace, Namespace } from "./generated/ast.js";
-import { typeName } from "./geoforge-utils.js";
+import { AstNode, AstNodeDescription, AstUtils, DefaultNameProvider, DefaultScopeComputation, DefaultScopeProvider, DocumentSegment, LangiumDocument, LocalSymbols, MultiMap, ReferenceInfo, Scope, stream, Stream, URI } from "langium";
+import { isPropertyUse, isTypeUse, isCompositeType, isNamespace, Namespace, Type } from "./generated/ast.js";
+import { propertyName, typeName } from "./geoforge-utils.js";
+
+/** A use without `as` has no name of its own: it has the name of what it uses. */
+export class geoforgeNameProvider extends DefaultNameProvider {
+  override getName(node: AstNode): string | undefined {
+    if (isTypeUse(node)) {
+      return typeName(node);
+    }
+    if (isPropertyUse(node)) {
+      return propertyName(node);
+    }
+    return super.getName(node);
+  }
+}
 
 export class geoforgeScopeComputation extends DefaultScopeComputation {
 
@@ -19,6 +32,9 @@ export class geoforgeScopeComputation extends DefaultScopeComputation {
     for (const type of namespace.types) {
       const fqn = `${rootName}.${typeName(type)}`;
       exportedDescriptions.push(this.descriptions.createDescription(type, fqn, document));
+      for (const [property, name] of properties(type)) {
+        exportedDescriptions.push(this.descriptions.createDescription(property, `${fqn}.${name}`, document));
+      }
     }
     return exportedDescriptions;
   }
@@ -33,17 +49,45 @@ export class geoforgeScopeComputation extends DefaultScopeComputation {
     const ns = document.parseResult.value as Namespace;
     // This multi-map stores a list of descriptions for each node in our document
     const scopes = new MultiMap<AstNode, AstNodeDescription>();
-    const localDescriptions: AstNodeDescription[] = Array.from(ns.types)
-        .map(type => this.descriptions.createDescription(type, typeName(type), document));
+    const localDescriptions: AstNodeDescription[] = Array.from(ns.types).flatMap(type => [
+        this.descriptions.createDescription(type, typeName(type), document),
+        ...properties(type).map(([property, name]) =>
+            this.descriptions.createDescription(property, `${typeName(type)}.${name}`, document))
+    ]);
     scopes.addAll(ns, localDescriptions);
     return scopes;
   }
 }
 
+/** The properties of a type that can be used elsewhere, with their names: `Type.property`. */
+function properties(type: Type): [AstNode, string][] {
+  return isCompositeType(type) ? type.properties.map(p => [p, propertyName(p)] as [AstNode, string]) : [];
+}
+
 export class geoforgeScopeProvider extends DefaultScopeProvider {
 
+  /**
+   * A use is itself a type, with the name of what it uses unless `as` says otherwise. So that it is
+   * not taken for what it uses, a use looks among the definitions of its namespace, and then among
+   * what is imported, never among the uses beside it.
+   */
   override getScope(context: ReferenceInfo): Scope {
-    // log('geoforgeScopeProvider.getScope', context);
+    const ns = AstUtils.getContainerOfType(context.container, isNamespace);
+    if (ns && isTypeUse(context.container) && context.property === 'typeRef') {
+      const referenceType = this.reflection.getReferenceType(context);
+      const definitions = ns.types
+          .filter(type => !isTypeUse(type) && this.reflection.isSubtype(type.$type, referenceType))
+          .map(type => this.descriptions.createDescription(type, typeName(type)));
+      return this.createScope(definitions, this.getGlobalScope(referenceType, context));
+    }
+    if (ns && isPropertyUse(context.container) && context.property === 'propertyRef') {
+      // a use is itself a property that may have the name of what it uses: it must not find itself
+      const referenceType = this.reflection.getReferenceType(context);
+      const others = ns.types.flatMap(type => properties(type)
+          .filter(([property]) => property !== context.container)
+          .map(([property, name]) => this.descriptions.createDescription(property, `${typeName(type)}.${name}`)));
+      return this.createScope(others, this.getGlobalScope(referenceType, context));
+    }
     return super.getScope(context);
   }
 

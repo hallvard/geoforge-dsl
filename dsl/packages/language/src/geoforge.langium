@@ -14,10 +14,12 @@ fragment NamespaceFragment:
   name = QName
   TagsFragment
   (imports += Import)*
-  (types += TypeDef)*;
+  (types += Type)*;
 
 Import:
   'import' namespace = [Namespace:QName];
+
+Type: TypeDef | TypeUse;
 
 Name returns string: ID;
 
@@ -26,13 +28,27 @@ QName returns string:
 
 TypeDef: BuiltinType | CompositeType | EnumType;
 
+TypeUse: CompositeTypeUse | EnumTypeUse;
+
+CompositeTypeUse:
+  'use' kind = ('datatype' | 'feature') typeRef = [AnyCompositeType:QName] ('as' name = Name)?
+  TagsFragment;
+
+EnumTypeUse:
+  'use' kind = 'codelist' typeRef = [AnyEnumType:QName] ('as' name = Name)?
+  TagsFragment;
+
+// what a reference may lead to: a definition, or a use of one
+type AnyCompositeType = CompositeType | CompositeTypeUse;
+type AnyEnumType = EnumType | EnumTypeUse;
+
 CompositeType:
   (description=Text)?
   (isAbstract ?= 'abstract')?
   kind = ('datatype' | 'feature')
   name = Name
   TagsFragment
-  ('extends' extends = [CompositeType:QName])?
+  ('extends' extends = [AnyCompositeType:QName])?
   '{'
     (properties += Property)*
   '}'
@@ -42,9 +58,11 @@ PropertyKind returns string: ('geometry' | 'identity' | 'parent' | 'child');
 
 PropertyType: TypeDef | TypeRef;
 
-TypeRef: typeRef = [TypeDef:QName];
+TypeRef: typeRef = [Type:QName];
 
-Property:
+Property: PropertyDef | PropertyUse;
+
+PropertyDef:
   (description=Text)?
   (kind = PropertyKind)?
   name = Name
@@ -53,6 +71,12 @@ Property:
   ':'
   type = PropertyType
   ('=' defaultValue = LiteralValue)?
+  TagsFragment
+  ;
+
+PropertyUse:
+  'use' propertyRef = [Property:QName]  
+  ('as' name = Name (multiplicity = Multiplicity)? ('=' defaultValue = LiteralValue)?)?
   TagsFragment
   ;
 

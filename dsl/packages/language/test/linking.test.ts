@@ -3,7 +3,7 @@ import { EmptyFileSystem, type LangiumDocument } from "langium";
 import { expandToString as s } from "langium/generate";
 import { clearDocuments, parseHelper } from "langium/test";
 import type { CompositeType, BuiltinType, Model, TypeDef, Property } from "geoforge-language";
-import { creategeoforgeServices, isCompositeType, isBuiltinType, isModel, isTypeRef, isTypeDef, isProperty } from "geoforge-language";
+import { creategeoforgeServices, isCompositeType, isBuiltinType, isModel, isTypeRef, isTypeDef, isPropertyDef } from "geoforge-language";
 import { fail } from "node:assert";
 
 let services: ReturnType<typeof creategeoforgeServices>;
@@ -87,12 +87,12 @@ function checkDocumentValid(document: LangiumDocument): string | undefined {
 }
 
 function findType(name: string, predicate: (item: any) => boolean, spec: Model): TypeDef | undefined {
-  return spec.types.find(type => type.name == name);
+  return spec.types.find((type): type is TypeDef => isTypeDef(type) && type.name == name);
 }
 
 function checkPropertyWithTypeRef(name: string, type: CompositeType, expectedType: TypeDef): undefined {
   const prop = findProperty(name, type);
-  if (!prop) {
+  if (!prop || !isPropertyDef(prop)) {
     fail(`Expected a ${name} property in ${type.name}`);
   }
   const propType = prop.type
@@ -104,7 +104,7 @@ function checkPropertyWithTypeRef(name: string, type: CompositeType, expectedTyp
 
 function findTypeDef(name: string, predicate: (item: any) => boolean, type: CompositeType): TypeDef | undefined {
   for (const prop of type.properties) {
-    if (isProperty(prop) && isTypeDef(prop.type) && prop.type.name == name) {
+    if (isPropertyDef(prop) && isTypeDef(prop.type) && prop.type.name == name) {
       return prop.type;
     }
   }
@@ -112,6 +112,5 @@ function findTypeDef(name: string, predicate: (item: any) => boolean, type: Comp
 }
 
 function findProperty(name: string, type: CompositeType): Property | undefined {
-  const prop = type.properties.find(prop => isProperty(prop) && prop.name == name);
-  return (isProperty(prop) ? prop : undefined);
+  return type.properties.find(prop => prop.name == name);
 }

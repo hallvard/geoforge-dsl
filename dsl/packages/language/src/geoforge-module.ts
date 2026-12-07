@@ -3,7 +3,7 @@ import { createDefaultModule, createDefaultSharedModule, type DefaultSharedModul
 import { GeoForgeGeneratedModule, GeoforgeGeneratedSharedModule } from './generated/module.js';
 import { geoforgeValidator, registerValidationChecks } from './geoforge-validator.js';
 import { geoforgeValueConverter } from './geoforge-value-converter.js';
-import { geoforgeScopeComputation, geoforgeScopeProvider } from './geoforge-scoping.js';
+import { geoforgeNameProvider, geoforgeScopeComputation, geoforgeScopeProvider } from './geoforge-scoping.js';
 import { GeoforgeTokenBuilder } from './geoforge-token-builder.js';
 
 /**
@@ -35,6 +35,7 @@ export const geoforgeModule: Module<geoforgeServices, PartialLangiumServices & g
     geoforgeValidator: () => new geoforgeValidator()
   },
   references: {
+    NameProvider: () => new geoforgeNameProvider(),
     ScopeComputation: (services) => new geoforgeScopeComputation(services),
     ScopeProvider: (services) => new geoforgeScopeProvider(services),
   // Linker: (services) => new geoforgeLinker(services)

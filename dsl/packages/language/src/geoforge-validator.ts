@@ -1,6 +1,7 @@
 import type { ValidationAcceptor, ValidationChecks } from 'langium';
-import type { BuiltinParam, BuiltinType, CompositeType, GeoforgeAstType, Namespace, Property } from './generated/ast.js';
-import { isBuiltinType, isNameValue, isStringValue, isTypeRef } from './generated/ast.js';
+import type { BuiltinParam, BuiltinType, CompositeType, GeoforgeAstType, Namespace, Property, PropertyUse, TypeUse } from './generated/ast.js';
+import { isBuiltinType, isCompositeType, isEnumType, isNameValue, isStringValue } from './generated/ast.js';
+import { definition, propertyDefinition, propertyName, propertyType, typeName } from './geoforge-utils.js';
 import type { geoforgeServices } from './geoforge-module.js';
 
 /**
@@ -10,10 +11,13 @@ export function registerValidationChecks(services: geoforgeServices) {
     const registry = services.validation.ValidationRegistry;
     const validator = services.validation.geoforgeValidator;
     const checks: ValidationChecks<GeoforgeAstType> = {
-        Model: validator.checkModelHasTypes,
-        CompositeType: validator.checkSuperTypeKind,
+        Model: [validator.checkModelHasTypes, validator.checkDuplicateTypes],
+        Package: validator.checkDuplicateTypes,
         BuiltinType: validator.checkUnitBuiltin,
-        Property: validator.checkPropertyScale
+        Property: validator.checkPropertyScale,
+        PropertyUse: validator.checkPropertyUse,
+        TypeUse: validator.checkTypeUse,
+        CompositeType: [validator.checkSuperTypeKind, validator.checkDuplicateProperties]
     };
     registry.register(checks, validator);
 }
@@ -36,9 +40,53 @@ export class geoforgeValidator {
         }
     }
 
+    /** Every type of a namespace has a name of its own, whether it is defined or used. */
+    checkDuplicateTypes(ns: Namespace, accept: ValidationAcceptor): void {
+        const seen = new Set<string>();
+        for (const type of ns.types) {
+            const name = typeName(type);
+            if (seen.has(name)) {
+                accept('error', `The type ${name} is already in this namespace: use \`as\` to give it another name.`, { node: type });
+            }
+            seen.add(name);
+        }
+    }
+
+    checkDuplicateProperties(type: CompositeType, accept: ValidationAcceptor): void {
+        const seen = new Set<string>();
+        for (const prop of type.properties) {
+            const name = propertyName(prop);
+            if (seen.has(name)) {
+                accept('error', `The property ${name} is already in ${type.name}: use \`as\` to give it another name.`, { node: prop });
+            }
+            seen.add(name);
+        }
+    }
+
+    checkPropertyUse(use: PropertyUse, accept: ValidationAcceptor): void {
+        if (use.propertyRef.ref && !propertyDefinition(use)) {
+            accept('error', `${propertyName(use)} never reaches a definition: the uses go in a circle.`, { node: use, property: 'propertyRef' });
+        }
+    }
+
+    /** The kind of a use must be the kind of what it uses. */
+    checkTypeUse(use: TypeUse, accept: ValidationAcceptor): void {
+        const used = definition(use);
+        if (!used) {
+            if (use.typeRef.ref) {
+                accept('error', `${typeName(use)} never reaches a definition: the uses go in a circle.`, { node: use, property: 'typeRef' });
+            }
+            return;
+        }
+        const actual = isEnumType(used) ? 'codelist' : isCompositeType(used) ? used.kind : 'builtin';
+        if (actual !== use.kind) {
+            accept('error', `${typeName(used)} is a ${actual}, not a ${use.kind}.`, { node: use, property: 'kind' });
+        }
+    }
+
     checkSuperTypeKind(type: CompositeType, accept: ValidationAcceptor): void {
-        const superType = type.extends?.ref;
-        if (!superType) {
+        const superType = definition(type.extends?.ref);
+        if (!superType || !isCompositeType(superType)) {
             return;
         }
         if (type.kind !== superType.kind) {
@@ -73,7 +121,7 @@ export class geoforgeValidator {
      * a quantity (a builtin with a unit), and its value must be an SI prefix. `$unit` is not allowed.
      */
     checkPropertyScale(prop: Property, accept: ValidationAcceptor): void {
-        const type = isTypeRef(prop.type) ? prop.type.typeRef.ref : prop.type;
+        const type = propertyType(prop);
         const quantity = isBuiltinType(type) && findParam(type, 'unit') !== undefined;
         for (const tag of prop.tags) {
             if (tag.modifier !== '$') {
