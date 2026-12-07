@@ -959,8 +959,7 @@
             "ikkeAngitt"
           ],
           "description": "Ikke angitt",
-          "tags": [],
-          "value": "0"
+          "tags": []
         },
         {
           "elementType": "codeListItem",
@@ -968,8 +967,7 @@
             "sværtStor"
           ],
           "description": "Områder der det svært ofte kan finnes marin leire",
-          "tags": [],
-          "value": "1"
+          "tags": []
         },
         {
           "elementType": "codeListItem",
@@ -977,8 +975,7 @@
             "sværtStorMenUsammenhengendeEllerTynt"
           ],
           "description": "Områder der det svært ofte kan finnes marin leire, men usammenhengende/tynt over berggrunnen",
-          "tags": [],
-          "value": "2"
+          "tags": []
         },
         {
           "elementType": "codeListItem",
@@ -986,8 +983,7 @@
             "stor"
           ],
           "description": "Områder der det ofte kan finnes marin leire",
-          "tags": [],
-          "value": "3"
+          "tags": []
         },
         {
           "elementType": "codeListItem",
@@ -995,8 +991,7 @@
             "middels"
           ],
           "description": "Områder der det noen ganger kan finnes marin leire",
-          "tags": [],
-          "value": "4"
+          "tags": []
         },
         {
           "elementType": "codeListItem",
@@ -1004,8 +999,7 @@
             "liten"
           ],
           "description": "Områder der det sjeldent kan finnes marin leire",
-          "tags": [],
-          "value": "5"
+          "tags": []
         },
         {
           "elementType": "codeListItem",
@@ -1013,8 +1007,7 @@
             "stortSettFraværende"
           ],
           "description": "Områder der det stort sett aldri finnes marin leire",
-          "tags": [],
-          "value": "6"
+          "tags": []
         }
       ],
       "asDictionary": false

@@ -116,9 +116,16 @@
         {
           "elementType": "codeListItem",
           "name": [
+            "Annen industri"
+          ],
+          "tags": [],
+          "value": "Annen industri"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
             "Enkelthusholdning"
           ],
-          "description": "Annen industri",
           "tags": []
         },
         {
@@ -138,10 +145,18 @@
         {
           "elementType": "codeListItem",
           "name": [
+            "Hytte/fritidsbolig"
+          ],
+          "tags": [],
+          "value": "Hytte/fritidsbolig"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
             "Miljøundersøkelser/overvåkning"
           ],
-          "description": "Hytte/fritidsbolig",
-          "tags": []
+          "tags": [],
+          "value": "Miljøundersøkelser/overvåkning"
         },
         {
           "elementType": "codeListItem",
@@ -153,9 +168,16 @@
         {
           "elementType": "codeListItem",
           "name": [
+            "Større anlegg"
+          ],
+          "tags": [],
+          "value": "Større anlegg"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
             "Turistnæring"
           ],
-          "description": "Større anlegg",
           "tags": []
         },
         {
@@ -168,10 +190,18 @@
         {
           "elementType": "codeListItem",
           "name": [
+            "Undersøkelse for energibrønn/anlegg"
+          ],
+          "tags": [],
+          "value": "Undersøkelse for energibrønn/anlegg"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
             "Undersøkelse for vannforsyning"
           ],
-          "description": "Undersøkelse for energibrønn/anlegg",
-          "tags": []
+          "tags": [],
+          "value": "Undersøkelse for vannforsyning"
         },
         {
           "elementType": "codeListItem",
@@ -191,6 +221,13 @@
           "elementType": "codeListItem",
           "name": [
             "Vannverk"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Overvåkning"
           ],
           "tags": []
         }
@@ -276,9 +313,23 @@
         {
           "elementType": "codeListItem",
           "name": [
+            "Rustfritt stål"
+          ],
+          "tags": [],
+          "value": "Rustfritt stål"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
             "Stål"
           ],
-          "description": "Rustfritt stål",
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "PEH"
+          ],
           "tags": []
         }
       ],
@@ -388,6 +439,21 @@
             "Vannforsyning"
           ],
           "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Energi"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Undersøkelse "
+          ],
+          "tags": [],
+          "value": "Undersøkelse "
         }
       ],
       "asDictionary": false
@@ -443,9 +509,16 @@
         {
           "elementType": "codeListItem",
           "name": [
+            "Drensledning/-grøft"
+          ],
+          "tags": [],
+          "value": "Drensledning/-grøft"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
             "Gjerde"
           ],
-          "description": "Drensledning/-grøft",
           "tags": []
         },
         {

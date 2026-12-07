@@ -108,7 +108,7 @@
           "name": [
             "målemetode"
           ],
-          "description": "metode for måling i grunnriss (x,y), og høyde (z) når metoden er den samme som ved måling i grunnriss\r\n\r\nMerknad: Tjenesten gir her heltallskoder (for eksempel 82), mens andre NGU-tjenester gir navnet på metoden. Kodene er ikke koblet til navnene ennå.",
+          "description": "metode for måling i grunnriss (x,y), og høyde (z) når metoden er den samme som ved måling i grunnriss",
           "tags": [],
           "type": {
             "qName": [
@@ -163,771 +163,630 @@
         {
           "elementType": "codeListItem",
           "name": [
-            "Terrengmålt"
+            "Terrengmålt: Uspesifisert måleinstrument"
           ],
-          "tags": [
-            {
-              "name": "alias",
-              "value": "Measured in terrain"
-            }
-          ]
+          "description": "Målt i terrenget , uspesifisert metode/måleinstrument",
+          "tags": [],
+          "value": "10"
         },
         {
           "elementType": "codeListItem",
           "name": [
-            "Totalstasjon"
+            "Terrengmålt: Totalstasjon"
           ],
-          "tags": [
-            {
-              "name": "alias",
-              "value": "Total station"
-            }
-          ]
+          "description": "Målt i terrenget med totalstasjon",
+          "tags": [],
+          "value": "11"
         },
         {
           "elementType": "codeListItem",
           "name": [
-            "Teodolitt_med_elektronisk_avstandsmåler"
+            "Terrengmålt: Teodolitt og el avstandsmåler"
           ],
-          "tags": [
-            {
-              "name": "alias",
-              "value": "Theodolite with electronic rangefinder"
-            }
-          ]
+          "description": "Målt i terrenget med teodolitt og elektronisk avstandsmåler",
+          "tags": [],
+          "value": "12"
         },
         {
           "elementType": "codeListItem",
           "name": [
-            "Teodolitt_med_målebånd"
+            "Terrengmålt: Teodolitt og målebånd"
           ],
-          "tags": [
-            {
-              "name": "alias",
-              "value": "Theodolite with measuring tape"
-            }
-          ]
+          "description": "Målt i terrenget med teodolitt og målebånd",
+          "tags": [],
+          "value": "13"
         },
         {
           "elementType": "codeListItem",
           "name": [
-            "Ortogonalmetoden"
+            "Terrengmålt: Ortogonalmetoden"
           ],
-          "tags": [
-            {
-              "name": "alias",
-              "value": "Orthogonal method"
-            }
-          ]
+          "description": "Målt i terrenget, ortogonalmetoden",
+          "tags": [],
+          "value": "14"
         },
         {
           "elementType": "codeListItem",
           "name": [
             "Utmål"
           ],
-          "description": "Punkt beregnet på bakgrunn av andre punkter, slik som to avstander eller avstand + retning\r\n\r\n-- Definition -- \r\nPoint calculated on the basis of other items, such as two distances or distance + direction.",
-          "tags": [
-            {
-              "name": "alias",
-              "value": "MeasureOut"
-            }
-          ]
+          "description": "Punkt beregnet på bakgrunn av måling mot andre punkter, slik som to avstander eller avstand og retning",
+          "tags": [],
+          "value": "15"
         },
         {
           "elementType": "codeListItem",
           "name": [
-            "Tatt_fra_plan"
+            "Tatt fra plan"
           ],
-          "tags": [
-            {
-              "name": "alias",
-              "value": "Taken from plan"
-            }
-          ]
+          "description": "Tatt fra plan eller godkjent tiltak",
+          "tags": [],
+          "value": "18"
         },
         {
           "elementType": "codeListItem",
           "name": [
-            "Annet_denne_har_ingen_mening_bør_fjernes_"
+            "Annet"
           ],
           "description": "Annet",
-          "tags": []
+          "tags": [],
+          "value": "19"
         },
         {
           "elementType": "codeListItem",
           "name": [
             "Stereoinstrument"
           ],
-          "tags": [
-            {
-              "name": "alias",
-              "value": "Stereo instrument"
-            }
-          ]
+          "description": "Målt i stereoinstrument, uspesifisert instrument",
+          "tags": [],
+          "value": "20"
         },
         {
           "elementType": "codeListItem",
           "name": [
             "Aerotriangulert"
           ],
-          "description": "(Pkt. beregnet v/ aerotriangulering)\r\n\r\n-- Definition -- \r\nPoint calculated by aerotriangulation",
-          "tags": [
-            {
-              "name": "alias",
-              "value": "Aerotriangulated"
-            }
-          ]
+          "description": "Punkt beregnet ved aerotriangulering",
+          "tags": [],
+          "value": "21"
         },
         {
           "elementType": "codeListItem",
           "name": [
-            "Analytisk_plotter"
+            "Stereoinstrument: Analytisk plotter"
           ],
-          "tags": [
-            {
-              "name": "alias",
-              "value": "Analytical plotter"
-            }
-          ]
+          "description": "Målt i stereoinstrument, analytisk plotter",
+          "tags": [],
+          "value": "22"
         },
         {
           "elementType": "codeListItem",
           "name": [
-            "Autograf_vanlig_registrering"
+            "Stereoinstrument: Autograf"
           ],
-          "tags": [
-            {
-              "name": "alias",
-              "value": "Autograph - normal registration"
-            }
-          ]
+          "description": "Målt i stereoinstrument, autograf, analogt instrument",
+          "tags": [],
+          "value": "23"
         },
         {
           "elementType": "codeListItem",
           "name": [
-            "Digitalt_stereoinstrument"
+            "Stereoinstrument: Digitalt"
           ],
-          "tags": [
-            {
-              "name": "alias",
-              "value": "Digital stereo instrument"
-            }
-          ]
+          "description": "Målt i stereoinstrument, digitalt instrument",
+          "tags": [],
+          "value": "24"
         },
         {
           "elementType": "codeListItem",
           "name": [
-            "Scannet_fra_kart"
+            "Scannet fra kart"
           ],
-          "tags": [
-            {
-              "name": "alias",
-              "value": "Scanned from map"
-            }
-          ]
+          "description": "Geometri overført fra kart maskinelt ved hjelp av skanner, uspesifisert kartmedium",
+          "tags": [],
+          "value": "30"
         },
         {
           "elementType": "codeListItem",
           "name": [
-            "Scannet_fra_blyantoriginal"
+            "Skannet fra kart: Blyantoriginal"
           ],
-          "tags": [
-            {
-              "name": "alias",
-              "value": "Scannet from pencilled original"
-            }
-          ]
+          "description": "Geometri overført fra kart maskinelt ved hjelp av skanner. Kartmedium er blyantoriginal",
+          "tags": [],
+          "value": "31"
         },
         {
           "elementType": "codeListItem",
           "name": [
-            "Scannet_fra_rissefolie"
+            "Skannet fra kart: Rissefolie"
           ],
-          "tags": [
-            {
-              "name": "alias",
-              "value": "Scanned from ??scribing folio"
-            }
-          ]
+          "description": "Geometri overført fra kart maskinelt ved hjelp av skanner. Kartmedium er rissefolie",
+          "tags": [],
+          "value": "32"
         },
         {
           "elementType": "codeListItem",
           "name": [
-            "Scannet_fra_transparent_folie_god_kvalitet"
+            "Skannet fra kart: Transparent folie, god kvalitet"
           ],
-          "tags": [
-            {
-              "name": "alias",
-              "value": "Scanned from transparency folio - good quality"
-            }
-          ]
+          "description": "Geometri overført fra kart maskinelt ved hjelp av skanner. Kartmedium er transparent folie av  god kvalitet.",
+          "tags": [],
+          "value": "33"
         },
         {
           "elementType": "codeListItem",
           "name": [
-            "Scannet_fra_transparent_folie_mindre_god_kvalitet"
+            "Skannet fra kart: Transparent folie, mindre god kvalitet"
           ],
-          "tags": [
-            {
-              "name": "alias",
-              "value": "Scanned from transparency folio - inferior quality"
-            }
-          ]
+          "description": "Geometri overført fra kart maskinelt ved hjelp av skanner. Kartmedium er transparent folie av mindre god kvalitet",
+          "tags": [],
+          "value": "34"
         },
         {
           "elementType": "codeListItem",
           "name": [
-            "Scannet_fra_papirkopi"
+            "Skannet fra kart: Papirkopi"
           ],
-          "tags": [
-            {
-              "name": "alias",
-              "value": "Scannet from paper / hard copy"
-            }
-          ]
+          "description": "Geometri overført fra kart maskinelt ved hjelp av skanner. Kartmedium er papirkopi.",
+          "tags": [],
+          "value": "35"
         },
         {
           "elementType": "codeListItem",
           "name": [
-            "Flybåren_laserscanner"
+            "Flybåren laserscanner"
           ],
-          "tags": [
-            {
-              "name": "alias",
-              "value": "Airbourne laser scanner"
-            }
-          ]
+          "description": "Målt med laserskanner fra fly",
+          "tags": [],
+          "value": "36"
         },
         {
           "elementType": "codeListItem",
           "name": [
-            "Digitalisert_på_dig_bord_fra_ortofoto_flybilde"
+            "Bilbåren laser"
           ],
-          "tags": [
-            {
-              "name": "alias",
-              "value": "Digitised on dig.table from orthophoto/aerial photo"
-            }
-          ]
+          "description": "Målt med laserskanner plassert i kjøretøy",
+          "tags": [],
+          "value": "37"
         },
         {
           "elementType": "codeListItem",
           "name": [
-            "Digitalisert_fra_ortofoto_film"
+            "Lineær referanse"
           ],
-          "tags": [
-            {
-              "name": "alias",
-              "value": "Digitised from orthophoto - film"
-            }
-          ]
+          "description": "brukes for objekter som er stedfestet med lineær referanse, enten disse leveres med stedfesting kun som lineære referanser, eller med koordinatgeometri avledet fra lineære referanser",
+          "tags": [],
+          "value": "38"
         },
         {
           "elementType": "codeListItem",
           "name": [
-            "Digitalisert_fra_ortofoto_fotokopi"
+            "Digitaliseringbord: Ortofoto eller flybilde"
           ],
-          "tags": [
-            {
-              "name": "alias",
-              "value": "Digitised from orthophoto - photocopy"
-            }
-          ]
+          "description": "Geometri overført fra ortofoto eller flybilde ved hjelp av manuell registrering på et digitaliseringsbord, uspesifisert bildemedium",
+          "tags": [],
+          "value": "40"
         },
         {
           "elementType": "codeListItem",
           "name": [
-            "Digitalisert_fra_flybilde_monodigitalisert_fra_film"
+            "Digitaliseringbord: Ortofoto, film"
           ],
-          "tags": [
-            {
-              "name": "alias",
-              "value": "Digitised from aerial photo - mono-digitised from film"
-            }
-          ]
+          "description": "Geometri overført fra ortofoto ved hjelp av manuell registrering på et digitaliseringsbord. Bildemedium er film",
+          "tags": [],
+          "value": "41"
         },
         {
           "elementType": "codeListItem",
           "name": [
-            "Digitalisert_fra_flybilde_monodigitalisert_fra_fotokopi"
+            "Digitaliseringbord: Ortofoto, fotokopi"
           ],
-          "tags": [
-            {
-              "name": "alias",
-              "value": "Digitised from aerial photo - mono-digitised from photocopy"
-            }
-          ]
+          "description": "Geometri overført fra ortofoto ved hjelp av manuell registrering på et digitaliseringsbord. Bildemedium er fotokopi",
+          "tags": [],
+          "value": "42"
         },
         {
           "elementType": "codeListItem",
           "name": [
-            "Digitalisert_fra_ortofoto"
+            "Digitaliseringbord: Flybilde, film"
           ],
-          "tags": [
-            {
-              "name": "alias",
-              "value": "Digitised from orthophoto"
-            }
-          ]
+          "description": "Geometri overført fra flybilde ved hjelp av manuell registrering på et digitaliseringsbord. Bildemedium er film",
+          "tags": [],
+          "value": "43"
         },
         {
           "elementType": "codeListItem",
           "name": [
-            "Digitalisert_på_skjerm_fra_satellittbilde"
+            "Digitaliseringbord: Flybilde, fotokopi"
           ],
-          "tags": [
-            {
-              "name": "alias",
-              "value": "Digitised on screen from satellite photo"
-            }
-          ]
+          "description": "Geometri overført fra flybilde ved hjelp av manuell registrering på et digitaliseringsbord. Bildemedium er fotokopi",
+          "tags": [],
+          "value": "44"
         },
         {
           "elementType": "codeListItem",
           "name": [
-            "Digitalisert_på_dig_bord_fra_strek_kart"
+            "Digitalisert på skjerm fra ortofoto"
           ],
-          "tags": [
-            {
-              "name": "alias",
-              "value": "Digitised on dig.table from line-map"
-            }
-          ]
+          "description": "Geometri overført fra ortofoto ved hjelp av manuell registrering på skjerm",
+          "tags": [],
+          "value": "45"
         },
         {
           "elementType": "codeListItem",
           "name": [
-            "Digitalisert_på_dig_bord_fra_blyantoriginal"
+            "Digitalisert på skjerm fra satellittbilde"
           ],
-          "tags": [
-            {
-              "name": "alias",
-              "value": "Digitised on dig.table from pencilled original"
-            }
-          ]
+          "description": "Geometri overført fra satellittbilde ved hjelp av manuell registrering på skjerm",
+          "tags": [],
+          "value": "46"
         },
         {
           "elementType": "codeListItem",
           "name": [
-            "Digitalisert_på_dig_bord_fra_rissefolie"
+            "Digitalisert på skjerm fra andre digitale rasterdata"
           ],
-          "tags": [
-            {
-              "name": "alias",
-              "value": "Digitised on dig.table from ??scribing folio"
-            }
-          ]
+          "tags": [],
+          "value": "47"
         },
         {
           "elementType": "codeListItem",
           "name": [
-            "Digitalisert_på_dig_bord_fra_transparent_film_god_kvalitet"
+            "Digitalisert på skjerm fra tolkning av seismikk"
           ],
-          "tags": [
-            {
-              "name": "alias",
-              "value": "Digitised on dig.table from transparency film - good quality"
-            }
-          ]
+          "tags": [],
+          "value": "48"
         },
         {
           "elementType": "codeListItem",
           "name": [
-            "Digitalisert_på_dig_bord_fra_transparent_film_mindre_god_kvalitet"
+            "Vektorisering av laserdata"
           ],
-          "tags": [
-            {
-              "name": "alias",
-              "value": "Digitised on dig.table from transparency film - lower quality"
-            }
-          ]
+          "description": "Vektorisering fra laserdata, brukes også der vektoriseringen støttes av ortofoto",
+          "tags": [],
+          "value": "49"
         },
         {
           "elementType": "codeListItem",
           "name": [
-            "Digitalisert_på_dig_bord_fra_papirkopi"
+            "Digitaliseringsbord: Kart"
           ],
-          "tags": [
-            {
-              "name": "alias",
-              "value": "Digitised on dig.table from paper copy"
-            }
-          ]
+          "description": "Geometri overført fra kart ved hjelp av manuell registrering på et digitaliseringsbord, medium uspesifisert",
+          "tags": [],
+          "value": "50"
         },
         {
           "elementType": "codeListItem",
           "name": [
-            "Dig_på_skjerm_fra_scannet_samkopi"
+            "Digitaliseringsbord: Kart, blyantoriginal"
           ],
-          "description": "(Raster)",
-          "tags": [
-            {
-              "name": "alias",
-              "value": "Digitised on screen from scanned photographic combination"
-            }
-          ]
+          "description": "Geometri overført fra kart ved hjelp av manuell registrering på et digitaliseringsbord. Kartmedium er blyantoriginal",
+          "tags": [],
+          "value": "51"
         },
         {
           "elementType": "codeListItem",
           "name": [
-            "Genererte_data_interpolasjon_"
+            "Digitaliseringsbord: Kart, rissefoile"
           ],
-          "tags": [
-            {
-              "name": "alias",
-              "value": "Generated data (interpolation)"
-            }
-          ]
+          "description": "Geometri overført fra kart ved hjelp av manuell registrering på et digitaliseringsbord. Kartmedium er rissefolie",
+          "tags": [],
+          "value": "52"
         },
         {
           "elementType": "codeListItem",
           "name": [
-            "Generert_i_terrengmodell"
+            "Digitaliseringsbord: Kart, transparent foile, god kvalitet"
           ],
-          "tags": [
-            {
-              "name": "alias",
-              "value": "Generated in terrain model"
-            }
-          ]
+          "description": "Geometri overført fra kart ved hjelp av manuell registrering på et digitaliseringsbord. Kartmedium er transparent folie av god kvalitet, samkopi",
+          "tags": [],
+          "value": "53"
         },
         {
           "elementType": "codeListItem",
           "name": [
-            "Vektet_middel"
+            "Digitaliseringsbord: Kart, transparent foile, mindre god kvalitet"
           ],
-          "tags": [
-            {
-              "name": "alias",
-              "value": "Weighted mean"
-            }
-          ]
+          "description": "Geometri overført fra kart ved hjelp av manuell registrering på et digitaliseringsbord. Kartmedium er transparent folie av mindre god kvalitet, samkopi",
+          "tags": [],
+          "value": "54"
         },
         {
           "elementType": "codeListItem",
           "name": [
-            "Generert_sirkelgeometri"
+            "Digitaliseringsbord: Kart, papirkopi"
           ],
-          "tags": [
-            {
-              "name": "alias",
-              "value": "Generated circular geometry"
-            }
-          ]
+          "description": "Geometri overført fra kart ved hjelp av manuell registrering på et digitaliseringsbord. Kartmedium er papirkopi",
+          "tags": [],
+          "value": "55"
         },
         {
           "elementType": "codeListItem",
           "name": [
-            "Generalisert"
+            "Digitalisert på skjerm fra skannet kart"
           ],
-          "tags": [
-            {
-              "name": "alias",
-              "value": "Generalised"
-            }
-          ]
+          "description": "Geometri overført fra kart ved hjelp av manuell registrering på skjerm, medium skannet kart (raster), samkopi",
+          "tags": [],
+          "value": "56"
         },
         {
           "elementType": "codeListItem",
           "name": [
-            "Generert_sentralpunkt"
+            "Genererte data (interpolasjon)"
           ],
-          "tags": [
-            {
-              "name": "alias",
-              "value": "Generated central point"
-            }
-          ]
+          "description": "Genererte data, interpolasjonsmetode. Ikke nærmere spesifisert",
+          "tags": [],
+          "value": "60"
         },
         {
           "elementType": "codeListItem",
           "name": [
-            "Sammenknytningspunkt_randpunkt"
+            "Genererte data (interpolasjon): Terrengmodell"
           ],
-          "tags": [
-            {
-              "name": "alias",
-              "value": "Connection point/edge point"
-            }
-          ]
+          "description": "Genererte data, interpolasjonsmetode, fra terrengmodell",
+          "tags": [],
+          "value": "61"
         },
         {
           "elementType": "codeListItem",
           "name": [
-            "Koordinater_hentet_fra_GAB"
+            "Genererte data (interpolasjon): Vektet middel"
           ],
-          "tags": [
-            {
-              "name": "alias",
-              "value": "Coordinates retrieved from GAB"
-            }
-          ]
+          "description": "Genererte data, interpolasjonsmetode, vektet middel",
+          "tags": [],
+          "value": "62"
         },
         {
           "elementType": "codeListItem",
           "name": [
-            "Koordinater_hentet_fra_JREG"
+            "Genererte data: Fra annen geometri"
           ],
-          "tags": [
-            {
-              "name": "alias",
-              "value": "Coordinates retrieved from JREG"
-            }
-          ]
+          "description": "Genererte data: Sirkelgeometri, korridor eller annen geometri generert ut fra f.eks et punkt eller en linje (f.eks midtlinje veg)",
+          "tags": [],
+          "value": "63"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Genererte data: Generalisering"
+          ],
+          "description": "Genererte data: Generalisering",
+          "tags": [],
+          "value": "64"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Genererte data: Sentralpunkt"
+          ],
+          "description": "Genererte data: Sentralpunkt",
+          "tags": [],
+          "value": "65"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Genererte data: Sammenknytningspunkt, randpunkt"
+          ],
+          "description": "Genererte data: Sammenknytningspunkt (f.eks mellom ulike kartlegginger), randpunkt (f.eks mellom ulike kilder til kart)",
+          "tags": [],
+          "value": "66"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Koordinater hentet fra GAB"
+          ],
+          "description": "Koordinater hentet fra GAB, forløperen til registerdelen av matrikkelen",
+          "tags": [],
+          "value": "67"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Koordinater hentet fra JREG"
+          ],
+          "description": "Koordinater hentet fra JREG, jordregisteret",
+          "tags": [],
+          "value": "68"
         },
         {
           "elementType": "codeListItem",
           "name": [
             "Beregnet"
           ],
-          "tags": [
-            {
-              "name": "alias",
-              "value": "Calculated"
-            }
-          ]
+          "description": "Beregnet, uspesifisert hvordan",
+          "tags": [],
+          "value": "69"
         },
         {
           "elementType": "codeListItem",
           "name": [
-            "Spesielle_metoder"
+            "Spesielle metoder"
           ],
-          "tags": [
-            {
-              "name": "alias",
-              "value": "Special methods"
-            }
-          ]
+          "description": "Spesielle metoder, uspesifisert",
+          "tags": [],
+          "value": "70"
         },
         {
           "elementType": "codeListItem",
           "name": [
-            "Målt_med_stikkstang"
+            "Spesielle metoder: Målt med stikkstang"
           ],
-          "tags": [
-            {
-              "name": "alias",
-              "value": "Measured with range pole"
-            }
-          ]
+          "description": "Spesielle metoder: Målt med stikkstang",
+          "tags": [],
+          "value": "71"
         },
         {
           "elementType": "codeListItem",
           "name": [
-            "Målt_med_waterstang"
+            "Spesielle metoder: Målt med waterstang"
           ],
-          "tags": [
-            {
-              "name": "alias",
-              "value": "Measured with"
-            }
-          ]
+          "description": "Spesielle metoder: Målt med waterstang",
+          "tags": [],
+          "value": "72"
         },
         {
           "elementType": "codeListItem",
           "name": [
-            "Målt_med_målehjul"
+            "Spesielle metoder: Målt med målehjul"
           ],
-          "tags": [
-            {
-              "name": "alias",
-              "value": "Measured with measuring wheel"
-            }
-          ]
+          "description": "Spesielle metoder: Målt med målehjul",
+          "tags": [],
+          "value": "73"
         },
         {
           "elementType": "codeListItem",
           "name": [
-            "Målt_med_stigningsmåler"
+            "Spesielle metoder: Målt med stigningsmåler"
           ],
-          "tags": [
-            {
-              "name": "alias",
-              "value": "Measured with rate of climb indicator"
-            }
-          ]
+          "description": "Spesielle metoder: Målt med stigningsmåler",
+          "tags": [],
+          "value": "74"
         },
         {
           "elementType": "codeListItem",
           "name": [
-            "Fastsatt_punkt"
+            "Fastsatt"
           ],
-          "description": "punkt fastsatt ut fra et grunnlag f.eks ved partenes enighet ved oppmålingsforretning.",
-          "tags": []
+          "description": "Fastsatt ved lov, forskrift eller annen bestemmelse",
+          "tags": [],
+          "value": "76"
         },
         {
           "elementType": "codeListItem",
           "name": [
-            "Fastsatt_ved_dom_eller_kongelig_resolusjon"
+            "Fastsatt punkt"
           ],
-          "tags": [
-            {
-              "name": "alias",
-              "value": "Stipulated by court decision or royal decree"
-            }
-          ]
+          "description": "Punkt fastsatt ut fra et grunnlag (kart, bilde), f.eks ved partenes enighet ved en oppmålingsforretning",
+          "tags": [],
+          "value": "77"
         },
         {
           "elementType": "codeListItem",
           "name": [
-            "Annet_spesifiseres_i_filhode_bør_vel_fjernes_blir_borte_ved_overføring_mellom_systemer_"
+            "Fastsatt ved dom eller kongelig resolusjon"
+          ],
+          "description": "Geometri fastsatt ved dom, lov, traktat eller kongelig resolusjon",
+          "tags": [],
+          "value": "78"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Annet - spesifiseres i filhode"
           ],
           "description": "Annet (spesifiseres i filhode)",
-          "tags": [
-            {
-              "name": "alias",
-              "value": "????"
-            }
-          ]
+          "tags": [],
+          "value": "79"
         },
         {
           "elementType": "codeListItem",
           "name": [
             "Frihåndstegning"
           ],
-          "tags": [
-            {
-              "name": "alias",
-              "value": "Free-hand drawing"
-            }
-          ]
+          "description": "Digitalisert ut fra frihåndstegning.  Frihåndstegning er basert på svært grovt grunnlag eller ikke noe grunnlag",
+          "tags": [],
+          "value": "80"
         },
         {
           "elementType": "codeListItem",
           "name": [
-            "Digitalisert_fra_krokering_på_kart"
+            "Frihåndstegning på kart"
           ],
-          "tags": [
-            {
-              "name": "alias",
-              "value": "Digitised from sketching on map"
-            }
-          ]
+          "description": "Digitalisert fra krokering på kart, dvs grovt skissert på kart",
+          "tags": [],
+          "value": "81"
         },
         {
           "elementType": "codeListItem",
           "name": [
-            "Direkte_innlagt_på_skjerm"
+            "Frihåndstegning på skjerm"
           ],
-          "tags": [
-            {
-              "name": "alias",
-              "value": "Directly input on screen"
-            }
-          ]
+          "description": "Digitalisert ut fra frihåndstegning (direkte på skjerm). Frihåndstegning er basert på svært grovt grunnlag eller ikke noe grunnlag",
+          "tags": [],
+          "value": "82"
         },
         {
           "elementType": "codeListItem",
           "name": [
             "Treghetsstedfesting"
           ],
-          "tags": [
-            {
-              "name": "alias",
-              "value": "Inertial ??positioning/localization"
-            }
-          ]
+          "description": "Treghetsstedfesting",
+          "tags": [],
+          "value": "90"
         },
         {
           "elementType": "codeListItem",
           "name": [
-            "GPS_Kodemåling_relative_målinger"
+            "GNSS: Kodemåling, relative målinger"
           ],
-          "description": "Tidligere GPS-Differensiell, pseudorange\r\n\r\n-- Definition -- \r\nPrevious GPS differential, pseudorange",
-          "tags": [
-            {
-              "name": "alias",
-              "value": "GPS code measurement, relatively measurements"
-            }
-          ]
+          "description": "Innmålt med satellittbaserte systemer for navigasjon og posisjonering med global dekning (f.eks GPS, GLONASS, GALILEO): Kodemåling, relative målinger.",
+          "tags": [],
+          "value": "91"
         },
         {
           "elementType": "codeListItem",
           "name": [
-            "GPS_Kodemåling_enkeltmålinger"
+            "GNSS: Kodemåling, enkle målinger"
           ],
-          "description": "Tidligere GPS, Absolutt, pseudorange\r\n\r\n-- Definition -- \r\nPrevious GPS, absolute, pseudorange",
-          "tags": [
-            {
-              "name": "alias",
-              "value": "GPS code measurement, individual measurements"
-            }
-          ]
+          "description": "Innmålt med satellittbaserte systemer for navigasjon og posisjonering med global dekning (f.eks GPS, GLONASS, GALILEO): Kodemåling, enkle målinger.",
+          "tags": [],
+          "value": "92"
         },
         {
           "elementType": "codeListItem",
           "name": [
-            "GPS_Fasemåling_statisk_måling"
+            "GNSS: Fasemåling, statisk måling"
           ],
-          "description": "Tidligere GPS, Differensiell\r\n\r\n-- Definition -- \r\nPrevious GPS, differential",
-          "tags": [
-            {
-              "name": "alias",
-              "value": "GPS phase measurement, static measurement"
-            }
-          ]
+          "description": "Innmålt med satellittbaserte systemer for navigasjon og posisjonering med global dekning (f.eks GPS, GLONASS, GALILEO): Fasemåling statisk måling.",
+          "tags": [],
+          "value": "93"
         },
         {
           "elementType": "codeListItem",
           "name": [
-            "GPS_Fasemåling_andre_metoder"
+            "GNSS: Fasemåling, andre metoder"
           ],
-          "description": "(utenom RTK). Tidligere GPS-Absolutt, fase\r\n\r\n-- Definition -- \r\n(not including RTK). Previous Absolute GPS, phase",
-          "tags": [
-            {
-              "name": "alias",
-              "value": "GPS phase measurement, other methods"
-            }
-          ]
+          "description": "Innmålt med satellittbaserte systemer for navigasjon og posisjonering med global dekning (f.eks GPS, GLONASS, GALILEO): Fasemåling andre metoder.",
+          "tags": [],
+          "value": "94"
         },
         {
           "elementType": "codeListItem",
           "name": [
-            "Kombinasjon_av_GPS_Treghet"
+            "Kombinasjon av GNSS/Treghet"
           ],
-          "tags": [
-            {
-              "name": "alias",
-              "value": "Combination of GPS/Inertia"
-            }
-          ]
+          "description": "Kombinasjon av GPS/Treghet",
+          "tags": [],
+          "value": "95"
         },
         {
           "elementType": "codeListItem",
           "name": [
-            "GPS_Fasemåling_RTK"
+            "GNSS: Fasemåling RTK"
           ],
-          "description": "(Realtids kinematisk måling). Tidligere GPS kinematisk (Real time kinematic)\r\n\r\n-- Definition -- \r\n(Real time kinematic measurement). Previous GPS kinematic (Real time kinematic)",
-          "tags": [
-            {
-              "name": "alias",
-              "value": "GPS phase measurement RTK"
-            }
-          ]
+          "description": "Innmålt med satellittbaserte systemer for navigasjon og posisjonering med global dekning (f.eks GPS, GLONASS, GALILEO).: Fasemåling RTK (realtids kinematisk måling)",
+          "tags": [],
+          "value": "96"
         },
         {
           "elementType": "codeListItem",
           "name": [
-            "GPS_Fasemåling_float_løsning"
+            "GNSS: Fasemåling , float-løsning"
           ],
-          "tags": [
-            {
-              "name": "alias",
-              "value": "GPS phase measurement, float solution"
-            }
-          ]
+          "description": "Innmålt med satellittbaserte systemer for navigasjon og posisjonering med global dekning (f.eks GPS, GLONASS, GALILEO). Fasemåling float-løsning",
+          "tags": [],
+          "value": "97"
         },
         {
           "elementType": "codeListItem",
           "name": [
-            "Ukjent_målemetode"
+            "Ukjent målemetode"
           ],
-          "tags": [
-            {
-              "name": "alias",
-              "value": "Unknown measurement method"
-            }
-          ]
+          "description": "Målemetode er ukjent",
+          "tags": [],
+          "value": "99"
         }
       ],
       "asDictionary": false

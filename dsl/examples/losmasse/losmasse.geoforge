@@ -4,6 +4,10 @@ import no.ngu.losmasse.builtins
 import no.ngu.losmasse.generelle_typer
 import no.ngu.losmasse.kodelister
 
+// The types and properties follow the product specification Løsmasser 4.0. Beyond it, as the service
+// has them: egnetMålestokk on LøsmasseFlate, and Dekningsområde.
+// temakvalitetNavn is in the specification but not stored: the point tables have no column for it,
+// and the service does not give it.
 // One model for the three publications Løsmasse detaljert, lokalt and regionalt: their schemas are
 // the same. The service gives every type an integer key (objid) and a type name (objtype), which
 // the model leaves out (the identity is identifikasjon, as in the other examples).
@@ -21,16 +25,22 @@ abstract feature LøsmasseObjekt {
   datauttaksdato: Date
   "kvaliteten på registrering/kartlegging av tema sett i forhold til faktiske forhold i naturen. Ulik tematisk oppløsning/generaliseringsgrad kan være styrt av temaets samfunnsmessige betydning, områdets arealmessige betydning eller prosjektets økonomi. Med nøyaktighet i denne sammenheng menes hvor korrekt registreringen avspeiler objektets posisjon i naturen og presisjonen i valg av tematisk innhold i forhold til generalisering\r\nMerknad: Tematisk oppløsning/generaliseringsgrad kan være styrt av temaets samfunnsmessige betydning, områdets arealmessige betydning eller prosjektets målsetning"
   temakvalitet?: Temakvalitet
+  "kvaliteten på registrering/kartlegging av tema sett i forhold til faktiske forhold i naturen. Ulik tematisk oppløsning/generaliseringsgrad kan være styrt av temaets samfunnsmessige betydning, områdets arealmessige betydning eller prosjektets økonomi. Med nøyaktighet i denne sammenheng menes hvor korrekt registreringen avspeiler objektets posisjon i naturen og presisjonen i valg av tematisk innhold i forhold til generalisering\r\nMerknad: Tematisk oppløsning/generaliseringsgrad kan være styrt av temaets samfunnsmessige betydning, områdets arealmessige betydning eller prosjektets målsetning"
+  temakvalitetNavn?: CharacterString -distdb.column
   "beskriver det målestokksområdet hvor dataene er best egnet. Egenskapen viser målestokktallet, eksempel: 1:50 000 = 50000.\r\nObjekter kan være utvalgt, plassert eller generalisert i forhold til egnet målestokk.\r\nDenne egenskapen kan benyttes for å velge hvilke objekter som skal tegnes ut i ulike målestokker."
   egnetMålestokk?: Integer
   "hvor sikkert et geologisk objekt er påvist i terrenget, eller hvilken metode som ligger til grunn for å påvisningen/registreringen"
   geolPåvisningstype?: Påvisningstype
+  "hvor sikkert et geologisk objekt er påvist i terrenget, eller hvilken metode som ligger til grunn for å påvisningen/registreringen"
+  geolPåvisningstypeNavn?: CharacterString
   "referanse til opphavsmaterialet, kildematerialet, organisasjons/publiseringskilde\r\nMerknad:\r\nKan også beskrive navn på person og årsak til oppdatering"
   opphav?: CharacterString
   "beskrivelse av kvaliteten på stedfestingen"
   kvalitet?: Posisjonskvalitet
   "objektets beliggenhet i forhold til jordoverflaten\r\nEksempel:\r\nPå bro, i tunnel, inne i et bygningsmessig anlegg, etc."
   medium?: Medium
+  "objektets beliggenhet i forhold til jordoverflaten\r\nEksempel:\r\nPå bro, i tunnel, inne i et bygningsmessig anlegg, etc."
+  mediumNavn?: CharacterString
 }
 
 "generell avgrensningslinje, f.eks. mellom datasett med ulik kvalitet, innhold eller detaljering"
@@ -59,6 +69,10 @@ feature LøsmasseGrense extends LøsmasseObjekt {
   geometry grense: Kurve
   "beskriver avvik fra forventet kvalitet i kvartærgeologiske kart innenfor den kartlagte målestokken. Denne egenskapen gir veiledning om hvilke kartdata som skal brukes med varsomhet og sammn med tilleggsinformasjon fra andre datakilder."
   løsmasseAvvikKartdata?: LøsmasseAvvikKartdata
+  "beskriver avvik fra forventet kvalitet i kvartærgeologiske kart innenfor den kartlagte målestokken. Denne egenskapen gir veiledning om hvilke kartdata som skal brukes med varsomhet og sammn med tilleggsinformasjon fra andre datakilder."
+  løsmasseAvvikKartdataNavn?: CharacterString
+  "beskriver avvik fra forventet kvalitet i kvartærgeologiske kart innenfor den kartlagte målestokken. Denne egenskapen gir veiledning om hvilke kartdata som skal brukes med varsomhet og sammn med tilleggsinformasjon fra andre datakilder."
+  løsmasseAvvikKartdataBesk?: CharacterString
 }
 
 "avgrensningslinje for et temakart"
@@ -72,7 +86,11 @@ feature LøsmasseOverflateformLinje extends LøsmasseObjekt {
   "forløp som følger objektets sentrale del"
   geometry senterlinje: Kurve
   "kvartærgeologiske formelementlinjer"
-  kvFormLinjetype: KvFormLinjetype
+  kvFormLinjetype?: KvFormLinjetype
+  "kvartærgeologiske formelementlinjer"
+  kvFormLinjetypeNavn?: CharacterString
+  "kvartærgeologiske formelementlinjer"
+  kvFormLinjetypeBesk?: CharacterString
 }
 
 "diverse kvartærgeologiske punkter"
@@ -81,6 +99,10 @@ feature LøsmasseAndrePkt extends LøsmasseObjekt {
   geometry posisjon: Punkt
   "kvartærgeologiske symboler som ikke er formelementer"
   andreKvSymbol?: AndreKvSymbol
+  "kvartærgeologiske symboler som ikke er formelementer"
+  andreKvSymbolNavn?: CharacterString
+  "kvartærgeologiske symboler som ikke er formelementer"
+  andreKvSymbolBesk?: CharacterString
   "verdi på måling i horisontalplanet (0-360°). Angir stupretning for linjestrukturer og strøkretning (i henhold til høyrehåndsregelen) for planstrukturer."
   geolHorisontalverdi?: Integer
 }
@@ -91,6 +113,10 @@ feature LøsmasseKornstørrelsePkt extends LøsmasseObjekt {
   geometry posisjon: Punkt
   "kvartærgeologiske symboler som ikke er formelementer"
   andreKvSymbol?: AndreKvSymbol
+  "kvartærgeologiske symboler som ikke er formelementer"
+  andreKvSymbolNavn?: CharacterString
+  "kvartærgeologiske symboler som ikke er formelementer"
+  andreKvSymbolBesk?: CharacterString
 }
 
 "punkter som beskriver overflatens karakter i området som de er plassert innenfor. Punktene har ikke en absolutt plassering, men er kartografisk plassert i det området som beskrives."
@@ -99,6 +125,10 @@ feature LøsmasseOverflateEgenskapPkt extends LøsmasseObjekt {
   geometry posisjon: Punkt
   "kvartærgeologiske symboler som ikke er formelementer"
   andreKvSymbol?: AndreKvSymbol
+  "kvartærgeologiske symboler som ikke er formelementer"
+  andreKvSymbolNavn?: CharacterString
+  "kvartærgeologiske symboler som ikke er formelementer"
+  andreKvSymbolBesk?: CharacterString
 }
 
 "punktobservasjon av overflateform i løsmassene\r\nEksempel: Dødisgrop, haug"
@@ -106,7 +136,11 @@ feature LøsmasseOverflateformPkt extends LøsmasseObjekt {
   "sted som objektet eksisterer på"
   geometry posisjon: Punkt
   "kvartærgeologiske formelementpunkter"
-  kvFormPunkttype: KvFormPunkttype
+  kvFormPunkttype?: KvFormPunkttype
+  "kvartærgeologiske formelementpunkter"
+  kvFormPunkttypeNavn?: CharacterString
+  "kvartærgeologiske formelementpunkter"
+  kvFormPunkttypeBesk?: CharacterString
   "kvartærgeologiske løsmassetyper (jordartstyper)"
   løsmassetype?: Løsmassetype
   "verdi på måling i horisontalplanet (0-360°). Angir stupretning for linjestrukturer og strøkretning (i henhold til høyrehåndsregelen) for planstrukturer."
@@ -119,6 +153,10 @@ feature LøsmasseTypePkt extends LøsmasseObjekt {
   geometry posisjon: Punkt
   "kvartærgeologiske løsmassetyper (jordartstyper)"
   løsmassetype?: Løsmassetype
+  "kvartærgeologiske løsmassetyper (jordartstyper)"
+  løsmassetypeNavn?: CharacterString
+  "kvartærgeologiske løsmassetyper (jordartstyper)"
+  løsmassetypeBesk?: CharacterString
 }
 
 "lokalitet hvor det er gitt informasjon om sedimenters stratigrafi og kornstørrelse"
@@ -157,16 +195,30 @@ feature LøsmasseFlate {
   datauttaksdato: Date
   "objektets beliggenhet i forhold til jordoverflaten\r\nEksempel:\r\nPå bro, i tunnel, inne i et bygningsmessig anlegg, etc."
   medium?: Medium
+  "objektets beliggenhet i forhold til jordoverflaten\r\nEksempel:\r\nPå bro, i tunnel, inne i et bygningsmessig anlegg, etc."
+  mediumNavn?: CharacterString
   "referanse til opphavsmaterialet, kildematerialet, organisasjons/publiseringskilde\r\nMerknad:\r\nKan også beskrive navn på person og årsak til oppdatering"
   opphav?: CharacterString
   "beskriver det målestokksområdet hvor dataene er best egnet. Egenskapen viser målestokktallet, eksempel: 1:50 000 = 50000.\r\nObjekter kan være utvalgt, plassert eller generalisert i forhold til egnet målestokk.\r\nDenne egenskapen kan benyttes for å velge hvilke objekter som skal tegnes ut i ulike målestokker."
   egnetMålestokk?: Integer
   "kvartærgeologiske løsmassetyper (jordartstyper)"
   løsmassetype: Løsmassetype
+  "kvartærgeologiske løsmassetyper (jordartstyper)"
+  løsmassetypeNavn: CharacterString
+  "kvartærgeologiske løsmassetyper (jordartstyper)"
+  løsmassetypeBesk: CharacterString
   "løsmassenes egenskaper til å infiltrere og rense avløpsvann"
   infiltrasjonPotensial?: InfiltrasjonPotensial
+  "løsmassenes egenskaper til å infiltrere og rense avløpsvann"
+  infiltrasjonPotensialNavn?: CharacterString
+  "løsmassenes egenskaper til å infiltrere og rense avløpsvann"
+  infiltrasjonPotensialBesk?: CharacterString
   "løsmassenes potensial til å inneholde grunnvannsressurser"
   grunnvannPotensial?: GrunnvannPotensial
+  "løsmassenes potensial til å inneholde grunnvannsressurser"
+  grunnvannPotensialNavn?: CharacterString
+  "løsmassenes potensial til å inneholde grunnvannsressurser"
+  grunnvannPotensialBesk?: CharacterString
   "justering/endring av en automatisk klassifikasjon av geologisk tema"
   geolTemajustering?: GeolTemajustering
   "objektets utstrekning"

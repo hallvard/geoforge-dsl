@@ -22,21 +22,23 @@ codelist KollektorVæske {
 
 "hvor omfattende bruken er (til enkelthusholdning, gårdsbruk osv.). Brukes for både brønner og oppkomme."
 codelist BrukOmfang {
-  "Annen industri"
+  "Annen industri" = "Annen industri"
   Enkelthusholdning
   Forskning
   Gårdsbruk
-  "Hytte/fritidsbolig"
-  "Miljøundersøkelser/overvåkning"
+  "Hytte/fritidsbolig" = "Hytte/fritidsbolig"
+  "Miljøundersøkelser/overvåkning" = "Miljøundersøkelser/overvåkning"
   Næringsmiddelproduksjon
-  "Større anlegg"
+  "Større anlegg" = "Større anlegg"
   Turistnæring
   Ukjent
-  "Undersøkelse for energibrønn/anlegg"
-  "Undersøkelse for vannforsyning"
+  "Undersøkelse for energibrønn/anlegg" = "Undersøkelse for energibrønn/anlegg"
+  "Undersøkelse for vannforsyning" = "Undersøkelse for vannforsyning"
   Vannforsyning
   Vanningsanlegg
   Vannverk
+  // only in the data, not in the product specification
+  Overvåkning
 }
 
 "hvilken type helning borehullet kan ha (grovinndeling)"
@@ -52,8 +54,10 @@ codelist ForingsrørMateriale {
   PE
   PVC
   Plast
-  "Rustfritt stål"
+  "Rustfritt stål" = "Rustfritt stål"
   Stål
+  // only in the data, not in the product specification
+  PEH
 }
 
 "beskriver målemetode brukt for å måle brønnens kapasitet (vanngiverevne). Hvis brønnen senere er trykket eller sprengt for å øke kapasiteten,  oppgis her den målemetoden som er brukt FØR denne kapasitetsøkningen."
@@ -75,6 +79,10 @@ codelist OppkommeBruk {
   Ukjent
   Undersøkelse
   Vannforsyning
+  // only in the data, not in the product specification
+  Energi
+  // only in the data, with a trailing space: an error there
+  "Undersøkelse " = "Undersøkelse "
 }
 
 "beskriver om oppkomme er naturlig uten inngrep, eller lagt i rør/kum"
@@ -86,7 +94,7 @@ codelist OppkommeUtforming {
 
 "beskriver hvordan oppkommet evnt er besyttet (drenering, gjerde, overbygg)"
 codelist OppkommeBeskyttelse {
-  "Drensledning/-grøft"
+  "Drensledning/-grøft" = "Drensledning/-grøft"
   Gjerde
   Overbygg
 }

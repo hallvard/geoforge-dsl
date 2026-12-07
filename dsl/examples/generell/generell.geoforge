@@ -15,88 +15,152 @@ datatype Identifikasjon {
 
 "beskrivelse av kvaliteten på stedfestingen"
 datatype Posisjonskvalitet {
-  "metode for måling i grunnriss (x,y), og høyde (z) når metoden er den samme som ved måling i grunnriss\r\n\r\nMerknad: Tjenesten gir her heltallskoder (for eksempel 82), mens andre NGU-tjenester gir navnet på metoden. Kodene er ikke koblet til navnene ennå."
+  "metode for måling i grunnriss (x,y), og høyde (z) når metoden er den samme som ved måling i grunnriss"
   målemetode?: Målemetode
   "punktstandardavviket i grunnriss for punkter samt tverravvik for linjer\r\n\r\nMerknad: Oppgitt i cm"
   nøyaktighet?: Integer
 }
 
-// The list is the SOSI one, copied from the NADAG model.
+// The list is that of the Geonorge register with numeric codes
+// (register.geonorge.no/sosi-kodelister/malemetode-kode), which these services give.
 "metode som ligger til grunn for registrering av posisjon\r\n\r\n\r\n-- Definition - - \r\nmethod on which registration of position is based"
 codelist Målemetode {
-  Terrengmålt $alias="Measured in terrain"
-  Totalstasjon $alias="Total station"
-  Teodolitt_med_elektronisk_avstandsmåler $alias="Theodolite with electronic rangefinder"
-  Teodolitt_med_målebånd $alias="Theodolite with measuring tape"
-  Ortogonalmetoden $alias="Orthogonal method"
-  "Punkt beregnet på bakgrunn av andre punkter, slik som to avstander eller avstand + retning\r\n\r\n-- Definition -- \r\nPoint calculated on the basis of other items, such as two distances or distance + direction."
-  Utmål $alias="MeasureOut"
-  Tatt_fra_plan $alias="Taken from plan"
+  "Målt i terrenget , uspesifisert metode/måleinstrument"
+  "Terrengmålt: Uspesifisert måleinstrument" = 10
+  "Målt i terrenget med totalstasjon"
+  "Terrengmålt: Totalstasjon" = 11
+  "Målt i terrenget med teodolitt og elektronisk avstandsmåler"
+  "Terrengmålt: Teodolitt og el avstandsmåler" = 12
+  "Målt i terrenget med teodolitt og målebånd"
+  "Terrengmålt: Teodolitt og målebånd" = 13
+  "Målt i terrenget, ortogonalmetoden"
+  "Terrengmålt: Ortogonalmetoden" = 14
+  "Punkt beregnet på bakgrunn av måling mot andre punkter, slik som to avstander eller avstand og retning"
+  "Utmål" = 15
+  "Tatt fra plan eller godkjent tiltak"
+  "Tatt fra plan" = 18
   "Annet"
-  Annet_denne_har_ingen_mening_bør_fjernes_
-  Stereoinstrument $alias="Stereo instrument"
-  "(Pkt. beregnet v/ aerotriangulering)\r\n\r\n-- Definition -- \r\nPoint calculated by aerotriangulation"
-  Aerotriangulert $alias="Aerotriangulated"
-  Analytisk_plotter $alias="Analytical plotter"
-  Autograf_vanlig_registrering $alias="Autograph - normal registration"
-  Digitalt_stereoinstrument $alias="Digital stereo instrument"
-  Scannet_fra_kart $alias="Scanned from map"
-  Scannet_fra_blyantoriginal $alias="Scannet from pencilled original"
-  Scannet_fra_rissefolie $alias="Scanned from ??scribing folio"
-  Scannet_fra_transparent_folie_god_kvalitet $alias="Scanned from transparency folio - good quality"
-  Scannet_fra_transparent_folie_mindre_god_kvalitet $alias="Scanned from transparency folio - inferior quality"
-  Scannet_fra_papirkopi $alias="Scannet from paper / hard copy"
-  Flybåren_laserscanner $alias="Airbourne laser scanner"
-  Digitalisert_på_dig_bord_fra_ortofoto_flybilde $alias="Digitised on dig.table from orthophoto/aerial photo"
-  Digitalisert_fra_ortofoto_film $alias="Digitised from orthophoto - film"
-  Digitalisert_fra_ortofoto_fotokopi $alias="Digitised from orthophoto - photocopy"
-  Digitalisert_fra_flybilde_monodigitalisert_fra_film $alias="Digitised from aerial photo - mono-digitised from film"
-  Digitalisert_fra_flybilde_monodigitalisert_fra_fotokopi $alias="Digitised from aerial photo - mono-digitised from photocopy"
-  Digitalisert_fra_ortofoto $alias="Digitised from orthophoto"
-  Digitalisert_på_skjerm_fra_satellittbilde $alias="Digitised on screen from satellite photo"
-  Digitalisert_på_dig_bord_fra_strek_kart $alias="Digitised on dig.table from line-map"
-  Digitalisert_på_dig_bord_fra_blyantoriginal $alias="Digitised on dig.table from pencilled original"
-  Digitalisert_på_dig_bord_fra_rissefolie $alias="Digitised on dig.table from ??scribing folio"
-  Digitalisert_på_dig_bord_fra_transparent_film_god_kvalitet $alias="Digitised on dig.table from transparency film - good quality"
-  Digitalisert_på_dig_bord_fra_transparent_film_mindre_god_kvalitet $alias="Digitised on dig.table from transparency film - lower quality"
-  Digitalisert_på_dig_bord_fra_papirkopi $alias="Digitised on dig.table from paper copy"
-  "(Raster)"
-  Dig_på_skjerm_fra_scannet_samkopi $alias="Digitised on screen from scanned photographic combination"
-  Genererte_data_interpolasjon_ $alias="Generated data (interpolation)"
-  Generert_i_terrengmodell $alias="Generated in terrain model"
-  Vektet_middel $alias="Weighted mean"
-  Generert_sirkelgeometri $alias="Generated circular geometry"
-  Generalisert $alias="Generalised"
-  Generert_sentralpunkt $alias="Generated central point"
-  Sammenknytningspunkt_randpunkt $alias="Connection point/edge point"
-  Koordinater_hentet_fra_GAB $alias="Coordinates retrieved from GAB"
-  Koordinater_hentet_fra_JREG $alias="Coordinates retrieved from JREG"
-  Beregnet $alias="Calculated"
-  Spesielle_metoder $alias="Special methods"
-  Målt_med_stikkstang $alias="Measured with range pole"
-  Målt_med_waterstang $alias="Measured with"
-  Målt_med_målehjul $alias="Measured with measuring wheel"
-  Målt_med_stigningsmåler $alias="Measured with rate of climb indicator"
-  "punkt fastsatt ut fra et grunnlag f.eks ved partenes enighet ved oppmålingsforretning."
-  Fastsatt_punkt
-  Fastsatt_ved_dom_eller_kongelig_resolusjon $alias="Stipulated by court decision or royal decree"
+  "Annet" = 19
+  "Målt i stereoinstrument, uspesifisert instrument"
+  "Stereoinstrument" = 20
+  "Punkt beregnet ved aerotriangulering"
+  "Aerotriangulert" = 21
+  "Målt i stereoinstrument, analytisk plotter"
+  "Stereoinstrument: Analytisk plotter" = 22
+  "Målt i stereoinstrument, autograf, analogt instrument"
+  "Stereoinstrument: Autograf" = 23
+  "Målt i stereoinstrument, digitalt instrument"
+  "Stereoinstrument: Digitalt" = 24
+  "Geometri overført fra kart maskinelt ved hjelp av skanner, uspesifisert kartmedium"
+  "Scannet fra kart" = 30
+  "Geometri overført fra kart maskinelt ved hjelp av skanner. Kartmedium er blyantoriginal"
+  "Skannet fra kart: Blyantoriginal" = 31
+  "Geometri overført fra kart maskinelt ved hjelp av skanner. Kartmedium er rissefolie"
+  "Skannet fra kart: Rissefolie" = 32
+  "Geometri overført fra kart maskinelt ved hjelp av skanner. Kartmedium er transparent folie av  god kvalitet."
+  "Skannet fra kart: Transparent folie, god kvalitet" = 33
+  "Geometri overført fra kart maskinelt ved hjelp av skanner. Kartmedium er transparent folie av mindre god kvalitet"
+  "Skannet fra kart: Transparent folie, mindre god kvalitet" = 34
+  "Geometri overført fra kart maskinelt ved hjelp av skanner. Kartmedium er papirkopi."
+  "Skannet fra kart: Papirkopi" = 35
+  "Målt med laserskanner fra fly"
+  "Flybåren laserscanner" = 36
+  "Målt med laserskanner plassert i kjøretøy"
+  "Bilbåren laser" = 37
+  "brukes for objekter som er stedfestet med lineær referanse, enten disse leveres med stedfesting kun som lineære referanser, eller med koordinatgeometri avledet fra lineære referanser"
+  "Lineær referanse" = 38
+  "Geometri overført fra ortofoto eller flybilde ved hjelp av manuell registrering på et digitaliseringsbord, uspesifisert bildemedium"
+  "Digitaliseringbord: Ortofoto eller flybilde" = 40
+  "Geometri overført fra ortofoto ved hjelp av manuell registrering på et digitaliseringsbord. Bildemedium er film"
+  "Digitaliseringbord: Ortofoto, film" = 41
+  "Geometri overført fra ortofoto ved hjelp av manuell registrering på et digitaliseringsbord. Bildemedium er fotokopi"
+  "Digitaliseringbord: Ortofoto, fotokopi" = 42
+  "Geometri overført fra flybilde ved hjelp av manuell registrering på et digitaliseringsbord. Bildemedium er film"
+  "Digitaliseringbord: Flybilde, film" = 43
+  "Geometri overført fra flybilde ved hjelp av manuell registrering på et digitaliseringsbord. Bildemedium er fotokopi"
+  "Digitaliseringbord: Flybilde, fotokopi" = 44
+  "Geometri overført fra ortofoto ved hjelp av manuell registrering på skjerm"
+  "Digitalisert på skjerm fra ortofoto" = 45
+  "Geometri overført fra satellittbilde ved hjelp av manuell registrering på skjerm"
+  "Digitalisert på skjerm fra satellittbilde" = 46
+  "Digitalisert på skjerm fra andre digitale rasterdata" = 47
+  "Digitalisert på skjerm fra tolkning av seismikk" = 48
+  "Vektorisering fra laserdata, brukes også der vektoriseringen støttes av ortofoto"
+  "Vektorisering av laserdata" = 49
+  "Geometri overført fra kart ved hjelp av manuell registrering på et digitaliseringsbord, medium uspesifisert"
+  "Digitaliseringsbord: Kart" = 50
+  "Geometri overført fra kart ved hjelp av manuell registrering på et digitaliseringsbord. Kartmedium er blyantoriginal"
+  "Digitaliseringsbord: Kart, blyantoriginal" = 51
+  "Geometri overført fra kart ved hjelp av manuell registrering på et digitaliseringsbord. Kartmedium er rissefolie"
+  "Digitaliseringsbord: Kart, rissefoile" = 52
+  "Geometri overført fra kart ved hjelp av manuell registrering på et digitaliseringsbord. Kartmedium er transparent folie av god kvalitet, samkopi"
+  "Digitaliseringsbord: Kart, transparent foile, god kvalitet" = 53
+  "Geometri overført fra kart ved hjelp av manuell registrering på et digitaliseringsbord. Kartmedium er transparent folie av mindre god kvalitet, samkopi"
+  "Digitaliseringsbord: Kart, transparent foile, mindre god kvalitet" = 54
+  "Geometri overført fra kart ved hjelp av manuell registrering på et digitaliseringsbord. Kartmedium er papirkopi"
+  "Digitaliseringsbord: Kart, papirkopi" = 55
+  "Geometri overført fra kart ved hjelp av manuell registrering på skjerm, medium skannet kart (raster), samkopi"
+  "Digitalisert på skjerm fra skannet kart" = 56
+  "Genererte data, interpolasjonsmetode. Ikke nærmere spesifisert"
+  "Genererte data (interpolasjon)" = 60
+  "Genererte data, interpolasjonsmetode, fra terrengmodell"
+  "Genererte data (interpolasjon): Terrengmodell" = 61
+  "Genererte data, interpolasjonsmetode, vektet middel"
+  "Genererte data (interpolasjon): Vektet middel" = 62
+  "Genererte data: Sirkelgeometri, korridor eller annen geometri generert ut fra f.eks et punkt eller en linje (f.eks midtlinje veg)"
+  "Genererte data: Fra annen geometri" = 63
+  "Genererte data: Generalisering"
+  "Genererte data: Generalisering" = 64
+  "Genererte data: Sentralpunkt"
+  "Genererte data: Sentralpunkt" = 65
+  "Genererte data: Sammenknytningspunkt (f.eks mellom ulike kartlegginger), randpunkt (f.eks mellom ulike kilder til kart)"
+  "Genererte data: Sammenknytningspunkt, randpunkt" = 66
+  "Koordinater hentet fra GAB, forløperen til registerdelen av matrikkelen"
+  "Koordinater hentet fra GAB" = 67
+  "Koordinater hentet fra JREG, jordregisteret"
+  "Koordinater hentet fra JREG" = 68
+  "Beregnet, uspesifisert hvordan"
+  "Beregnet" = 69
+  "Spesielle metoder, uspesifisert"
+  "Spesielle metoder" = 70
+  "Spesielle metoder: Målt med stikkstang"
+  "Spesielle metoder: Målt med stikkstang" = 71
+  "Spesielle metoder: Målt med waterstang"
+  "Spesielle metoder: Målt med waterstang" = 72
+  "Spesielle metoder: Målt med målehjul"
+  "Spesielle metoder: Målt med målehjul" = 73
+  "Spesielle metoder: Målt med stigningsmåler"
+  "Spesielle metoder: Målt med stigningsmåler" = 74
+  "Fastsatt ved lov, forskrift eller annen bestemmelse"
+  "Fastsatt" = 76
+  "Punkt fastsatt ut fra et grunnlag (kart, bilde), f.eks ved partenes enighet ved en oppmålingsforretning"
+  "Fastsatt punkt" = 77
+  "Geometri fastsatt ved dom, lov, traktat eller kongelig resolusjon"
+  "Fastsatt ved dom eller kongelig resolusjon" = 78
   "Annet (spesifiseres i filhode)"
-  Annet_spesifiseres_i_filhode_bør_vel_fjernes_blir_borte_ved_overføring_mellom_systemer_ $alias="????"
-  Frihåndstegning $alias="Free-hand drawing"
-  Digitalisert_fra_krokering_på_kart $alias="Digitised from sketching on map"
-  Direkte_innlagt_på_skjerm $alias="Directly input on screen"
-  Treghetsstedfesting $alias="Inertial ??positioning/localization"
-  "Tidligere GPS-Differensiell, pseudorange\r\n\r\n-- Definition -- \r\nPrevious GPS differential, pseudorange"
-  GPS_Kodemåling_relative_målinger $alias="GPS code measurement, relatively measurements"
-  "Tidligere GPS, Absolutt, pseudorange\r\n\r\n-- Definition -- \r\nPrevious GPS, absolute, pseudorange"
-  GPS_Kodemåling_enkeltmålinger $alias="GPS code measurement, individual measurements"
-  "Tidligere GPS, Differensiell\r\n\r\n-- Definition -- \r\nPrevious GPS, differential"
-  GPS_Fasemåling_statisk_måling $alias="GPS phase measurement, static measurement"
-  "(utenom RTK). Tidligere GPS-Absolutt, fase\r\n\r\n-- Definition -- \r\n(not including RTK). Previous Absolute GPS, phase"
-  GPS_Fasemåling_andre_metoder $alias="GPS phase measurement, other methods"
-  Kombinasjon_av_GPS_Treghet $alias="Combination of GPS/Inertia"
-  "(Realtids kinematisk måling). Tidligere GPS kinematisk (Real time kinematic)\r\n\r\n-- Definition -- \r\n(Real time kinematic measurement). Previous GPS kinematic (Real time kinematic)"
-  GPS_Fasemåling_RTK $alias="GPS phase measurement RTK"
-  GPS_Fasemåling_float_løsning $alias="GPS phase measurement, float solution"
-  Ukjent_målemetode $alias="Unknown measurement method"
+  "Annet - spesifiseres i filhode" = 79
+  "Digitalisert ut fra frihåndstegning.  Frihåndstegning er basert på svært grovt grunnlag eller ikke noe grunnlag"
+  "Frihåndstegning" = 80
+  "Digitalisert fra krokering på kart, dvs grovt skissert på kart"
+  "Frihåndstegning på kart" = 81
+  "Digitalisert ut fra frihåndstegning (direkte på skjerm). Frihåndstegning er basert på svært grovt grunnlag eller ikke noe grunnlag"
+  "Frihåndstegning på skjerm" = 82
+  "Treghetsstedfesting"
+  "Treghetsstedfesting" = 90
+  "Innmålt med satellittbaserte systemer for navigasjon og posisjonering med global dekning (f.eks GPS, GLONASS, GALILEO): Kodemåling, relative målinger."
+  "GNSS: Kodemåling, relative målinger" = 91
+  "Innmålt med satellittbaserte systemer for navigasjon og posisjonering med global dekning (f.eks GPS, GLONASS, GALILEO): Kodemåling, enkle målinger."
+  "GNSS: Kodemåling, enkle målinger" = 92
+  "Innmålt med satellittbaserte systemer for navigasjon og posisjonering med global dekning (f.eks GPS, GLONASS, GALILEO): Fasemåling statisk måling."
+  "GNSS: Fasemåling, statisk måling" = 93
+  "Innmålt med satellittbaserte systemer for navigasjon og posisjonering med global dekning (f.eks GPS, GLONASS, GALILEO): Fasemåling andre metoder."
+  "GNSS: Fasemåling, andre metoder" = 94
+  "Kombinasjon av GPS/Treghet"
+  "Kombinasjon av GNSS/Treghet" = 95
+  "Innmålt med satellittbaserte systemer for navigasjon og posisjonering med global dekning (f.eks GPS, GLONASS, GALILEO).: Fasemåling RTK (realtids kinematisk måling)"
+  "GNSS: Fasemåling RTK" = 96
+  "Innmålt med satellittbaserte systemer for navigasjon og posisjonering med global dekning (f.eks GPS, GLONASS, GALILEO). Fasemåling float-løsning"
+  "GNSS: Fasemåling , float-løsning" = 97
+  "Målemetode er ukjent"
+  "Ukjent målemetode" = 99
 }

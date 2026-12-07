@@ -133,6 +133,33 @@
         {
           "elementType": "compositeTypeProperty",
           "name": [
+            "temakvalitetNavn"
+          ],
+          "description": "kvaliteten på registrering/kartlegging av tema sett i forhold til faktiske forhold i naturen. Ulik tematisk oppløsning/generaliseringsgrad kan være styrt av temaets samfunnsmessige betydning, områdets arealmessige betydning eller prosjektets økonomi. Med nøyaktighet i denne sammenheng menes hvor korrekt registreringen avspeiler objektets posisjon i naturen og presisjonen i valg av tematisk innhold i forhold til generalisering\r\nMerknad: Tematisk oppløsning/generaliseringsgrad kan være styrt av temaets samfunnsmessige betydning, områdets arealmessige betydning eller prosjektets målsetning",
+          "tags": [
+            {
+              "name": "distdb.column",
+              "value": false
+            }
+          ],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "losmasse-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
             "egnetMålestokk"
           ],
           "description": "beskriver det målestokksområdet hvor dataene er best egnet. Egenskapen viser målestokktallet, eksempel: 1:50 000 = 50000.\r\nObjekter kan være utvalgt, plassert eller generalisert i forhold til egnet målestokk.\r\nDenne egenskapen kan benyttes for å velge hvilke objekter som skal tegnes ut i ulike målestokker.",
@@ -168,6 +195,28 @@
               "Påvisningstype"
             ],
             "sourceFile": "losmasse-kodelister.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "geolPåvisningstypeNavn"
+          ],
+          "description": "hvor sikkert et geologisk objekt er påvist i terrenget, eller hvilken metode som ligger til grunn for å påvisningen/registreringen",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "losmasse-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -234,6 +283,28 @@
               "Medium"
             ],
             "sourceFile": "losmasse-kodelister.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "mediumNavn"
+          ],
+          "description": "objektets beliggenhet i forhold til jordoverflaten\r\nEksempel:\r\nPå bro, i tunnel, inne i et bygningsmessig anlegg, etc.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "losmasse-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -463,6 +534,50 @@
             "lower": 0,
             "upper": 1
           }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "løsmasseAvvikKartdataNavn"
+          ],
+          "description": "beskriver avvik fra forventet kvalitet i kvartærgeologiske kart innenfor den kartlagte målestokken. Denne egenskapen gir veiledning om hvilke kartdata som skal brukes med varsomhet og sammn med tilleggsinformasjon fra andre datakilder.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "losmasse-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "løsmasseAvvikKartdataBesk"
+          ],
+          "description": "beskriver avvik fra forventet kvalitet i kvartærgeologiske kart innenfor den kartlagte målestokken. Denne egenskapen gir veiledning om hvilke kartdata som skal brukes med varsomhet og sammn med tilleggsinformasjon fra andre datakilder.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "losmasse-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
         }
       ]
     },
@@ -572,7 +687,51 @@
             "sourceFile": "losmasse-kodelister.geoforge"
           },
           "multiplicity": {
-            "lower": 1,
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "kvFormLinjetypeNavn"
+          ],
+          "description": "kvartærgeologiske formelementlinjer",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "losmasse-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "kvFormLinjetypeBesk"
+          ],
+          "description": "kvartærgeologiske formelementlinjer",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "losmasse-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
             "upper": 1
           }
         }
@@ -637,6 +796,50 @@
               "AndreKvSymbol"
             ],
             "sourceFile": "losmasse-kodelister.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "andreKvSymbolNavn"
+          ],
+          "description": "kvartærgeologiske symboler som ikke er formelementer",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "losmasse-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "andreKvSymbolBesk"
+          ],
+          "description": "kvartærgeologiske symboler som ikke er formelementer",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "losmasse-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -731,6 +934,50 @@
             "lower": 0,
             "upper": 1
           }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "andreKvSymbolNavn"
+          ],
+          "description": "kvartærgeologiske symboler som ikke er formelementer",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "losmasse-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "andreKvSymbolBesk"
+          ],
+          "description": "kvartærgeologiske symboler som ikke er formelementer",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "losmasse-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
         }
       ]
     },
@@ -793,6 +1040,50 @@
               "AndreKvSymbol"
             ],
             "sourceFile": "losmasse-kodelister.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "andreKvSymbolNavn"
+          ],
+          "description": "kvartærgeologiske symboler som ikke er formelementer",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "losmasse-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "andreKvSymbolBesk"
+          ],
+          "description": "kvartærgeologiske symboler som ikke er formelementer",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "losmasse-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -862,7 +1153,51 @@
             "sourceFile": "losmasse-kodelister.geoforge"
           },
           "multiplicity": {
-            "lower": 1,
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "kvFormPunkttypeNavn"
+          ],
+          "description": "kvartærgeologiske formelementpunkter",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "losmasse-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "kvFormPunkttypeBesk"
+          ],
+          "description": "kvartærgeologiske formelementpunkter",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "losmasse-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
             "upper": 1
           }
         },
@@ -971,6 +1306,50 @@
               "Løsmassetype"
             ],
             "sourceFile": "losmasse-kodelister.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "løsmassetypeNavn"
+          ],
+          "description": "kvartærgeologiske løsmassetyper (jordartstyper)",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "losmasse-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "løsmassetypeBesk"
+          ],
+          "description": "kvartærgeologiske løsmassetyper (jordartstyper)",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "losmasse-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -1327,6 +1706,28 @@
         {
           "elementType": "compositeTypeProperty",
           "name": [
+            "mediumNavn"
+          ],
+          "description": "objektets beliggenhet i forhold til jordoverflaten\r\nEksempel:\r\nPå bro, i tunnel, inne i et bygningsmessig anlegg, etc.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "losmasse-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
             "opphav"
           ],
           "description": "referanse til opphavsmaterialet, kildematerialet, organisasjons/publiseringskilde\r\nMerknad:\r\nKan også beskrive navn på person og årsak til oppdatering",
@@ -1393,6 +1794,50 @@
         {
           "elementType": "compositeTypeProperty",
           "name": [
+            "løsmassetypeNavn"
+          ],
+          "description": "kvartærgeologiske løsmassetyper (jordartstyper)",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "losmasse-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "løsmassetypeBesk"
+          ],
+          "description": "kvartærgeologiske løsmassetyper (jordartstyper)",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "losmasse-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
             "infiltrasjonPotensial"
           ],
           "description": "løsmassenes egenskaper til å infiltrere og rense avløpsvann",
@@ -1415,6 +1860,50 @@
         {
           "elementType": "compositeTypeProperty",
           "name": [
+            "infiltrasjonPotensialNavn"
+          ],
+          "description": "løsmassenes egenskaper til å infiltrere og rense avløpsvann",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "losmasse-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "infiltrasjonPotensialBesk"
+          ],
+          "description": "løsmassenes egenskaper til å infiltrere og rense avløpsvann",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "losmasse-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
             "grunnvannPotensial"
           ],
           "description": "løsmassenes potensial til å inneholde grunnvannsressurser",
@@ -1428,6 +1917,50 @@
               "GrunnvannPotensial"
             ],
             "sourceFile": "losmasse-kodelister.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "grunnvannPotensialNavn"
+          ],
+          "description": "løsmassenes potensial til å inneholde grunnvannsressurser",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "losmasse-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "grunnvannPotensialBesk"
+          ],
+          "description": "løsmassenes potensial til å inneholde grunnvannsressurser",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "losmasse-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 0,

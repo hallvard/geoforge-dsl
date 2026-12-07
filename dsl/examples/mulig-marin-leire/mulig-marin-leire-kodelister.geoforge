@@ -216,17 +216,17 @@ codelist Løsmassetype {
 "mulighet for marin leire\r\nMerknad: bør kun benyttes under/ved marin grense for arealer som er kartlagt i N50 eller bedre\r\n\r\nTjenesten gir navnene i dataene, men kodene 0 til 6 i skjemaet. Her er begge."
 codelist MuligMarinLeire {
   "Ikke angitt"
-  ikkeAngitt = 0
+  ikkeAngitt
   "Områder der det svært ofte kan finnes marin leire"
-  sværtStor = 1
+  sværtStor
   "Områder der det svært ofte kan finnes marin leire, men usammenhengende/tynt over berggrunnen"
-  sværtStorMenUsammenhengendeEllerTynt = 2
+  sværtStorMenUsammenhengendeEllerTynt
   "Områder der det ofte kan finnes marin leire"
-  stor = 3
+  stor
   "Områder der det noen ganger kan finnes marin leire"
-  middels = 4
+  middels
   "Områder der det sjeldent kan finnes marin leire"
-  liten = 5
+  liten
   "Områder der det stort sett aldri finnes marin leire"
-  stortSettFraværende = 6
+  stortSettFraværende
 }
