@@ -19,13 +19,18 @@ It shows a quick-pick of targets:
   root; a file closer to the model overrides the others.
 - **Database schema (PostGIS)** -- the DDL of the database that the model is mapped to: tables,
   keys, foreign keys and spatial indexes. The mapping is varied by `db-options.json` files
-  (`schema`, `srid`, `tagPrefix`, `letters`, `typeMappings`, `include`/`exclude`,
-  `destinationFile`, ...), merged like `java-options.json`. Code lists have no tables yet.
+  (`schema`, `srid`, `tagPrefix`, `letters`, `keyColumn`, `typeColumn` (default `objtype`, `""` for
+  none), `typeMappings`, `include`/`exclude`, `destinationFile`, ...), merged like
+  `java-options.json`. In the model, the tags `$distdb.table` (on a type) and `$distdb.column` (on a
+  property) give another name than the default; `distdb` is the `tagPrefix`. Code lists have no
+  tables yet.
 - **jdal configuration** -- the configuration of jdal's OGC API - Features server
   (`jdal serve --config`) over that database. It uses the same `db-options.json` mapping, and
   `jdal-options.json` for the rest: `service` (title, CRS and the one source with the database
-  settings), `include`/`exclude`, `tagPrefix` and `destinationFile`. What the model asks for but
-  the service leaves out is listed in the GeoForge output channel.
+  settings), `include`/`exclude`, `tagPrefix`, `flatten` (members of a datatype become properties
+  named `object.member` instead of a nested object) and `destinationFile`. The service shows what
+  the model has: other columns of the database are left out. What the model asks for but the
+  service leaves out is listed in the GeoForge output channel.
 - Any custom target discovered under a `.geoforge/generators/` folder -- see the
   `geoforge-generator-targets` skill for how those are defined and added.
 
@@ -40,6 +45,34 @@ was last written are left alone (an unrelated shared package doesn't get rewritt
 **geoforge: Model To DSL** is the reverse direction: pick (or have open) a model `.geoforge.json`
 and get back readable `.geoforge` source -- useful for a model produced by something other than
 hand-written DSL (e.g. the ShapeChange import pipeline) that you want to inspect or start editing.
+
+## One service from several models, or one model in several schemas
+
+A `*.service.json` file composes a jdal service from parts, each the use of a compiled model in a
+database schema. It is configuration only; the models do not change.
+
+```json
+{
+  "title": "Mulig marin leire",
+  "parts": [
+    { "model": "mulig-marin-leire.geoforge.json", "schema": "muligmarinleire" },
+    { "model": "../marin-grense/marin-grense.geoforge.json", "schema": "maringrense" }
+  ],
+  "destinationFile": "generated-sources/muligmarinleire.jdal.json"
+}
+```
+
+- A part may also have `include`, `exclude` and `source`. Without `source`, the part takes the
+  source of its model's `jdal-options.json`, with `ACTIVE_SCHEMA` set to the part's `schema`.
+- `flatten` and `destinationFile` are as in `jdal-options.json`; other members (`title`, `crs`, ...)
+  go into the service. A collection name that two parts have is an error: `exclude` it from one.
+- It is not a target of **Generate...**; run the generator with
+  `no.geoforge.jdalconfig.JdalConfigGeneratorMain --service <file> [--workspace <dir>] [--output <file>]`.
+  The models must be compiled first (`dsl-to-model`).
+- The same model in several schemas is one service file per schema. The DDL of such a schema comes
+  from `no.geoforge.dbschema.DbSchemaGeneratorMain <model.json> --schema <name>`.
+- The classpath of both is the module's `target/*` and `target/libs/*` in `java-gen`, after
+  `mvn package`.
 
 ## From a terminal (the `geoforge` CLI)
 

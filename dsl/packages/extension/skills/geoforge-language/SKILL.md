@@ -1,6 +1,6 @@
 ---
 name: geoforge-language
-description: Read and write .geoforge files -- GeoForge's DSL for describing feature/data models (packages, models, types, properties, codelists, tags). Use when the user asks to author, edit, or explain a .geoforge file, or asks what some GeoForge syntax means.
+description: Read and write .geoforge files -- GeoForge's DSL for describing feature/data models (packages, models, types, properties, codelists, tags, reuse with `use`). Use when the user asks to author, edit, or explain a .geoforge file, wants to reuse types or properties from another model, or asks what some GeoForge syntax means.
 ---
 
 # The GeoForge DSL
@@ -104,7 +104,7 @@ codelist Kommunenummer
   parent owner?: Parcel
   child rooms*: Room
   count: Integer = 0
-  tags?: CharacterString[0..5] $SOSI_navn="TAGS"
+  keywords[0..5]: CharacterString $SOSI_navn="KEYWORDS"
 ```
 
 - Optional `kind` keyword before the name: `identity` (the type's ID field), `geometry` (its
@@ -122,13 +122,89 @@ Attach arbitrary key/value metadata to a namespace, type, or property, before or
 
 ```geoforge
 feature Foo $alias="F" $SOSI_navn="FOO" {
-  bar: CharacterString $required
+  bar: CharacterString +required
 }
 ```
 
-`$name=value` sets a value (any literal); `$name` alone (or `+name`/`-name`) is a boolean flag.
-Tags can appear both right after the declared name and again after the closing structure --
-whichever reads more naturally for that tag.
+`$name=value` sets a value (any literal); `+name` and `-name` set a flag to true or false. Tags come
+right after the name of a namespace, type or codelist item (before `{`); on a property they may
+come before the `:` or after the type and default.
+
+## Reusing types and properties: `use`
+
+`use` takes a type or a property that is defined elsewhere into this namespace or type, **as if it
+was defined here**. Use it for what several models share (identification, quality, standard
+dates), instead of copying the definition.
+
+```geoforge
+package no.ngu.generell
+
+datatype Identifikasjon {
+  lokalId: CharacterString
+}
+
+feature Basis {
+  "dato for opprettelse"
+  opprettetDato?: Date
+}
+```
+
+```geoforge
+model no.ngu.example
+
+import no.ngu.generell
+
+use datatype Identifikasjon
+use datatype Identifikasjon as Ident $distdb.table="ident"
+
+feature Area {
+  identity id: Identifikasjon                      // the Identifikasjon used above
+  use Basis.opprettetDato
+  use Basis.opprettetDato as opprettet [1..1] $distdb.column="opprettet"
+}
+```
+
+(The package would also declare or import the builtins `CharacterString` and `Date`.)
+
+**Types** -- at the top level of a `package` or `model`:
+
+```
+use datatype|feature|codelist <Type> [as <Name>] [tags]
+```
+
+- The result is a type of this namespace, with the original's description, properties or values,
+  and tags. Tags on the use are added, and replace the original's tags of the same name.
+- The keyword must match what is used. Builtins cannot be used; `import` them.
+- References in the copy are bound to this namespace's own uses: if `Kvalitet` has a property of
+  type `Metode` and this namespace has both `use datatype Kvalitet` and `use codelist Metode`, the
+  copied property has this namespace's `Metode`. What is not used stays a reference to the original.
+
+**Properties** -- inside the body of a `datatype` or `feature`:
+
+```
+use <Type>.<property> [as <name> [multiplicity] [= default]] [tags]
+```
+
+- Name, description, kind (`identity`, `geometry`, ...), type, multiplicity, default and tags come
+  from the original.
+- Only `as` can change multiplicity or default. To change them and keep the name, repeat it:
+  `use Basis.opprettetDato as opprettetDato [1..1]`.
+- Tags may follow with or without `as`.
+
+**Rules for both:**
+
+- **A use has no description of its own.** If the original's description does not fit, do not use
+  it; declare your own type or property.
+- A use cannot add properties to a type. To add some, `extends` a used feature or datatype, or
+  declare a new type with `use` lines for the properties it shares.
+- A use can be of a use (a package may collect what a group of models shares), and `extends` may
+  name a used type.
+- Two types of a namespace, or two properties of a type, cannot have the same name: use `as`.
+- A property can only be used from the type that declares it (or uses it). `use Sub.x` does not
+  find an `x` that `Sub` inherits, and `use Kvalitet.metode` does not resolve through a
+  `use datatype Kvalitet`: import the namespace that defines `Kvalitet`.
+- `use` is resolved when the file is compiled: the `.geoforge.json` holds ordinary types and
+  properties, so generators need nothing special.
 
 ## Literal values
 
