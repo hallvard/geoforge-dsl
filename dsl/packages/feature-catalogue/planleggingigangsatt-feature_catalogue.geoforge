@@ -11,8 +11,8 @@ codelist Kommunenummer
 {
 }
 
-'alfanumerisk kode for nasjonalt nivå / Norge.
-Avledet fra "ISO 3166 Codes for the representation of names of countries and their subdivisions"'
+"alfanumerisk kode for nasjonalt nivå / Norge.
+Avledet fra \"ISO 3166 Codes for the representation of names of countries and their subdivisions\""
 codelist Landkode {
   "Norge. Aktuell kode for administrativ enhet for statlig vedtatte planer"
   NO = "NO"

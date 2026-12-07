@@ -42,7 +42,18 @@ datatype Id {
   fully qualified) within this file. A type can also always be referenced by its full qualified
   name even without an import.
 - A namespace, package, or type can carry a documentation string directly before it: a plain
-  string literal (`"..."` or `'...'`), on its own line.
+  string literal in double quotes (`"..."`), on its own line.
+
+## Names
+
+A name is an identifier (letters, digits, `_`), or any text in single quotes: `'Rustfritt stål'`,
+`'Drensledning/-grøft'`. Quote a name that has spaces or other special characters, starts with a
+digit, or is a keyword (`'feature'`). This goes for codes, types and properties alike, both where
+they are declared and where they are referred to; `\'` is a quote inside one. The name of a type or
+property cannot have a dot.
+
+**Single quotes are for names, double quotes for strings** (descriptions and values). A
+double-quoted string before a code is its description, never its name.
 
 ## Types
 
@@ -91,12 +102,10 @@ codelist Kommunenummer
 ```
 
 - `import "<url>"` and `as-dictionary` are both optional and independent. Without them, list the
-  values directly: `Name = "value"` (or `"quoted name" = "value"` when the value's identifier
-  isn't a valid ID). `as-dictionary` marks the codelist as an open, register-backed vocabulary
-  rather than a fixed enumeration ShapeChange/consumers should validate against.
-- **A quoted name always needs a value** (`"Rustfritt stål" = "Rustfritt stål"`). A string on its
-  own before an item is that item's description, so a quoted name without `= value` is silently
-  read as the description of the next item, and is lost.
+  values directly, each a name with an optional value: `Name`, `Name = "value"`,
+  `'quoted name' = 82`. The value is only needed when it differs from the name. `as-dictionary`
+  marks the codelist as an open, register-backed vocabulary rather than a fixed enumeration
+  ShapeChange/consumers should validate against.
 
 ## Properties
 
@@ -211,7 +220,7 @@ use <Type>.<property> [as <name> [multiplicity] [= default]] [tags]
 
 ## Literal values
 
-String (`"..."`/`'...'`), integer, decimal, date (`2024-01-15`), time (`14:30`/`14:30:00.5`),
+String (`"..."`), integer, decimal, date (`2024-01-15`), time (`14:30`/`14:30:00.5`),
 datetime (date immediately followed by time), UUID, and bare name/identifier values are all valid
 wherever a `LiteralValue` is expected (property defaults, tag values, codelist item values).
 

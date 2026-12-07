@@ -19,6 +19,7 @@ import {
   isCompositeType,
   isDataType
 } from 'geoforge-model/model';
+import { formatName } from 'geoforge-language';
 
 export type ModelToDslOptions = {
   destination?: string;
@@ -121,7 +122,7 @@ function renderType(type: GeoForgeType): string {
 
 function renderBuiltinType(type: BuiltinType): string {
   const parts: string[] = ['builtin'];
-  parts.push(`${renderDescriptionPrefix(type.description, '  ')}${simpleName(type.name)}`);
+  parts.push(`${renderDescriptionPrefix(type.description, '  ')}${renderName(type.name)}`);
   if (type.params && type.params.length > 0) {
     const params = type.params.map(param => {
       if (param.value === undefined) {
@@ -136,7 +137,7 @@ function renderBuiltinType(type: BuiltinType): string {
 
 function renderCodeListType(type: CodeListType): string {
   const description = renderDescriptionPrefix(type.description, '  ');
-  const lines: string[] = [`${description}codelist ${simpleName(type.name)}${renderTrailingTags(type.tags)} {`];
+  const lines: string[] = [`${description}codelist ${renderName(type.name)}${renderTrailingTags(type.tags)} {`];
   for (const item of type.items) {
     pushIndented(lines, renderCodeListItem(item), '  ');
   }
@@ -145,7 +146,7 @@ function renderCodeListType(type: CodeListType): string {
 }
 
 function renderCodeListItem(item: CodeListItem): string {
-  const parts: string[] = [`${renderDescriptionPrefix(item.description, '  ')}${simpleName(item.name)}`];
+  const parts: string[] = [`${renderDescriptionPrefix(item.description, '  ')}${renderName(item.name)}`];
   if (item.value !== undefined) {
     parts.push(`= ${renderString(item.value)}`);
   }
@@ -159,7 +160,7 @@ function renderCompositeType(type: CompositeType): string {
   const extendsClause = type.superType ? ` extends ${typeRefName(type.superType.qName)}` : '';
   const description = renderDescriptionPrefix(type.description, '  ');
   const lines: string[] = [
-    `${description}${abstractPrefix}${kind} ${simpleName(type.name)}${renderTrailingTags(type.tags)}${extendsClause} {`
+    `${description}${abstractPrefix}${kind} ${renderName(type.name)}${renderTrailingTags(type.tags)}${extendsClause} {`
   ];
 
   for (const prop of type.properties) {
@@ -176,7 +177,7 @@ function renderProperty(prop: CompositeTypeProperty): string {
   const multiplicity = renderMultiplicity(prop.multiplicity);
   const multiplicityPart = multiplicity ? `${multiplicity}` : '';
   const defaultPart = hasRenderableDefaultValue(prop.defaultValue) ? ` = ${renderSimpleValue(prop.defaultValue)}` : '';
-  return `${description}${kind}${simpleName(prop.name)}${multiplicityPart}: ${typeRefName(prop.type.qName)}${defaultPart}${renderTrailingTags(prop.tags)}`;
+  return `${description}${kind}${renderName(prop.name)}${multiplicityPart}: ${typeRefName(prop.type.qName)}${defaultPart}${renderTrailingTags(prop.tags)}`;
 }
 
 function renderPropertyKind(kind: CompositeTypeProperty['kind']): string {
@@ -215,11 +216,11 @@ function renderMultiplicity(multiplicity: Multiplicity): string {
 
 function renderTag(tag: Tag): string {
   if (tag.value === true) {
-    return `+${tag.name}`;
+    return `+${renderTagName(tag.name)}`;
   } else if (tag.value === false) {
-    return `-${tag.name}`;
+    return `-${renderTagName(tag.name)}`;
   }
-  return `$${tag.name}=${renderSimpleValue(tag.value ?? '')}`;
+  return `$${renderTagName(tag.name)}=${renderSimpleValue(tag.value ?? '')}`;
 }
 
 function renderTrailingTags(tags: Tag[]): string {
@@ -267,13 +268,17 @@ function pushIndented(target: string[], value: string, indent: string): void {
 }
 
 function qName(name: QName): string {
-  return name.join('.');
+  return name.map(formatName).join('.');
 }
 
-function simpleName(name: QName): string {
-  return name[name.length - 1] ?? 'X';
+function renderName(name: QName): string {
+  return formatName(name[name.length - 1] ?? 'X');
+}
+
+function renderTagName(name: string): string {
+  return name.split('.').map(formatName).join('.');
 }
 
 function typeRefName(name: QName): string {
-  return simpleName(name);
+  return renderName(name);
 }

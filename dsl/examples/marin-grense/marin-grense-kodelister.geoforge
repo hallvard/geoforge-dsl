@@ -10,11 +10,11 @@ codelist MarinGrenseType {
   "MGtype ikke angitt"
   Uspesifisert = 0
   "MG bedømt ut fra høyde på glasifluvial avsetning"
-  "Glasifluvial avsetning" = 1
+  'Glasifluvial avsetning' = 1
   "MG bedømt ut fra høyde på strandavsetning"
   Strandavsetning = 2
   "MG bedømt ut fra høyde på spor etter marin abrasjon"
-  "Marin abrasjon" = 3
+  'Marin abrasjon' = 3
   "MG bedømt ved analyser i isolasjonsbasseng"
   Isolasjonsbasseng = 4
   "MG bedømt på annen måte"
@@ -23,24 +23,24 @@ codelist MarinGrenseType {
 
 "høyeste havnivå etter siste istid"
 codelist MarinGrenseRegistreringstype {
-  "Teoretisk marin grense (m.o.h.)" = 600
+  'Teoretisk marin grense (m.o.h.)' = 600
   "MG, angir det høyeste havnivået under/etter isavsmeltningen. På steder hvor den lar seg bestemme nøyaktig, blir høyden oppgitt i m.o.h."
-  "Observert marin grense (m.o.h.)" = 601
+  'Observert marin grense (m.o.h.)' = 601
 }
 
 "andre kvartærgeologiske tema"
 codelist AnnetKvartærgeologiTema {
-  "Areal over marin grense" = 1
-  "Areal under marin grense" = 2
+  'Areal over marin grense' = 1
+  'Areal under marin grense' = 2
   "Areal under marin grense med lite eller ingen marin påvirkning etter istiden."
-  "Areal med lite eller ingen marin påvirkning etter istiden" = 3
-  "Isskille før hovedavsmeltingen" = 11
+  'Areal med lite eller ingen marin påvirkning etter istiden' = 3
+  'Isskille før hovedavsmeltingen' = 11
   Hovedvannskillet = 21
   Infiltrasjonsflate = 30
 }
 
 "hvor sikkert et geologisk objekt er påvist i terrenget, eller hvilken metode som ligger til grunn for å påvisningen/registreringen"
 codelist Påvisningstype {
-  "Konstruert avgrensning" = 3
-  "Tolket avgrensning/registrering" = 7
+  'Konstruert avgrensning' = 3
+  'Tolket avgrensning/registrering' = 7
 }

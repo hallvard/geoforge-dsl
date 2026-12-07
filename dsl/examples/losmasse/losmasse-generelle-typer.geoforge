@@ -25,135 +25,135 @@ datatype Posisjonskvalitet {
 "metode som ligger til grunn for registrering av posisjon. Listen er den fra SOSI, hentet fra NADAG-modellen, med navnene skrevet slik tjenesten gir dem."
 codelist Målemetode {
   "Innmålt med satellittbaserte systemer for navigasjon og posisjonering med global dekning (f.eks GPS, GLONASS, GALILEO): Fasemåling andre metoder."
-  "GNSS: Fasemåling, andre metoder" = GNSSFasemålingAndreMetoder
+  'GNSS: Fasemåling, andre metoder' = GNSSFasemålingAndreMetoder
   "Innmålt med satellittbaserte systemer for navigasjon og posisjonering med global dekning (f.eks GPS, GLONASS, GALILEO). Fasemåling float-løsning"
-  "GNSS: Fasemåling , float-løsning" = GNSSFasemålingFloat-løsning
+  'GNSS: Fasemåling , float-løsning' = GNSSFasemålingFloat-løsning
   "Innmålt med satellittbaserte systemer for navigasjon og posisjonering med global dekning (f.eks GPS, GLONASS, GALILEO).: Fasemåling RTK (realtids kinematisk måling)"
-  "GNSS: Fasemåling RTK" = GNSSFasemålingRTK
+  'GNSS: Fasemåling RTK' = GNSSFasemålingRTK
   "Innmålt med satellittbaserte systemer for navigasjon og posisjonering med global dekning (f.eks GPS, GLONASS, GALILEO): Fasemåling statisk måling."
-  "GNSS: Fasemåling, statisk måling" = GNSSFasemålingStatiskMåling
+  'GNSS: Fasemåling, statisk måling' = GNSSFasemålingStatiskMåling
   "Innmålt med satellittbaserte systemer for navigasjon og posisjonering med global dekning (f.eks GPS, GLONASS, GALILEO): Kodemåling, enkle målinger."
-  "GNSS: Kodemåling, enkle målinger" = GNSSKodemålingEnkleMålinger
+  'GNSS: Kodemåling, enkle målinger' = GNSSKodemålingEnkleMålinger
   "Innmålt med satellittbaserte systemer for navigasjon og posisjonering med global dekning (f.eks GPS, GLONASS, GALILEO): Kodemåling, relative målinger."
-  "GNSS: Kodemåling, relative målinger" = GNSSKodemålingRelativeMålinger
+  'GNSS: Kodemåling, relative målinger' = GNSSKodemålingRelativeMålinger
   "Punkt beregnet ved aerotriangulering"
-  "Aerotriangulert" = aerotriangulert
+  'Aerotriangulert' = aerotriangulert
   "Beregnet, uspesifisert hvordan"
-  "Beregnet" = beregnet
+  'Beregnet' = beregnet
   "Målt med laserskanner plassert i kjøretøy"
-  "Bilbåren laser" = bilbårenLaser
+  'Bilbåren laser' = bilbårenLaser
   "Geometri overført fra flybilde ved hjelp av manuell registrering på et digitaliseringsbord. Bildemedium er film"
-  "Digitaliseringbord: Flybilde, film" = digitaliseringbordFlybildeFilm
+  'Digitaliseringbord: Flybilde, film' = digitaliseringbordFlybildeFilm
   "Geometri overført fra flybilde ved hjelp av manuell registrering på et digitaliseringsbord. Bildemedium er fotokopi"
-  "Digitaliseringbord: Flybilde, fotokopi" = digitaliseringbordFlybildeFotokopi
+  'Digitaliseringbord: Flybilde, fotokopi' = digitaliseringbordFlybildeFotokopi
   "Geometri overført fra ortofoto eller flybilde ved hjelp av manuell registrering på et digitaliseringsbord, uspesifisert bildemedium"
-  "Digitaliseringbord: Ortofoto eller flybilde" = digitaliseringbordOrtofotoEllerFlybilde
+  'Digitaliseringbord: Ortofoto eller flybilde' = digitaliseringbordOrtofotoEllerFlybilde
   "Geometri overført fra ortofoto ved hjelp av manuell registrering på et digitaliseringsbord. Bildemedium er film"
-  "Digitaliseringbord: Ortofoto, film" = digitaliseringbordOrtofotoFilm
+  'Digitaliseringbord: Ortofoto, film' = digitaliseringbordOrtofotoFilm
   "Geometri overført fra ortofoto ved hjelp av manuell registrering på et digitaliseringsbord. Bildemedium er fotokopi"
-  "Digitaliseringbord: Ortofoto, fotokopi" = digitaliseringbordOrtofotoFotokopi
+  'Digitaliseringbord: Ortofoto, fotokopi' = digitaliseringbordOrtofotoFotokopi
   "Geometri overført fra kart ved hjelp av manuell registrering på et digitaliseringsbord, medium uspesifisert"
-  "Digitaliseringsbord: Kart" = digitaliseringsbordKart
+  'Digitaliseringsbord: Kart' = digitaliseringsbordKart
   "Geometri overført fra kart ved hjelp av manuell registrering på et digitaliseringsbord. Kartmedium er blyantoriginal"
-  "Digitaliseringsbord: Kart, blyantoriginal" = digitaliseringsbordKartBlyantoriginal
+  'Digitaliseringsbord: Kart, blyantoriginal' = digitaliseringsbordKartBlyantoriginal
   "Geometri overført fra kart ved hjelp av manuell registrering på et digitaliseringsbord. Kartmedium er papirkopi"
-  "Digitaliseringsbord: Kart, papirkopi" = digitaliseringsbordKartPapirkopi
+  'Digitaliseringsbord: Kart, papirkopi' = digitaliseringsbordKartPapirkopi
   "Geometri overført fra kart ved hjelp av manuell registrering på et digitaliseringsbord. Kartmedium er rissefolie"
-  "Digitaliseringsbord: Kart, rissefoile" = digitaliseringsbordKartRissefoile
+  'Digitaliseringsbord: Kart, rissefoile' = digitaliseringsbordKartRissefoile
   "Geometri overført fra kart ved hjelp av manuell registrering på et digitaliseringsbord. Kartmedium er transparent folie av god kvalitet, samkopi"
-  "Digitaliseringsbord: Kart, transparent foile, god kvalitet" = digitaliseringsbordKartTransparentFoileGodKvalitet
+  'Digitaliseringsbord: Kart, transparent foile, god kvalitet' = digitaliseringsbordKartTransparentFoileGodKvalitet
   "Geometri overført fra kart ved hjelp av manuell registrering på et digitaliseringsbord. Kartmedium er transparent folie av mindre god kvalitet, samkopi"
-  "Digitaliseringsbord: Kart, transparent foile, mindre god kvalitet" = digitaliseringsbordKartTransparentFoileMindreGodKvalitet
-  "Digitalisert på skjerm fra andre digitale rasterdata" = digitalisertPåSkjermFraAndreDigitaleRasterdata
+  'Digitaliseringsbord: Kart, transparent foile, mindre god kvalitet' = digitaliseringsbordKartTransparentFoileMindreGodKvalitet
+  'Digitalisert på skjerm fra andre digitale rasterdata' = digitalisertPåSkjermFraAndreDigitaleRasterdata
   "Geometri overført fra ortofoto ved hjelp av manuell registrering på skjerm"
-  "Digitalisert på skjerm fra ortofoto" = digitalisertPåSkjermFraOrtofoto
+  'Digitalisert på skjerm fra ortofoto' = digitalisertPåSkjermFraOrtofoto
   "Geometri overført fra satellittbilde ved hjelp av manuell registrering på skjerm"
-  "Digitalisert på skjerm fra satellittbilde" = digitalisertPåSkjermFraSatellittbilde
+  'Digitalisert på skjerm fra satellittbilde' = digitalisertPåSkjermFraSatellittbilde
   "Geometri overført fra kart ved hjelp av manuell registrering på skjerm, medium skannet kart (raster), samkopi"
-  "Digitalisert på skjerm fra skannet kart" = digitalisertPåSkjermFraSkannetKart
-  "Digitalisert på skjerm fra tolkning av seismikk" = digitalisertPåSkjermFraTolkningAvSeismikk
+  'Digitalisert på skjerm fra skannet kart' = digitalisertPåSkjermFraSkannetKart
+  'Digitalisert på skjerm fra tolkning av seismikk' = digitalisertPåSkjermFraTolkningAvSeismikk
   "Punkt fastsatt ut fra et grunnlag (kart, bilde), f.eks ved partenes enighet ved en oppmålingsforretning"
-  "Fastsatt punkt" = fastsattPunkt
+  'Fastsatt punkt' = fastsattPunkt
   "Geometri fastsatt ved dom, lov, traktat eller kongelig resolusjon"
-  "Fastsatt ved dom eller kongelig resolusjon" = fastsattVedDomEllerKongeligResolusjon
+  'Fastsatt ved dom eller kongelig resolusjon' = fastsattVedDomEllerKongeligResolusjon
   "Målt med laserskanner fra fly"
-  "Flybåren laserscanner" = flybårenLaserscanner
+  'Flybåren laserscanner' = flybårenLaserscanner
   "Digitalisert ut fra frihåndstegning.  Frihåndstegning er basert på svært grovt grunnlag eller ikke noe grunnlag"
-  "Frihåndstegning" = frihåndstegning
+  'Frihåndstegning' = frihåndstegning
   "Digitalisert fra krokering på kart, dvs grovt skissert på kart"
-  "Frihåndstegning på kart" = frihåndstegningPåKart
+  'Frihåndstegning på kart' = frihåndstegningPåKart
   "Digitalisert ut fra frihåndstegning (direkte på skjerm). Frihåndstegning er basert på svært grovt grunnlag eller ikke noe grunnlag"
-  "Frihåndstegning på skjerm" = frihåndstegningPåSkjerm
+  'Frihåndstegning på skjerm' = frihåndstegningPåSkjerm
   "Genererte data: Sirkelgeometri, korridor eller annen geometri generert ut fra f.eks et punkt eller en linje (f.eks midtlinje veg)"
-  "Genererte data: Fra annen geometri" = genererteDataFraAnnenGeometri
+  'Genererte data: Fra annen geometri' = genererteDataFraAnnenGeometri
   "Genererte data: Generalisering"
-  "Genererte data: Generalisering" = genererteDataGeneralisering
+  'Genererte data: Generalisering' = genererteDataGeneralisering
   "Genererte data, interpolasjonsmetode. Ikke nærmere spesifisert"
-  "Genererte data (interpolasjon)" = genererteDataInterpolasjon
+  'Genererte data (interpolasjon)' = genererteDataInterpolasjon
   "Genererte data, interpolasjonsmetode, fra terrengmodell"
-  "Genererte data (interpolasjon): Terrengmodell" = genererteDataInterpolasjonTerrengmodell
+  'Genererte data (interpolasjon): Terrengmodell' = genererteDataInterpolasjonTerrengmodell
   "Genererte data, interpolasjonsmetode, vektet middel"
-  "Genererte data (interpolasjon): Vektet middel" = genererteDataInterpolasjonVektetMiddel
+  'Genererte data (interpolasjon): Vektet middel' = genererteDataInterpolasjonVektetMiddel
   "Genererte data: Sammenknytningspunkt (f.eks mellom ulike kartlegginger), randpunkt (f.eks mellom ulike kilder til kart)"
-  "Genererte data: Sammenknytningspunkt, randpunkt" = genererteDataSammenknytningspunktRandpunkt
+  'Genererte data: Sammenknytningspunkt, randpunkt' = genererteDataSammenknytningspunktRandpunkt
   "Genererte data: Sentralpunkt"
-  "Genererte data: Sentralpunkt" = genererteDataSentralpunkt
+  'Genererte data: Sentralpunkt' = genererteDataSentralpunkt
   "Kombinasjon av GPS/Treghet"
-  "Kombinasjon av GNSS/Treghet" = kombinasjonAvGNSSTreghet
+  'Kombinasjon av GNSS/Treghet' = kombinasjonAvGNSSTreghet
   "Koordinater hentet fra GAB, forløperen til registerdelen av matrikkelen"
-  "Koordinater hentet fra GAB" = koordinaterHentetFraGAB
+  'Koordinater hentet fra GAB' = koordinaterHentetFraGAB
   "Koordinater hentet fra JREG, jordregisteret"
-  "Koordinater hentet fra JREG" = koordinaterHentetFraJREG
+  'Koordinater hentet fra JREG' = koordinaterHentetFraJREG
   "brukes for objekter som er stedfestet med lineær referanse, enten disse leveres med stedfesting kun som lineære referanser, eller med koordinatgeometri avledet fra lineære referanser"
-  "Lineær referanse" = lineærReferanse
+  'Lineær referanse' = lineærReferanse
   "Geometri overført fra kart maskinelt ved hjelp av skanner, uspesifisert kartmedium"
-  "Scannet fra kart" = scannetFraKart
+  'Scannet fra kart' = scannetFraKart
   "Geometri overført fra kart maskinelt ved hjelp av skanner. Kartmedium er blyantoriginal"
-  "Skannet fra kart: Blyantoriginal" = skannetFraKartBlyantoriginal
+  'Skannet fra kart: Blyantoriginal' = skannetFraKartBlyantoriginal
   "Geometri overført fra kart maskinelt ved hjelp av skanner. Kartmedium er papirkopi."
-  "Skannet fra kart: Papirkopi" = skannetFraKartPapirkopi
+  'Skannet fra kart: Papirkopi' = skannetFraKartPapirkopi
   "Geometri overført fra kart maskinelt ved hjelp av skanner. Kartmedium er rissefolie"
-  "Skannet fra kart: Rissefolie" = skannetFraKartRissefolie
+  'Skannet fra kart: Rissefolie' = skannetFraKartRissefolie
   "Geometri overført fra kart maskinelt ved hjelp av skanner. Kartmedium er transparent folie av  god kvalitet."
-  "Skannet fra kart: Transparent folie, god kvalitet" = skannetFraKartTransparentFolieGodKvalitet
+  'Skannet fra kart: Transparent folie, god kvalitet' = skannetFraKartTransparentFolieGodKvalitet
   "Geometri overført fra kart maskinelt ved hjelp av skanner. Kartmedium er transparent folie av mindre god kvalitet"
-  "Skannet fra kart: Transparent folie, mindre god kvalitet" = skannetFraKartTransparentFolieMindreGodKvalitet
+  'Skannet fra kart: Transparent folie, mindre god kvalitet' = skannetFraKartTransparentFolieMindreGodKvalitet
   "Spesielle metoder, uspesifisert"
-  "Spesielle metoder" = spesielleMetoder
+  'Spesielle metoder' = spesielleMetoder
   "Spesielle metoder: Målt med målehjul"
-  "Spesielle metoder: Målt med målehjul" = spesielleMetoderMåltMedMålehjul
+  'Spesielle metoder: Målt med målehjul' = spesielleMetoderMåltMedMålehjul
   "Spesielle metoder: Målt med stigningsmåler"
-  "Spesielle metoder: Målt med stigningsmåler" = spesielleMetoderMåltMedStigningsmåler
+  'Spesielle metoder: Målt med stigningsmåler' = spesielleMetoderMåltMedStigningsmåler
   "Spesielle metoder: Målt med stikkstang"
-  "Spesielle metoder: Målt med stikkstang" = spesielleMetoderMåltMedStikkstang
+  'Spesielle metoder: Målt med stikkstang' = spesielleMetoderMåltMedStikkstang
   "Spesielle metoder: Målt med waterstang"
-  "Spesielle metoder: Målt med waterstang" = spesielleMetoderMåltMedWaterstang
+  'Spesielle metoder: Målt med waterstang' = spesielleMetoderMåltMedWaterstang
   "Målt i stereoinstrument, uspesifisert instrument"
-  "Stereoinstrument" = stereoinstrument
+  'Stereoinstrument' = stereoinstrument
   "Målt i stereoinstrument, analytisk plotter"
-  "Stereoinstrument: Analytisk plotter" = stereoinstrumentAnalytiskPlotter
+  'Stereoinstrument: Analytisk plotter' = stereoinstrumentAnalytiskPlotter
   "Målt i stereoinstrument, autograf, analogt instrument"
-  "Stereoinstrument: Autograf" = stereoinstrumentAutograf
+  'Stereoinstrument: Autograf' = stereoinstrumentAutograf
   "Målt i stereoinstrument, digitalt instrument"
-  "Stereoinstrument: Digitalt" = stereoinstrumentDigitalt
+  'Stereoinstrument: Digitalt' = stereoinstrumentDigitalt
   "Tatt fra plan eller godkjent tiltak"
-  "Tatt fra plan" = tattFraPlan
+  'Tatt fra plan' = tattFraPlan
   "Målt i terrenget, ortogonalmetoden"
-  "Terrengmålt: Ortogonalmetoden" = terrengmåltOrtogonalmetoden
+  'Terrengmålt: Ortogonalmetoden' = terrengmåltOrtogonalmetoden
   "Målt i terrenget med teodolitt og elektronisk avstandsmåler"
-  "Terrengmålt: Teodolitt og el avstandsmåler" = terrengmåltTeodolittOgElAvstandsmåler
+  'Terrengmålt: Teodolitt og el avstandsmåler' = terrengmåltTeodolittOgElAvstandsmåler
   "Målt i terrenget med teodolitt og målebånd"
-  "Terrengmålt: Teodolitt og målebånd" = terrengmåltTeodolittOgMålebånd
+  'Terrengmålt: Teodolitt og målebånd' = terrengmåltTeodolittOgMålebånd
   "Målt i terrenget med totalstasjon"
-  "Terrengmålt: Totalstasjon" = terrengmåltTotalstasjon
+  'Terrengmålt: Totalstasjon' = terrengmåltTotalstasjon
   "Målt i terrenget , uspesifisert metode/måleinstrument"
-  "Terrengmålt: Uspesifisert måleinstrument" = terrengmåltUspesifisertMåleinstrument
+  'Terrengmålt: Uspesifisert måleinstrument' = terrengmåltUspesifisertMåleinstrument
   "Treghetsstedfesting"
-  "Treghetsstedfesting" = treghetsstedfesting
+  'Treghetsstedfesting' = treghetsstedfesting
   "Målemetode er ukjent"
-  "Ukjent målemetode" = ukjentMålemetode
+  'Ukjent målemetode' = ukjentMålemetode
   "Punkt beregnet på bakgrunn av måling mot andre punkter, slik som to avstander eller avstand og retning    -- Definition --   Point calculated on the basis of other items, such as two distances or distance + direction."
-  "Utmål" = utmål
+  'Utmål' = utmål
   "Vektorisering fra laserdata, brukes også der vektoriseringen støttes av ortofoto"
-  "Vektorisering av laserdata" = vektoriseringAvLaserdata
+  'Vektorisering av laserdata' = vektoriseringAvLaserdata
 }

@@ -26,141 +26,141 @@ datatype Posisjonskvalitet {
 "metode som ligger til grunn for registrering av posisjon\r\n\r\n\r\n-- Definition - - \r\nmethod on which registration of position is based"
 codelist Målemetode {
   "Målt i terrenget , uspesifisert metode/måleinstrument"
-  "Terrengmålt: Uspesifisert måleinstrument" = 10
+  'Terrengmålt: Uspesifisert måleinstrument' = 10
   "Målt i terrenget med totalstasjon"
-  "Terrengmålt: Totalstasjon" = 11
+  'Terrengmålt: Totalstasjon' = 11
   "Målt i terrenget med teodolitt og elektronisk avstandsmåler"
-  "Terrengmålt: Teodolitt og el avstandsmåler" = 12
+  'Terrengmålt: Teodolitt og el avstandsmåler' = 12
   "Målt i terrenget med teodolitt og målebånd"
-  "Terrengmålt: Teodolitt og målebånd" = 13
+  'Terrengmålt: Teodolitt og målebånd' = 13
   "Målt i terrenget, ortogonalmetoden"
-  "Terrengmålt: Ortogonalmetoden" = 14
+  'Terrengmålt: Ortogonalmetoden' = 14
   "Punkt beregnet på bakgrunn av måling mot andre punkter, slik som to avstander eller avstand og retning"
-  "Utmål" = 15
+  'Utmål' = 15
   "Tatt fra plan eller godkjent tiltak"
-  "Tatt fra plan" = 18
+  'Tatt fra plan' = 18
   "Annet"
-  "Annet" = 19
+  'Annet' = 19
   "Målt i stereoinstrument, uspesifisert instrument"
-  "Stereoinstrument" = 20
+  'Stereoinstrument' = 20
   "Punkt beregnet ved aerotriangulering"
-  "Aerotriangulert" = 21
+  'Aerotriangulert' = 21
   "Målt i stereoinstrument, analytisk plotter"
-  "Stereoinstrument: Analytisk plotter" = 22
+  'Stereoinstrument: Analytisk plotter' = 22
   "Målt i stereoinstrument, autograf, analogt instrument"
-  "Stereoinstrument: Autograf" = 23
+  'Stereoinstrument: Autograf' = 23
   "Målt i stereoinstrument, digitalt instrument"
-  "Stereoinstrument: Digitalt" = 24
+  'Stereoinstrument: Digitalt' = 24
   "Geometri overført fra kart maskinelt ved hjelp av skanner, uspesifisert kartmedium"
-  "Scannet fra kart" = 30
+  'Scannet fra kart' = 30
   "Geometri overført fra kart maskinelt ved hjelp av skanner. Kartmedium er blyantoriginal"
-  "Skannet fra kart: Blyantoriginal" = 31
+  'Skannet fra kart: Blyantoriginal' = 31
   "Geometri overført fra kart maskinelt ved hjelp av skanner. Kartmedium er rissefolie"
-  "Skannet fra kart: Rissefolie" = 32
+  'Skannet fra kart: Rissefolie' = 32
   "Geometri overført fra kart maskinelt ved hjelp av skanner. Kartmedium er transparent folie av  god kvalitet."
-  "Skannet fra kart: Transparent folie, god kvalitet" = 33
+  'Skannet fra kart: Transparent folie, god kvalitet' = 33
   "Geometri overført fra kart maskinelt ved hjelp av skanner. Kartmedium er transparent folie av mindre god kvalitet"
-  "Skannet fra kart: Transparent folie, mindre god kvalitet" = 34
+  'Skannet fra kart: Transparent folie, mindre god kvalitet' = 34
   "Geometri overført fra kart maskinelt ved hjelp av skanner. Kartmedium er papirkopi."
-  "Skannet fra kart: Papirkopi" = 35
+  'Skannet fra kart: Papirkopi' = 35
   "Målt med laserskanner fra fly"
-  "Flybåren laserscanner" = 36
+  'Flybåren laserscanner' = 36
   "Målt med laserskanner plassert i kjøretøy"
-  "Bilbåren laser" = 37
+  'Bilbåren laser' = 37
   "brukes for objekter som er stedfestet med lineær referanse, enten disse leveres med stedfesting kun som lineære referanser, eller med koordinatgeometri avledet fra lineære referanser"
-  "Lineær referanse" = 38
+  'Lineær referanse' = 38
   "Geometri overført fra ortofoto eller flybilde ved hjelp av manuell registrering på et digitaliseringsbord, uspesifisert bildemedium"
-  "Digitaliseringbord: Ortofoto eller flybilde" = 40
+  'Digitaliseringbord: Ortofoto eller flybilde' = 40
   "Geometri overført fra ortofoto ved hjelp av manuell registrering på et digitaliseringsbord. Bildemedium er film"
-  "Digitaliseringbord: Ortofoto, film" = 41
+  'Digitaliseringbord: Ortofoto, film' = 41
   "Geometri overført fra ortofoto ved hjelp av manuell registrering på et digitaliseringsbord. Bildemedium er fotokopi"
-  "Digitaliseringbord: Ortofoto, fotokopi" = 42
+  'Digitaliseringbord: Ortofoto, fotokopi' = 42
   "Geometri overført fra flybilde ved hjelp av manuell registrering på et digitaliseringsbord. Bildemedium er film"
-  "Digitaliseringbord: Flybilde, film" = 43
+  'Digitaliseringbord: Flybilde, film' = 43
   "Geometri overført fra flybilde ved hjelp av manuell registrering på et digitaliseringsbord. Bildemedium er fotokopi"
-  "Digitaliseringbord: Flybilde, fotokopi" = 44
+  'Digitaliseringbord: Flybilde, fotokopi' = 44
   "Geometri overført fra ortofoto ved hjelp av manuell registrering på skjerm"
-  "Digitalisert på skjerm fra ortofoto" = 45
+  'Digitalisert på skjerm fra ortofoto' = 45
   "Geometri overført fra satellittbilde ved hjelp av manuell registrering på skjerm"
-  "Digitalisert på skjerm fra satellittbilde" = 46
-  "Digitalisert på skjerm fra andre digitale rasterdata" = 47
-  "Digitalisert på skjerm fra tolkning av seismikk" = 48
+  'Digitalisert på skjerm fra satellittbilde' = 46
+  'Digitalisert på skjerm fra andre digitale rasterdata' = 47
+  'Digitalisert på skjerm fra tolkning av seismikk' = 48
   "Vektorisering fra laserdata, brukes også der vektoriseringen støttes av ortofoto"
-  "Vektorisering av laserdata" = 49
+  'Vektorisering av laserdata' = 49
   "Geometri overført fra kart ved hjelp av manuell registrering på et digitaliseringsbord, medium uspesifisert"
-  "Digitaliseringsbord: Kart" = 50
+  'Digitaliseringsbord: Kart' = 50
   "Geometri overført fra kart ved hjelp av manuell registrering på et digitaliseringsbord. Kartmedium er blyantoriginal"
-  "Digitaliseringsbord: Kart, blyantoriginal" = 51
+  'Digitaliseringsbord: Kart, blyantoriginal' = 51
   "Geometri overført fra kart ved hjelp av manuell registrering på et digitaliseringsbord. Kartmedium er rissefolie"
-  "Digitaliseringsbord: Kart, rissefoile" = 52
+  'Digitaliseringsbord: Kart, rissefoile' = 52
   "Geometri overført fra kart ved hjelp av manuell registrering på et digitaliseringsbord. Kartmedium er transparent folie av god kvalitet, samkopi"
-  "Digitaliseringsbord: Kart, transparent foile, god kvalitet" = 53
+  'Digitaliseringsbord: Kart, transparent foile, god kvalitet' = 53
   "Geometri overført fra kart ved hjelp av manuell registrering på et digitaliseringsbord. Kartmedium er transparent folie av mindre god kvalitet, samkopi"
-  "Digitaliseringsbord: Kart, transparent foile, mindre god kvalitet" = 54
+  'Digitaliseringsbord: Kart, transparent foile, mindre god kvalitet' = 54
   "Geometri overført fra kart ved hjelp av manuell registrering på et digitaliseringsbord. Kartmedium er papirkopi"
-  "Digitaliseringsbord: Kart, papirkopi" = 55
+  'Digitaliseringsbord: Kart, papirkopi' = 55
   "Geometri overført fra kart ved hjelp av manuell registrering på skjerm, medium skannet kart (raster), samkopi"
-  "Digitalisert på skjerm fra skannet kart" = 56
+  'Digitalisert på skjerm fra skannet kart' = 56
   "Genererte data, interpolasjonsmetode. Ikke nærmere spesifisert"
-  "Genererte data (interpolasjon)" = 60
+  'Genererte data (interpolasjon)' = 60
   "Genererte data, interpolasjonsmetode, fra terrengmodell"
-  "Genererte data (interpolasjon): Terrengmodell" = 61
+  'Genererte data (interpolasjon): Terrengmodell' = 61
   "Genererte data, interpolasjonsmetode, vektet middel"
-  "Genererte data (interpolasjon): Vektet middel" = 62
+  'Genererte data (interpolasjon): Vektet middel' = 62
   "Genererte data: Sirkelgeometri, korridor eller annen geometri generert ut fra f.eks et punkt eller en linje (f.eks midtlinje veg)"
-  "Genererte data: Fra annen geometri" = 63
+  'Genererte data: Fra annen geometri' = 63
   "Genererte data: Generalisering"
-  "Genererte data: Generalisering" = 64
+  'Genererte data: Generalisering' = 64
   "Genererte data: Sentralpunkt"
-  "Genererte data: Sentralpunkt" = 65
+  'Genererte data: Sentralpunkt' = 65
   "Genererte data: Sammenknytningspunkt (f.eks mellom ulike kartlegginger), randpunkt (f.eks mellom ulike kilder til kart)"
-  "Genererte data: Sammenknytningspunkt, randpunkt" = 66
+  'Genererte data: Sammenknytningspunkt, randpunkt' = 66
   "Koordinater hentet fra GAB, forløperen til registerdelen av matrikkelen"
-  "Koordinater hentet fra GAB" = 67
+  'Koordinater hentet fra GAB' = 67
   "Koordinater hentet fra JREG, jordregisteret"
-  "Koordinater hentet fra JREG" = 68
+  'Koordinater hentet fra JREG' = 68
   "Beregnet, uspesifisert hvordan"
-  "Beregnet" = 69
+  'Beregnet' = 69
   "Spesielle metoder, uspesifisert"
-  "Spesielle metoder" = 70
+  'Spesielle metoder' = 70
   "Spesielle metoder: Målt med stikkstang"
-  "Spesielle metoder: Målt med stikkstang" = 71
+  'Spesielle metoder: Målt med stikkstang' = 71
   "Spesielle metoder: Målt med waterstang"
-  "Spesielle metoder: Målt med waterstang" = 72
+  'Spesielle metoder: Målt med waterstang' = 72
   "Spesielle metoder: Målt med målehjul"
-  "Spesielle metoder: Målt med målehjul" = 73
+  'Spesielle metoder: Målt med målehjul' = 73
   "Spesielle metoder: Målt med stigningsmåler"
-  "Spesielle metoder: Målt med stigningsmåler" = 74
+  'Spesielle metoder: Målt med stigningsmåler' = 74
   "Fastsatt ved lov, forskrift eller annen bestemmelse"
-  "Fastsatt" = 76
+  'Fastsatt' = 76
   "Punkt fastsatt ut fra et grunnlag (kart, bilde), f.eks ved partenes enighet ved en oppmålingsforretning"
-  "Fastsatt punkt" = 77
+  'Fastsatt punkt' = 77
   "Geometri fastsatt ved dom, lov, traktat eller kongelig resolusjon"
-  "Fastsatt ved dom eller kongelig resolusjon" = 78
+  'Fastsatt ved dom eller kongelig resolusjon' = 78
   "Annet (spesifiseres i filhode)"
-  "Annet - spesifiseres i filhode" = 79
+  'Annet - spesifiseres i filhode' = 79
   "Digitalisert ut fra frihåndstegning.  Frihåndstegning er basert på svært grovt grunnlag eller ikke noe grunnlag"
-  "Frihåndstegning" = 80
+  'Frihåndstegning' = 80
   "Digitalisert fra krokering på kart, dvs grovt skissert på kart"
-  "Frihåndstegning på kart" = 81
+  'Frihåndstegning på kart' = 81
   "Digitalisert ut fra frihåndstegning (direkte på skjerm). Frihåndstegning er basert på svært grovt grunnlag eller ikke noe grunnlag"
-  "Frihåndstegning på skjerm" = 82
+  'Frihåndstegning på skjerm' = 82
   "Treghetsstedfesting"
-  "Treghetsstedfesting" = 90
+  'Treghetsstedfesting' = 90
   "Innmålt med satellittbaserte systemer for navigasjon og posisjonering med global dekning (f.eks GPS, GLONASS, GALILEO): Kodemåling, relative målinger."
-  "GNSS: Kodemåling, relative målinger" = 91
+  'GNSS: Kodemåling, relative målinger' = 91
   "Innmålt med satellittbaserte systemer for navigasjon og posisjonering med global dekning (f.eks GPS, GLONASS, GALILEO): Kodemåling, enkle målinger."
-  "GNSS: Kodemåling, enkle målinger" = 92
+  'GNSS: Kodemåling, enkle målinger' = 92
   "Innmålt med satellittbaserte systemer for navigasjon og posisjonering med global dekning (f.eks GPS, GLONASS, GALILEO): Fasemåling statisk måling."
-  "GNSS: Fasemåling, statisk måling" = 93
+  'GNSS: Fasemåling, statisk måling' = 93
   "Innmålt med satellittbaserte systemer for navigasjon og posisjonering med global dekning (f.eks GPS, GLONASS, GALILEO): Fasemåling andre metoder."
-  "GNSS: Fasemåling, andre metoder" = 94
+  'GNSS: Fasemåling, andre metoder' = 94
   "Kombinasjon av GPS/Treghet"
-  "Kombinasjon av GNSS/Treghet" = 95
+  'Kombinasjon av GNSS/Treghet' = 95
   "Innmålt med satellittbaserte systemer for navigasjon og posisjonering med global dekning (f.eks GPS, GLONASS, GALILEO).: Fasemåling RTK (realtids kinematisk måling)"
-  "GNSS: Fasemåling RTK" = 96
+  'GNSS: Fasemåling RTK' = 96
   "Innmålt med satellittbaserte systemer for navigasjon og posisjonering med global dekning (f.eks GPS, GLONASS, GALILEO). Fasemåling float-løsning"
-  "GNSS: Fasemåling , float-løsning" = 97
+  'GNSS: Fasemåling , float-løsning' = 97
   "Målemetode er ukjent"
-  "Ukjent målemetode" = 99
+  'Ukjent målemetode' = 99
 }

@@ -22,18 +22,18 @@ codelist KollektorVæske {
 
 "hvor omfattende bruken er (til enkelthusholdning, gårdsbruk osv.). Brukes for både brønner og oppkomme."
 codelist BrukOmfang {
-  "Annen industri" = "Annen industri"
+  'Annen industri'
   Enkelthusholdning
   Forskning
   Gårdsbruk
-  "Hytte/fritidsbolig" = "Hytte/fritidsbolig"
-  "Miljøundersøkelser/overvåkning" = "Miljøundersøkelser/overvåkning"
+  'Hytte/fritidsbolig'
+  'Miljøundersøkelser/overvåkning'
   Næringsmiddelproduksjon
-  "Større anlegg" = "Større anlegg"
+  'Større anlegg'
   Turistnæring
   Ukjent
-  "Undersøkelse for energibrønn/anlegg" = "Undersøkelse for energibrønn/anlegg"
-  "Undersøkelse for vannforsyning" = "Undersøkelse for vannforsyning"
+  'Undersøkelse for energibrønn/anlegg'
+  'Undersøkelse for vannforsyning'
   Vannforsyning
   Vanningsanlegg
   Vannverk
@@ -54,7 +54,7 @@ codelist ForingsrørMateriale {
   PE
   PVC
   Plast
-  "Rustfritt stål" = "Rustfritt stål"
+  'Rustfritt stål'
   Stål
   // only in the data, not in the product specification
   PEH
@@ -82,7 +82,7 @@ codelist OppkommeBruk {
   // only in the data, not in the product specification
   Energi
   // only in the data, with a trailing space: an error there
-  "Undersøkelse " = "Undersøkelse "
+  'Undersøkelse '
 }
 
 "beskriver om oppkomme er naturlig uten inngrep, eller lagt i rør/kum"
@@ -94,7 +94,7 @@ codelist OppkommeUtforming {
 
 "beskriver hvordan oppkommet evnt er besyttet (drenering, gjerde, overbygg)"
 codelist OppkommeBeskyttelse {
-  "Drensledning/-grøft" = "Drensledning/-grøft"
+  'Drensledning/-grøft'
   Gjerde
   Overbygg
 }

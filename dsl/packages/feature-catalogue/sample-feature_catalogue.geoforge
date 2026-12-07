@@ -12,19 +12,19 @@ codelist Målemetode
 {
 }
 
-'nummerering av kommuner i henhold til SSB sin offisielle liste
+"nummerering av kommuner i henhold til SSB sin offisielle liste
 Merknad: Inneholder fremtidige, gyldige og utgåtte kommunenummer. Det presiseres at kommune alltid skal ha 4 sifre, dvs. eventuelt med ledende null. Kommune benyttes for kopling mot en rekke andre registre som også benytter 4 sifre.
 
-URI til ekstern kodeliste: https://register.geonorge.no/sosi-kodelister/kommunenummer?page=2'
+URI til ekstern kodeliste: https://register.geonorge.no/sosi-kodelister/kommunenummer?page=2"
 codelist Kommunenummer
   import "https://register.geonorge.no/sosi-kodelister/inndelinger/inndelingsbase/kommunenummer"
   as-dictionary
    {
 }
 
-'nummerering av fylker
+"nummerering av fylker
 Merknad: Inneholder fremtidige, gyldige og utgåtte nummer. Fylket skal alltid ha 2 sifre, dvs. eventuelt med ledende null.
-URI til ekstern kodeliste: https://register.geonorge.no/sosi-kodelister/inndelinger/inndelingsbase/fylkesnummer'
+URI til ekstern kodeliste: https://register.geonorge.no/sosi-kodelister/inndelinger/inndelingsbase/fylkesnummer"
   codelist Fylkesnummer
   import "https://register.geonorge.no/sosi-kodelister/inndelinger/inndelingsbase/fylkesnummer?"
   as-dictionary

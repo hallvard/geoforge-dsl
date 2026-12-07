@@ -45,6 +45,10 @@ export class geoforgeValidator {
         const seen = new Set<string>();
         for (const type of ns.types) {
             const name = typeName(type);
+            // references are dotted names, so a dot cannot be part of one
+            if (name.includes('.')) {
+                accept('error', `The name of a type cannot have a dot: ${name}`, { node: type });
+            }
             if (seen.has(name)) {
                 accept('error', `The type ${name} is already in this namespace: use \`as\` to give it another name.`, { node: type });
             }
@@ -56,6 +60,9 @@ export class geoforgeValidator {
         const seen = new Set<string>();
         for (const prop of type.properties) {
             const name = propertyName(prop);
+            if (name.includes('.')) {
+                accept('error', `The name of a property cannot have a dot: ${name}`, { node: prop });
+            }
             if (seen.has(name)) {
                 accept('error', `The property ${name} is already in ${type.name}: use \`as\` to give it another name.`, { node: prop });
             }

@@ -1760,7 +1760,7 @@ codelist RpArealformål {
   Oppvekstområde_for_yngel = "Oppvekstområde for yngel"
   Akvakultur = "Akvakultur"
   Akvakulturanlegg_i_sjø_og_vassdrag = "Akvakulturanlegg i sjø og vassdrag"
-  '19. desember 2011: Tidligere navn "Akvakulturanlegg i sjø og vassdrag med tilhørende landanlegg" erstattet for å være i samsvar med pbl. § 11-7 andre ledd nr. 6, jf. Ag9-vedtak 4. november 2011'
+  "19. desember 2011: Tidligere navn \"Akvakulturanlegg i sjø og vassdrag med tilhørende landanlegg\" erstattet for å være i samsvar med pbl. § 11-7 andre ledd nr. 6, jf. Ag9-vedtak 4. november 2011"
   Akvakulturanlegg_i_sjø_og_vassdrag_med_tilhørende_strandsone = "Akvakulturanlegg i sjø og vassdrag med tilhørende strandsone"
   Fangstbasert_levendelagring = "Fangstbasert levendelagring"
   Drikkevann = "Drikkevann"
@@ -1802,7 +1802,7 @@ codelist RpArealformål {
   Landbruks___natur__og_friluftsformål_samt_reindrift__LNFR___utgått_ = "Landbruks-, natur- og friluftsformål samt reindrift (LNFR) (utgått)"
   "Ikke tillatt brukt på planer vedtatt iht. SOSI 4.5"
   Bruk_og_vern_av_sjø_og_vassdrag_med_tilhørende_strandsone___generalisert__utgått_ = "Bruk og vern av sjø og vassdrag med tilhørende strandsone - generalisert (utgått)"
-  'Utgått. Ikke tillatt brukt i nye planer vedtatt etter SOSI Plan 4.5. "Farled" / 6200 benyttes i stedet.'
+  "Utgått. Ikke tillatt brukt i nye planer vedtatt etter SOSI Plan 4.5. \"Farled\" / 6200 benyttes i stedet."
   Skipsled__utgått_ = "Skipsled (utgått)"
   "NB! Utgått pr 1. januar 2011, erstattet av kodeverdi 1587."
   Småbåtanlegg_i_sjø_og_vassdrag__utgått_ = "Småbåtanlegg i sjø og vassdrag (utgått)"
@@ -2072,13 +2072,13 @@ datatype Identifikasjon {
 NOTE: Det er data leverendørens ansvar å sørge for at denne lokale identifikatoren er unik innenfor navnerommet."
   lokalId: CharacterString
   
-  'navnerom som unikt identifiserer datakilden til objektet, starter med to bokstavs kode jfr ISO 3166. Benytter understreking  ("_") dersom data produsenten ikke er assosiert med bare et land.
-NOTE 1 : Verdien for nanverom vil eies av den dataprodusent som har ansvar for de unike identifikatorene og vil registreres i "INSPIRE external  Object Identifier Namespaces Register"
-Eksempel: NO for Norge.'
+  "navnerom som unikt identifiserer datakilden til objektet, starter med to bokstavs kode jfr ISO 3166. Benytter understreking  (\"_\") dersom data produsenten ikke er assosiert med bare et land.
+NOTE 1 : Verdien for nanverom vil eies av den dataprodusent som har ansvar for de unike identifikatorene og vil registreres i \"INSPIRE external  Object Identifier Namespaces Register\"
+Eksempel: NO for Norge."
   navnerom: CharacterString
 
-  'identifikasjon av en spesiell versjon av et geografisk objekt (instans), maksimum lengde på 25 karakterers. Dersom spesifikasjonen av et geografisk objekt med en identifikasjon inkludererer livsløpssyklusinformasjon, benyttes denne versjonId for å skille mellom ulike versjoner av samme objekt. versjonId er en unik  identifikasjon av versjonen.
-NOTE Maksimum lengde er valgt for å tillate tidsregistrering i henhold til  ISO 8601, slik som  "2007-02-12T12:12:12+05:30" som versjonId.'
+  "identifikasjon av en spesiell versjon av et geografisk objekt (instans), maksimum lengde på 25 karakterers. Dersom spesifikasjonen av et geografisk objekt med en identifikasjon inkludererer livsløpssyklusinformasjon, benyttes denne versjonId for å skille mellom ulike versjoner av samme objekt. versjonId er en unik  identifikasjon av versjonen.
+NOTE Maksimum lengde er valgt for å tillate tidsregistrering i henhold til  ISO 8601, slik som  \"2007-02-12T12:12:12+05:30\" som versjonId."
   versjonId?: CharacterString
 }
 
@@ -2386,7 +2386,7 @@ feature RpArealformålOmråde extends Kobling_Delområde {
   "arealformål - formålet må angis nærmere (pbl. § 12-5)"
   arealformål: RpArealformål
   
-  'beskrivelse kan benyttes der loven gir anledning til detaljering, for eks, "andre anlegg", men der lov/forskrift ikke definerer detaljeringen i form av spesifikke arealformål'
+  "beskrivelse kan benyttes der loven gir anledning til detaljering, for eks, \"andre anlegg\", men der lov/forskrift ikke definerer detaljeringen i form av spesifikke arealformål"
   beskrivelse?: CharacterString
   
   "navn/betegnelse på formålsfelt innen regulerings- og bebyggelsesplan (pbl. 1985 § 25 første ledd/pbl. § 12-5 første ledd/pbl. § 12-7 nr. 4, samt TEK10 § 5-6 og kap. 8)"
@@ -2421,7 +2421,7 @@ feature RpStøySone extends Kobling_Delområde {
   "identifikasjon av hensynssone (pbl. § 11-8, jf. § 12-6)"
   hensynSonenavn: CharacterString
   
-  'beskrivelse kan benyttes der loven gir anledning til detaljering, f.eks. "andre anlegg", men der lov/forskrift ikke definerer detaljeringen i form av spesifikke arealformål'
+  "beskrivelse kan benyttes der loven gir anledning til detaljering, f.eks. \"andre anlegg\", men der lov/forskrift ikke definerer detaljeringen i form av spesifikke arealformål"
   beskrivelse?: CharacterString
   
   avgrensning+: RpStøyGrense
@@ -2437,7 +2437,7 @@ feature RpDetaljeringSone extends Kobling_Delområde {
   "identifikasjon av hensynssone (pbl. § 11-8, jf. § 12-6)"
   hensynSonenavn: CharacterString
   
-  'beskrivelse kan benyttes der loven gir anledning til detaljering, for eks, "andre anlegg", men der lov/forskrift ikke definerer detaljeringen i form av spesifikke arealformål'
+  "beskrivelse kan benyttes der loven gir anledning til detaljering, for eks, \"andre anlegg\", men der lov/forskrift ikke definerer detaljeringen i form av spesifikke arealformål"
   beskrivelse?: CharacterString
   
   avgrensning+: RpDetaljeringGrense
@@ -2463,7 +2463,7 @@ feature RpInfrastrukturSone extends Kobling_Delområde {
   "identifikasjon av hensynssone (pbl. § 11-8, jf. § 12-6)"
   hensynSonenavn: CharacterString
   
-  'beskrivelse kan benyttes der loven gir anledning til detaljering, for eks, "andre anlegg", men der lov/forskrift ikke definerer detaljeringen i form av spesifikke arealformål'
+  "beskrivelse kan benyttes der loven gir anledning til detaljering, for eks, \"andre anlegg\", men der lov/forskrift ikke definerer detaljeringen i form av spesifikke arealformål"
   beskrivelse?: CharacterString
   
   avgrensning+: RpInfrastrukturGrense
@@ -2514,7 +2514,7 @@ feature RpBåndleggingSone extends Kobling_Delområde {
   "identifikasjon av hensynssone (pbl. § 11-8, jf. § 12-6)"
   hensynSonenavn: CharacterString
   
-  'beskrivelse kan benyttes der loven gir anledning til detaljering, for eks, "andre anlegg", men der lov/forskrift ikke definerer detaljeringen i form av spesifikke arealformål'
+  "beskrivelse kan benyttes der loven gir anledning til detaljering, for eks, \"andre anlegg\", men der lov/forskrift ikke definerer detaljeringen i form av spesifikke arealformål"
   beskrivelse?: CharacterString
   
   avgrensning+: RpBåndleggingGrense
@@ -2557,7 +2557,7 @@ feature RpSikringSone extends Kobling_Delområde {
   "identifikasjon av hensynssone (pbl. § 11-8, jf. § 12-6)"
   hensynSonenavn: CharacterString
   
-  'beskrivelse kan benyttes der loven gir anledning til detaljering, for eks, "andre anlegg", men der lov/forskrift ikke definerer detaljeringen i form av spesifikke arealformål'
+  "beskrivelse kan benyttes der loven gir anledning til detaljering, for eks, \"andre anlegg\", men der lov/forskrift ikke definerer detaljeringen i form av spesifikke arealformål"
   beskrivelse?: CharacterString
   
   avgrensning+: RpSikringGrense
@@ -2573,7 +2573,7 @@ feature RpAngittHensynSone extends Kobling_Delområde {
   "identifikasjon av hensynssone (pbl. § 11-8, jf. § 12-6)"
   hensynSonenavn: CharacterString
   
-  'beskrivelse kan benyttes der loven gir anledning til detaljering, for eks, "andre anlegg", men der lov/forskrift ikke definerer detaljeringen i form av spesifikke arealformål'
+  "beskrivelse kan benyttes der loven gir anledning til detaljering, for eks, \"andre anlegg\", men der lov/forskrift ikke definerer detaljeringen i form av spesifikke arealformål"
   beskrivelse?: CharacterString
   
   avgrensning+: RpAngittHensynGrense
@@ -2704,7 +2704,7 @@ feature RpGjennomføringSone extends Kobling_Delområde {
   "identifikasjon av hensynssone (pbl. § 11-8, jf. § 12-6)"
   hensynSonenavn: CharacterString
   
-  'beskrivelse kan benyttes der loven gir anledning til detaljering, for eks, "andre anlegg", men der lov/forskrift ikke definerer detaljeringen i form av spesifikke arealformål'
+  "beskrivelse kan benyttes der loven gir anledning til detaljering, for eks, \"andre anlegg\", men der lov/forskrift ikke definerer detaljeringen i form av spesifikke arealformål"
   beskrivelse?: CharacterString
   
   avgrensning+: RpGjennomføringGrense
