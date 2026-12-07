@@ -1,0 +1,29 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Service file (*.service.json)",
+  "description": "An API that is published from the use of one or more models, each in a schema of a database. Configuration only: the models do not change. Other members (title, crs, ...) are copied to the jdal configuration over those of the first model's jdal-options.json.",
+  "type": "object",
+  "properties": {
+    "$schema": {"type": "string"},
+    "parts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "model": {"type": "string", "description": "The compiled model (*.geoforge.json), relative to this file."},
+          "schema": {"type": "string", "description": "The database schema that this use of the model is read from."},
+          "include": {"type": "array", "items": {"type": "string"}, "description": "The types of the model that are used (root types), as in jdal-options.json."},
+          "exclude": {"type": "array", "items": {"type": "string"}},
+          "source": {"type": "object", "description": "A source as in the service of jdal-options.json. Default: the source of the model's jdal-options.json."}
+        },
+        "required": ["model"],
+        "additionalProperties": false
+      }
+    },
+    "flatten": {"type": "boolean", "description": "Members of objects as properties named a.b. Default: as the first model's options."},
+    "destinationFile": {"type": "string", "description": "The configuration file, relative to this file. Default: <name>.jdal.json next to this file."}
+  },
+  "required": ["parts"],
+  "additionalProperties": true
+}

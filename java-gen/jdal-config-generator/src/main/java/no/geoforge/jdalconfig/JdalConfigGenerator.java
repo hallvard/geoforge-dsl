@@ -85,9 +85,18 @@ public class JdalConfigGenerator extends AbstractGenerator<JdalConfigGenerator.C
         .sorted(Comparator.comparing(c -> c.table.name()))
         .map(c -> new ServiceModel.Collection(
             c.table.name(), c.title, c.description, c.kind, c.table.name(), c.geometry,
-            c.geometries > 1, List.copyOf(c.properties), List.copyOf(c.links)))
+            c.geometries > 1, List.copyOf(c.properties), List.copyOf(c.links), idColumn(c.table)))
         .toList();
     return new ServiceModel(collections, List.copyOf(pairTables), List.copyOf(notes));
+  }
+
+  /** The primary key if it is one text column: jdal makes that the id of a feature, but only if told. */
+  private static String idColumn(Table table) {
+    if (table.primaryKey().size() != 1) {
+      return null;
+    }
+    var key = table.primaryKey().getFirst();
+    return table.column(key).map(c -> c.type()).orElse(null) == ColumnType.TEXT ? key : null;
   }
 
   @Override

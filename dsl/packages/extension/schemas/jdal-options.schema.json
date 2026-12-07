@@ -77,6 +77,10 @@
       },
       "additionalProperties": false
     },
+    "flatten": {
+      "type": "boolean",
+      "description": "Give the members of an object as properties of their own, named a.b, instead of an embedded object. Default: false."
+    },
     "tagPrefix": {
       "type": "string",
       "description": "Whose tags to read, e.g. <prefix>.collection. Default: oapif."

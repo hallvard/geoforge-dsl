@@ -26,6 +26,8 @@ public record ServiceModel(List<Collection> collections, List<String> pairTables
    * @param title the name of the type in the model
    * @param geometryColumn the column of the geometry the collection is known by, or null
    * @param severalGeometries whether the table has other geometry columns
+   * @param idColumn the text column that is the table's primary key, which identifies the features; null
+   *     if there is none (an integer key is the fid of jdal)
    */
   public record Collection(
       String id,
@@ -36,7 +38,8 @@ public record ServiceModel(List<Collection> collections, List<String> pairTables
       String geometryColumn,
       boolean severalGeometries,
       List<Property> properties,
-      List<Link> links) {
+      List<Link> links,
+      String idColumn) {
   }
 
   /**

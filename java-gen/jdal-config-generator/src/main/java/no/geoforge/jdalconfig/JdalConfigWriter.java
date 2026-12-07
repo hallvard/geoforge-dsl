@@ -25,43 +25,83 @@ public final class JdalConfigWriter {
   }
 
   /**
-   * @param added the columns of the tables that are not in the model, which the service leaves out
+   * @param added the columns of the tables that are not in the model (the mapping keeps only the model's columns, so these need no mention)
    * @return the configuration, as JSON text for people to read
    */
   public static String write(ServiceModel model, ObjectNode service, List<String> added) {
+    return write(model, service, added, false);
+  }
+
+  /** As above; with {@code flatten} the members of objects are properties named {@code a.b}. */
+  public static String write(
+      ServiceModel model, ObjectNode service, List<String> added, boolean flatten) {
     if (service == null || !(service.get("sources") instanceof ArrayNode sources) || sources.size() != 1) {
       throw new IllegalArgumentException(
           "The service in " + JdalGeneratorConfig.FILE_NAME + " needs exactly one source");
     }
+    return write(List.of(new Part(model, (ObjectNode) sources.get(0))), service, flatten);
+  }
+
+  /**
+   * One source of a service: the database that its collections are read from, and what the model
+   * says is in it.
+   *
+   * @param source where the database is and how to open it, without layers and mapping
+   */
+  public record Part(ServiceModel model, ObjectNode source) {
+  }
+
+  /**
+   * A service of one or more parts, each with a source of its own. The members of {@code service} are
+   * copied, except its sources and collections.
+   */
+  public static String write(List<Part> parts, ObjectNode service, boolean flatten) {
     var out = MAPPER.createObjectNode();
     service.fields().forEachRemaining(member -> {
-      if (member.getKey().equals("sources")) {
-        out.set("sources", MAPPER.createArrayNode().add(source(model, (ObjectNode) sources.get(0), added)));
-      } else if (!member.getKey().equals("collections")) {
+      if (!member.getKey().equals("sources") && !member.getKey().equals("collections")) {
         out.set(member.getKey(), member.getValue());
       }
     });
-    out.set("collections", MAPPER.valueToTree(collections(model)));
+    var sources = MAPPER.createArrayNode();
+    var collections = new LinkedHashMap<String, Object>();
+    for (var part : parts) {
+      sources.add(source(part.model(), part.source(), List.of(), flatten));
+      collections(part.model(), flatten).forEach((id, entry) -> {
+        if (collections.putIfAbsent(id, entry) != null) {
+          throw new IllegalArgumentException(
+              "The collection " + id + " is in more than one part of the service: exclude it from one");
+        }
+      });
+    }
+    out.set("sources", sources);
+    out.set("collections", MAPPER.valueToTree(collections));
     var text = new StringBuilder();
     pretty(out, 0, text);
     return text.append('\n').toString();
   }
 
-  private static ObjectNode source(ServiceModel model, ObjectNode template, List<String> added) {
+  private static ObjectNode source(
+      ServiceModel model, ObjectNode template, List<String> added, boolean flatten) {
     var source = MAPPER.createObjectNode();
     template.fields().forEachRemaining(member -> {
       if (!member.getKey().equals("layers") && !member.getKey().equals("mapping")) {
-        source.set(member.getKey(), member.getValue());
+        source.set(member.getKey(), member.getValue().deepCopy());
       }
     });
+    // The database's primary key is the identity of the model. jdal leaves an integer key out of the
+    // fields (it is the feature id); FID_AS_FIELD makes it a property as well, as in the model.
+    if (source.get("options") instanceof ObjectNode options && !options.has("FID_AS_FIELD")) {
+      options.put("FID_AS_FIELD", "YES");
+    }
     var layers = new ArrayList<>(model.collections().stream().map(Collection::table).toList());
     layers.addAll(model.pairTables());
     source.set("layers", MAPPER.valueToTree(layers));
-    source.set("mapping", MAPPER.valueToTree(mapping(model, added)));
+    source.set("mapping", MAPPER.valueToTree(mapping(model, added, flatten)));
     return source;
   }
 
-  private static Map<String, Object> mapping(ServiceModel model, List<String> added) {
+  private static Map<String, Object> mapping(
+      ServiceModel model, List<String> added, boolean flatten) {
     var datatypes = new LinkedHashMap<String, Object>();
     var layers = new LinkedHashMap<String, Object>();
     for (var collection : model.collections()) {
@@ -69,13 +109,20 @@ public final class JdalConfigWriter {
       if (collection.severalGeometries()) {
         layer.put("geometry", collection.geometryColumn());
       }
-      if (!added.isEmpty()) {
-        layer.put("drop", added);
+      if (collection.idColumn() != null) {
+        layer.put("id", collection.idColumn());
       }
+      // The model says what the service has: only its columns, so that others of the table (the
+      // key of an older layout, labels of codes) are not served.
+      layer.put("keep", kept(collection));
       var fields = new LinkedHashMap<String, Object>();
       var collect = new LinkedHashMap<String, Object>();
       for (var property : collection.properties()) {
-        if (property.isObject()) {
+        if (property.isObject() && flatten) {
+          var members = new LinkedHashMap<String, Object>();
+          sources(property, property.name() + ".", members);
+          members.forEach((name, column) -> fields.put((String) column, name));
+        } else if (property.isObject()) {
           declare(datatypes, property);
           var from = new LinkedHashMap<String, Object>();
           sources(property, "", from);
@@ -98,6 +145,28 @@ public final class JdalConfigWriter {
     }
     out.put("layers", layers);
     return out;
+  }
+
+  private static List<String> kept(ServiceModel.Collection collection) {
+    var columns = new java.util.LinkedHashSet<String>();
+    if (collection.idColumn() != null) {
+      columns.add(collection.idColumn());
+    }
+    collection.properties().forEach(p -> columnsOf(p, columns));
+    for (var link : collection.links()) {
+      if (link.kind() == ServiceModel.LinkKind.FIELD) {
+        columns.add(link.column());
+      }
+    }
+    return List.copyOf(columns);
+  }
+
+  private static void columnsOf(Property property, java.util.Set<String> out) {
+    if (property.isObject()) {
+      property.members().forEach(m -> columnsOf(m, out));
+    } else {
+      out.add(property.column());
+    }
   }
 
   /** The columns of an object's members, by the member's name; {@code a.b} for nested ones. */
@@ -129,7 +198,7 @@ public final class JdalConfigWriter {
     }
   }
 
-  private static Map<String, Object> collections(ServiceModel model) {
+  private static Map<String, Object> collections(ServiceModel model, boolean flatten) {
     var out = new LinkedHashMap<String, Object>();
     for (var collection : model.collections()) {
       var entry = new LinkedHashMap<String, Object>();
@@ -141,6 +210,9 @@ public final class JdalConfigWriter {
       for (var property : collection.properties()) {
         if (property.description() != null) {
           properties.put(property.name(), ordered("description", property.description()));
+        }
+        if (flatten && property.isObject()) {
+          describeMembers(properties, property, property.name() + ".");
         }
       }
       if (!properties.isEmpty()) {
@@ -156,6 +228,16 @@ public final class JdalConfigWriter {
       out.put(collection.id(), entry);
     }
     return out;
+  }
+
+  private static void describeMembers(Map<String, Object> out, Property object, String prefix) {
+    for (var member : object.members()) {
+      if (member.isObject()) {
+        describeMembers(out, member, prefix + member.name() + ".");
+      } else if (member.description() != null) {
+        out.put(prefix + member.name(), ordered("description", member.description()));
+      }
+    }
   }
 
   private static Map<String, Object> link(Link link) {

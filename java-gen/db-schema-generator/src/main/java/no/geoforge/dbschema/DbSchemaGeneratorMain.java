@@ -7,7 +7,8 @@ import java.nio.file.Path;
 
 /**
  * Command line entry point:
- * {@code DbSchemaGeneratorMain <model.json> [--workspace <dir>] [--output <file>]}. Writes the
+ * {@code DbSchemaGeneratorMain <model.json> [--workspace <dir>] [--schema <name>] [--output <file>]}.
+ * {@code --schema} is the schema of another use of the model than that of the options. Writes the
  * PostGIS DDL of the database that the model is mapped to, with the options of the
  * {@code db-options.json} files (see {@link DbSchemaGeneratorConfig}).
  */
@@ -17,8 +18,11 @@ public class DbSchemaGeneratorMain {
     Path modelFile = null;
     Path workspace = null;
     Path output = null;
+    String schemaName = null;
     for (int i = 0; i < args.length; i++) {
-      if ("--workspace".equals(args[i]) && i + 1 < args.length) {
+      if ("--schema".equals(args[i]) && i + 1 < args.length) {
+        schemaName = args[++i];
+      } else if ("--workspace".equals(args[i]) && i + 1 < args.length) {
         workspace = Path.of(args[++i]);
       } else if ("--output".equals(args[i]) && i + 1 < args.length) {
         output = Path.of(args[++i]);
@@ -30,11 +34,14 @@ public class DbSchemaGeneratorMain {
       }
     }
     if (modelFile == null) {
-      System.err.println("Usage: DbSchemaGeneratorMain <model.json> [--workspace <dir>] [--output <file>]");
+      System.err.println("Usage: DbSchemaGeneratorMain <model.json> [--workspace <dir>] [--schema <name>] [--output <file>]");
       System.exit(1);
     }
 
     var config = DbSchemaGeneratorConfig.load(modelFile, workspace);
+    if (schemaName != null) {
+      config = config.withSchema(schemaName);
+    }
     var schema = new DbSchemaGenerator(ModelIndex.read(modelFile), config).generate();
     if (output == null) {
       output = config.destinationFile() != null

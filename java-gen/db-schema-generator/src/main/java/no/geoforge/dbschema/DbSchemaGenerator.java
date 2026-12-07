@@ -30,7 +30,7 @@ import no.geoforge.dbschema.DbSchema.TableKind;
  *   <li>A concrete feature type is a table, with the inherited properties too. So is a datatype that a
  *       feature has many of, with a column referring to the feature.
  *   <li>Names are given by {@link DbNaming}. The tag {@code <prefix>.column} gives another column, or
- *       {@code false} for none.
+ *       {@code false} for none; {@code <prefix>.table} on a type gives another table.
  *   <li>The primary key is the identity property (of its datatype, if it has one); a table without
  *       one has an integer key of its own.
  *   <li>A property of a datatype is its members, in columns without prefix.
@@ -102,7 +102,8 @@ public class DbSchemaGenerator extends AbstractGenerator<DbSchemaGenerator.Table
   }
 
   private TableBuilder table(CompositeType<?> type, TableKind kind) {
-    var name = config.naming().toName(type.simpleName());
+    var tagged = Tags.text(model.tags(type), config.tableTag());
+    var name = tagged.isPresent() ? tagged.get() : config.naming().toName(type.simpleName());
     var table = new TableBuilder(name, kind, type);
     var other = tables.putIfAbsent(name, table);
     if (other != null) {

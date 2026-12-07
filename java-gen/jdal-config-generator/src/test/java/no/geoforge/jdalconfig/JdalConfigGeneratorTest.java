@@ -196,6 +196,65 @@ class JdalConfigGeneratorTest {
   }
 
   @Test
+  void membersOfObjectsCanBePropertiesOfTheirOwn() throws Exception {
+    var service = (ObjectNode) MAPPER.readTree("""
+        {"title": "Mini", "sources": [{"location": "PG:dbname=mini"}]}""");
+    var config = MAPPER.readTree(JdalConfigWriter.write(bind("{}"), service, List.of(), true));
+    var layers = config.get("sources").get(0).get("mapping").get("layers");
+    var area = layers.get("area");
+    assertFalse(area.has("collect"));
+    assertEquals("ident.lokalId", area.get("fields").get("lokalid").asText());
+    assertEquals("ident.navnerom", area.get("fields").get("navnerom").asText());
+    assertEquals("outer.inner.method", layers.get("reading").get("fields").get("method").asText());
+    assertFalse(config.get("sources").get(0).get("mapping").has("datatypes"));
+  }
+
+  @Test
+  void aServiceOfPartsHasASourceForEach() throws Exception {
+    var model = bind("{}");
+    var source = (ObjectNode) MAPPER.readTree("""
+        {"location": "PG:dbname=mini", "options": {"ACTIVE_SCHEMA": "a"}}""");
+    var service = (ObjectNode) MAPPER.readTree("{\"title\": \"Mini\"}");
+    var other = (ObjectNode) source.deepCopy();
+    ((ObjectNode) other.get("options")).put("ACTIVE_SCHEMA", "b");
+    var one = new ServiceModel(
+        model.collections().stream().filter(c -> c.id().equals("area")).toList(), List.of(), List.of());
+    var two = new ServiceModel(
+        model.collections().stream().filter(c -> c.id().equals("hole")).toList(), List.of(), List.of());
+    var config = MAPPER.readTree(JdalConfigWriter.write(
+        List.of(new JdalConfigWriter.Part(one, source), new JdalConfigWriter.Part(two, other)), service, false));
+    assertEquals("a", config.get("sources").get(0).get("options").get("ACTIVE_SCHEMA").asText());
+    assertEquals("b", config.get("sources").get(1).get("options").get("ACTIVE_SCHEMA").asText());
+    assertEquals("[\"area\"]", config.get("sources").get(0).get("layers").toString());
+    assertEquals("[\"hole\"]", config.get("sources").get(1).get("layers").toString());
+    assertEquals("[\"area\",\"hole\"]", ordered(config.get("collections")));
+
+    var twice = assertThrows(IllegalArgumentException.class, () -> JdalConfigWriter.write(
+        List.of(new JdalConfigWriter.Part(one, source), new JdalConfigWriter.Part(one, other)), service, false));
+    assertTrue(twice.getMessage().contains("area is in more than one part"), twice.getMessage());
+  }
+
+  private static String ordered(JsonNode object) {
+    var names = new java.util.ArrayList<String>();
+    object.fieldNames().forEachRemaining(names::add);
+    return MAPPER.valueToTree(names).toString();
+  }
+
+  @Test
+  void aServiceFileHasPartsAndKnownMembers(@org.junit.jupiter.api.io.TempDir Path dir) throws Exception {
+    var file = dir.resolve("x.service.json");
+    java.nio.file.Files.writeString(file, "{\"title\": \"X\", \"parts\": [{\"model\": \"m.geoforge.json\", \"schema\": \"s\", \"include\": [\"A\"]}]}");
+    var service = ServiceFile.read(file);
+    assertEquals(dir.toAbsolutePath().resolve("m.geoforge.json").normalize(), service.parts().getFirst().model());
+    assertTrue(service.parts().getFirst().hasScope());
+    assertEquals("X", service.service().get("title").asText());
+    java.nio.file.Files.writeString(file, "{\"parts\": [{\"model\": \"m\", \"schemas\": \"s\"}]}");
+    assertTrue(assertThrows(IllegalArgumentException.class, () -> ServiceFile.read(file)).getMessage().contains("unknown member 'schemas'"));
+    java.nio.file.Files.writeString(file, "{\"title\": \"X\"}");
+    assertTrue(assertThrows(IllegalArgumentException.class, () -> ServiceFile.read(file)).getMessage().contains("non-empty list of parts"));
+  }
+
+  @Test
   void writesTheConfigurationOfTheServer() throws Exception {
     var service = (ObjectNode) MAPPER.readTree("""
         {"title": "Mini", "crs": ["EPSG:25833"],
@@ -213,7 +272,9 @@ class JdalConfigGeneratorTest {
     var layers = mapping.get("layers");
     var area = layers.get("area");
     assertEquals("outline", area.get("geometry").asText());
-    assertEquals("[\"objtype\"]", area.get("drop").toString());
+    assertFalse(area.has("drop"));
+    assertTrue(area.get("keep").toString().contains("lokalid"), area.toString());
+    assertFalse(area.get("keep").toString().contains("objtype"), area.toString());
     assertEquals("{\"navn\":\"title\"}", area.get("fields").toString());
     assertEquals(
         "{\"type\":\"Ident\",\"from\":{\"lokalId\":\"lokalid\",\"navnerom\":\"navnerom\"}}",

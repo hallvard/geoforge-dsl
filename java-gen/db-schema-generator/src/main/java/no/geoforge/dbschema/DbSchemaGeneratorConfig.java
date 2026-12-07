@@ -95,9 +95,26 @@ public record DbSchemaGeneratorConfig(
         options.hasNonNull("destinationFile") ? Path.of(options.get("destinationFile").asText()) : null);
   }
 
+  /** The same options for another schema of the database. */
+  public DbSchemaGeneratorConfig withSchema(String schema) {
+    return new DbSchemaGeneratorConfig(schema, srid, tagPrefix, naming, keyColumn, typeColumn,
+        typeMappings, sqlTypes, scope, destinationFile);
+  }
+
+  /** The same options for other types. */
+  public DbSchemaGeneratorConfig withScope(Scope scope) {
+    return new DbSchemaGeneratorConfig(schema, srid, tagPrefix, naming, keyColumn, typeColumn,
+        typeMappings, sqlTypes, scope, destinationFile);
+  }
+
   /** The tag that names the column of a property, or says there is none. */
   public String columnTag() {
     return tagPrefix + ".column";
+  }
+
+  /** The tag that names the table of a type. */
+  public String tableTag() {
+    return tagPrefix + ".table";
   }
 
   /** The columns that the schema adds and that are not part of the model. */
