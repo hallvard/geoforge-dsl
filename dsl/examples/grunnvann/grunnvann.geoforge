@@ -181,7 +181,7 @@ feature LGNOmrådeRefPkt extends Grunnvannspunkt {
   "antall brønner og kilder i LGN-området"
   antallBrønnerKilder: Integer
   "LGN områdets høyde over havet målt i meter"
-  posisjonHøyde?: Integer
+  posisjonHøyde?: CharacterString
   "angir NVEs stasjonsnummer i overvåkningsprogrammet \"Landsomfattende grunnvannsnett\" (LGN)"
   nveNummer?: CharacterString
   "stasjonsnavn i overvåkningsprogrammet \"Landsomfattende grunnvannsnett\" (LGN)"

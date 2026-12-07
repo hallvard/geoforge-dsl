@@ -118,8 +118,7 @@
           "name": [
             "Annen industri"
           ],
-          "tags": [],
-          "value": "Annen industri"
+          "tags": []
         },
         {
           "elementType": "codeListItem",
@@ -147,16 +146,14 @@
           "name": [
             "Hytte/fritidsbolig"
           ],
-          "tags": [],
-          "value": "Hytte/fritidsbolig"
+          "tags": []
         },
         {
           "elementType": "codeListItem",
           "name": [
             "Miljøundersøkelser/overvåkning"
           ],
-          "tags": [],
-          "value": "Miljøundersøkelser/overvåkning"
+          "tags": []
         },
         {
           "elementType": "codeListItem",
@@ -170,8 +167,7 @@
           "name": [
             "Større anlegg"
           ],
-          "tags": [],
-          "value": "Større anlegg"
+          "tags": []
         },
         {
           "elementType": "codeListItem",
@@ -192,16 +188,14 @@
           "name": [
             "Undersøkelse for energibrønn/anlegg"
           ],
-          "tags": [],
-          "value": "Undersøkelse for energibrønn/anlegg"
+          "tags": []
         },
         {
           "elementType": "codeListItem",
           "name": [
             "Undersøkelse for vannforsyning"
           ],
-          "tags": [],
-          "value": "Undersøkelse for vannforsyning"
+          "tags": []
         },
         {
           "elementType": "codeListItem",
@@ -315,8 +309,7 @@
           "name": [
             "Rustfritt stål"
           ],
-          "tags": [],
-          "value": "Rustfritt stål"
+          "tags": []
         },
         {
           "elementType": "codeListItem",
@@ -452,8 +445,7 @@
           "name": [
             "Undersøkelse "
           ],
-          "tags": [],
-          "value": "Undersøkelse "
+          "tags": []
         }
       ],
       "asDictionary": false
@@ -511,8 +503,7 @@
           "name": [
             "Drensledning/-grøft"
           ],
-          "tags": [],
-          "value": "Drensledning/-grøft"
+          "tags": []
         },
         {
           "elementType": "codeListItem",

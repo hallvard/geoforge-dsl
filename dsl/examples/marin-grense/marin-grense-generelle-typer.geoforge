@@ -3,5 +3,12 @@ package no.ngu.maringrense.generelle_typer
 import no.ngu.generell
 
 use datatype Identifikasjon
-use datatype Posisjonskvalitet
+
+// The product specification requires the method, which is optional in the shared type.
+"beskrivelse av kvaliteten på stedfestingen"
+datatype Posisjonskvalitet {
+  use no.ngu.generell.Posisjonskvalitet.målemetode as målemetode [1..1]
+  use no.ngu.generell.Posisjonskvalitet.nøyaktighet
+}
+
 use codelist Målemetode

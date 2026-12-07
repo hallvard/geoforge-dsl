@@ -2,7 +2,8 @@
   "title": "Mulig marin leire (jdal)",
   "parts": [
     {"model": "mulig-marin-leire.geoforge.json", "schema": "muligmarinleire"},
-    {"model": "../marin-grense/marin-grense.geoforge.json", "schema": "maringrense"}
+    {"model": "../marin-grense/marin-grense.geoforge.json", "schema": "maringrense",
+     "exclude": {"root-types": ["no.ngu.maringrense.FiktivDelelinje", "no.ngu.maringrense.Temakartavgrensning"]}}
   ],
   "destinationFile": "generated-sources/muligmarinleire.jdal.json"
 }

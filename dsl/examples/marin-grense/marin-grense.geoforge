@@ -7,10 +7,11 @@ import no.ngu.maringrense.kodelister
 // The service gives every type an integer key (objid) and a type name (objtype). The model has
 // neither: the identity is identifikasjon, and the transformations add the type name. The
 // service has the identification optional; as the identity it is required here.
-// The types are those of the maringrense schema that the mulig marin leire service publishes too.
+// The types are those of the maringrense schema. The mulig marin leire service publishes them too,
+// all but the two lines FiktivDelelinje (it has one of its own) and Temakartavgrensning.
 
-"høyeste havnivå etter siste istid"
-feature MarinGrense {
+"abstrakt objekttype med det som er felles for linjene i marin grense"
+abstract feature FellesegenskaperMarinGrense {
   "unik identifikasjon av et objekt"
   identity identifikasjon: Identifikasjon
   "dato for uttak fra en database\r\nMerknad:\r\nSkiller seg fra Kopidato ved at en ikke skiller på om det er uttak fra en originaldatabase eller en kopidatabase."
@@ -19,8 +20,24 @@ feature MarinGrense {
   kvalitet?: Posisjonskvalitet
   "referanse til opphavsmaterialet, kildematerialet, organisasjons/publiseringskilde\r\nMerknad:\r\nKan også beskrive navn på person og årsak til oppdatering"
   opphav?: CharacterString
+}
+
+"høyeste havnivå etter siste istid"
+feature MarinGrense extends FellesegenskaperMarinGrense {
   "hvor sikkert et geologisk objekt er påvist i terrenget, eller hvilken metode som ligger til grunn for å påvisningen/registreringen"
   geolPåvisningstype?: Påvisningstype
+  "forløp som følger overgang mellom ulike fenomener"
+  geometry grense: Kurve
+}
+
+"linje for å dele opp store flateobjekter"
+feature FiktivDelelinje extends FellesegenskaperMarinGrense {
+  "forløp som følger overgang mellom ulike fenomener"
+  geometry grense: Kurve
+}
+
+"avgrensningslinje for et temakart"
+feature Temakartavgrensning extends FellesegenskaperMarinGrense {
   "forløp som følger overgang mellom ulike fenomener"
   geometry grense: Kurve
 }

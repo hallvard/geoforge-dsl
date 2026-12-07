@@ -13,11 +13,11 @@
         "no",
         "ngu",
         "maringrense",
-        "MarinGrense"
+        "FellesegenskaperMarinGrense"
       ],
-      "description": "høyeste havnivå etter siste istid",
+      "description": "abstrakt objekttype med det som er felles for linjene i marin grense",
       "tags": [],
-      "abstract": false,
+      "abstract": true,
       "properties": [
         {
           "elementType": "compositeTypeProperty",
@@ -107,7 +107,29 @@
             "lower": 0,
             "upper": 1
           }
-        },
+        }
+      ]
+    },
+    {
+      "elementType": "layerType",
+      "name": [
+        "no",
+        "ngu",
+        "maringrense",
+        "MarinGrense"
+      ],
+      "description": "høyeste havnivå etter siste istid",
+      "tags": [],
+      "abstract": false,
+      "superType": {
+        "qName": [
+          "no",
+          "ngu",
+          "maringrense",
+          "FellesegenskaperMarinGrense"
+        ]
+      },
+      "properties": [
         {
           "elementType": "compositeTypeProperty",
           "name": [
@@ -130,6 +152,96 @@
             "upper": 1
           }
         },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "grense"
+          ],
+          "description": "forløp som følger overgang mellom ulike fenomener",
+          "tags": [],
+          "kind": "geometry",
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "maringrense",
+              "builtins",
+              "Kurve"
+            ],
+            "sourceFile": "marin-grense-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        }
+      ]
+    },
+    {
+      "elementType": "layerType",
+      "name": [
+        "no",
+        "ngu",
+        "maringrense",
+        "FiktivDelelinje"
+      ],
+      "description": "linje for å dele opp store flateobjekter",
+      "tags": [],
+      "abstract": false,
+      "superType": {
+        "qName": [
+          "no",
+          "ngu",
+          "maringrense",
+          "FellesegenskaperMarinGrense"
+        ]
+      },
+      "properties": [
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "grense"
+          ],
+          "description": "forløp som følger overgang mellom ulike fenomener",
+          "tags": [],
+          "kind": "geometry",
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "maringrense",
+              "builtins",
+              "Kurve"
+            ],
+            "sourceFile": "marin-grense-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        }
+      ]
+    },
+    {
+      "elementType": "layerType",
+      "name": [
+        "no",
+        "ngu",
+        "maringrense",
+        "Temakartavgrensning"
+      ],
+      "description": "avgrensningslinje for et temakart",
+      "tags": [],
+      "abstract": false,
+      "superType": {
+        "qName": [
+          "no",
+          "ngu",
+          "maringrense",
+          "FellesegenskaperMarinGrense"
+        ]
+      },
+      "properties": [
         {
           "elementType": "compositeTypeProperty",
           "name": [
