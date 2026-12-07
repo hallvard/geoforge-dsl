@@ -1,0 +1,96 @@
+{
+  "elementType": "package",
+  "name": [
+    "no",
+    "ngu",
+    "muligmarinleire",
+    "builtins"
+  ],
+  "tags": [],
+  "types": [
+    {
+      "elementType": "builtinType",
+      "name": [
+        "no",
+        "ngu",
+        "muligmarinleire",
+        "builtins",
+        "Boolean"
+      ],
+      "tags": [],
+      "params": []
+    },
+    {
+      "elementType": "builtinType",
+      "name": [
+        "no",
+        "ngu",
+        "muligmarinleire",
+        "builtins",
+        "CharacterString"
+      ],
+      "tags": [],
+      "params": []
+    },
+    {
+      "elementType": "builtinType",
+      "name": [
+        "no",
+        "ngu",
+        "muligmarinleire",
+        "builtins",
+        "Date"
+      ],
+      "tags": [],
+      "params": []
+    },
+    {
+      "elementType": "builtinType",
+      "name": [
+        "no",
+        "ngu",
+        "muligmarinleire",
+        "builtins",
+        "Flate"
+      ],
+      "tags": [],
+      "params": []
+    },
+    {
+      "elementType": "builtinType",
+      "name": [
+        "no",
+        "ngu",
+        "muligmarinleire",
+        "builtins",
+        "Integer"
+      ],
+      "tags": [],
+      "params": []
+    },
+    {
+      "elementType": "builtinType",
+      "name": [
+        "no",
+        "ngu",
+        "muligmarinleire",
+        "builtins",
+        "Kurve"
+      ],
+      "tags": [],
+      "params": []
+    },
+    {
+      "elementType": "builtinType",
+      "name": [
+        "no",
+        "ngu",
+        "muligmarinleire",
+        "builtins",
+        "Punkt"
+      ],
+      "tags": [],
+      "params": []
+    }
+  ]
+}

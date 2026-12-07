@@ -1,0 +1,15 @@
+package no.ngu.generell.builtins
+
+builtin Boolean
+
+builtin CharacterString
+
+builtin Date
+
+builtin Flate
+
+builtin Integer
+
+builtin Kurve
+
+builtin Punkt

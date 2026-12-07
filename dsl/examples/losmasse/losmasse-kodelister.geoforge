@@ -1,0 +1,774 @@
+package no.ngu.losmasse.kodelister
+
+// Code lists with codes are those of the Geonorge register (register.geonorge.no, SOSI-kodelister,
+// geologi/løsmasse), with its labels and descriptions. The service gives the code and, for some,
+// the name in a separate property (...Navn, ...Besk), which the model leaves out: it belongs to the
+// code. The names of the code lists are guessed. Those without a code (medium, temakvalitet,
+// karttype) have the names of the service.
+
+"kvartærgeologiske løsmassetyper (jordartstyper)"
+codelist Løsmassetype {
+  "Brukes for en avsetning der genetisk opprinnelse ikke er påvist, og det er heller ikke bestemt  om sedimentet er av marin opprinnelse."
+  "Løsmasser/berggrunn under vann, uspesifisert" = 1
+  "Materiale plukket opp, transportert og avsatt av isbreen. Det er vanligvis dårlig sortert og kan inneholde alt fra leir til stein og blokk. Mektighet, morenetype og overflateform kan variere. Benyttes ved kartframstilling i svært små målestokker."
+  "Morenemateriale, uspesifisert" = 10
+  "Materiale transportert og avsatt av isbreer. Materialet er dårlig sortert, ofte kompakt og kan inneholde alle kornstørrelser, alt fra leir til stein og store blokker. Avsetningens tykkelse kan variere fra noen desimeter til mange titalls meter. Eventuelle fjellblotninger er markert som punktsymboler."
+  "Morenemateriale, sammenhengende dekke, stedvis med stor mektighet" = 11
+  "Materiale transportert og avsatt av isbreer. Materialet er dårlig sortert, ofte kompakt og kan inneholde alle kornstørrelser, alt fra leir til stein og store blokker. Avsetningen er normalt usammenhengende med hyppige fjellblotninger. Den er sjelden mer enn 0.5 m tykk, men kan enkelte steder være mektigere."
+  "Morenemateriale, usammenhengende eller tynt dekke over berggrunnen" = 12
+  "Morenemateriale med særlig høyt leir- og siltinnhold, oftest meget kompakt."
+  "Moreneleire" = 13
+  "Løst lagret, delvis sortert morenemateriale. Forekommer ofte som tilfeldig orienterte hauger og rygger, dannet ved passiv isnedsmelting (dødis)."
+  "Avsmeltningsmorene (Ablasjonsmorene)" = 14
+  "Enkeltrygger eller større områder med morenemateriale som er avsatt langs en brefront. Materialet er usortert og kan inneholde alle kornstørrelser fra leir til stein og store blokker."
+  "Randmorene/randmorenesone" = 15
+  "Strømlinjeformet løsmasserygg. Vanligvis utformet i morenemateriale, men kan også bestå av sorterte sedimenter. Hvis løsmasseavsetningen er akkumulert på lesiden av oppstikkende fjell, kan formen kalles knaus-og-hale. Ryggformen orientert parallelt med tidligere isbevegelsesretning."
+  "Drumlin" = 16
+  "Område med bølgende rygger av hovedsakelig morenemateriale, orientert på tvers av brebevegelsen."
+  "Rogenmorene" = 17
+  "Materiale transportert og avsatt av breelver. Sedimentet består av sorterte, ofte lagdelte avsetninger av forskjellig kornstørrelse fra fin sand til stein og blokk. Breelvavsetninger har ofte tydelige overflateformer som tørrlagte kanaler, terrasser og rygger. Mektigheten er ofte flere ti-talls meter."
+  "Breelvavsetning (Glasifluvial avsetning)" = 20
+  "Materiale transportert og avsatt av elver eller breelver. Sedimentet består av sorterte lag av forskjellig kornstørrelse fra fin sand til grus og stein. Det er ikke skilt mellom breelv- og elveavsetninger. Brukes kun i spesielle tilfeller."
+  "Breelv- og elveavsetning" = 21
+  "Materiale transportert og avsatt av breelver. Sorterte og lagdelte sedimenter, vesentlig sand, grus og stein, avsatt i tunneler eller sprekker i isbreer. Der avsetningen er stor nok til å danne figur på kartet brukes løsmassetypen til å angi utbredelsen og linjesymbolet for esker til å angi ryggformer."
+  "Ryggformet breelvavsetning (Esker)" = 22
+  "Område med hauger av breelvmateriale, opprinnelig avsatt i hulrom i en bre eller langs en brekant. Kan ha terrasseform hvis materialet ble avsatt langs en iskant. Der avsetningen er stor nok til å danne figur på kartet brukes løsmassetypen til å angi utbredelsen og punktsymbolet for kame til å angi haugformer."
+  "Haugformet breelvavsetning (Kame)" = 23
+  "Sortert, ofte finkornet materiale avsatt i bresjø eller vannfylt brekammer, hvor tykkelsen er mer enn 0,5 m. Mektigheten kan være flere ti-talls meter."
+  "Bresjø- eller brekammeravsetning (Glasilakustrin avsetning)" = 30
+  "Materiale avsatt av breelv eller i bredemte sjøer eller brekammer. Det er ikke skilt mellom breelv- og bresjø-/kammeravsetninger."
+  "Breelv- og bresjø-/brekammeravsetning (Glasifluvial og glasilakustrin avsetning)" = 31
+  "Sortert, ofte finkornet og organisk-rikt materiale avsatt i innsjø."
+  "Innsjøavsetning (Lakustrin avsetning)" = 35
+  "Brukt der de to avsetningstypene bresjø-/brekammer- og innsjøavsetning ikke separeres."
+  "Bresjø-/brekammer- og innsjøavsetning (Glasilakustrin og lakustrin avsetning)" = 36
+  "Avsetning av sortert og godt rundet materiale dannet ved bølgeaktivitet i strandsonen i innsjø eller bredemt sjø. Kornstørrelse varierer, men grus og stein er vanlig."
+  "Strandavsetning innsjø og/eller bresjø" = 37
+  "Finkornet, marin avsetning. Brukt for kart i små målestokker der avsetningen ikke er inndelt etter mektighet."
+  "Hav- og fjordavsetning, uspesifisert" = 40
+  "Sammenhengende, finkornet marin avsetning med mektighet opp til mange ti-talls meter. Avsetningstypen kan også omfatteskredmasser fra kvikkleireskred, ofte angitt med tilleggssymbol."
+  "Hav- og fjordavsetning, sammenhengende dekke, stedvis med stor mektighet" = 41
+  "Sammenhengende avsetning av strandvaskede, marine sedimenter, dannet av bølge- og strømaktivitet i strandsonen. Avsetningen danner ofte strandvoller. Materialet er ofte rundet og godt sortert. Kornstørrelsen varierer fra sand til blokk, men sand, grus og stein er vanligst. Strandavsetninger ligger som et forholdsvis tynt dekke over berggrunn eller andre sedimenter. Der avsetningen er stor nok til å danne figur på kartet brukes løsmassetypen til å angi utbredelsen og linjesymbolet for strandvoll til å angi ryggformer."
+  "Marin strandavsetning, sammenhengende dekke" = 42
+  "Område med ulike typer marine avsetninger. Tykkelsen på avsetningene er normalt mindre enn 0,5 m, men den kan helt lokalt være noe større. Kornstørrelser angis normalt ikke, men kan være alt fra leir til blokk."
+  "Hav-, fjord- og strandavsetning, usammenhengende eller tynt dekke over berggrunnen" = 43
+  "Avsetning som i stor grad består av knuste skall av kalkutskillende organismer. Er en type av bioklastisk materiale. Kornstørrelse varierer fra nesten hele skall til sand. Det kan være ansamlet store mengder av skjellsand i umiddelbar nærhet av gode skjellvekstområder."
+  "Skjellsand (maringeologi)" = 44
+  "Avsetning som består av finkornet materiale med høyt organisk innhold. Det organiske materialet er primærprodusert i saltvann."
+  "Marin gytje" = 45
+  "Materiale som er transportert og avsatt av elver og bekker. Sortert sand og grus dominerer og partiklene er ofte godt rundet. Avsetningene kan ha meget varierende mektigheter. Typiske overflateformer er elvesletter, terrasser og vifter."
+  "Elve- og bekkeavsetning (Fluvial avsetning)" = 50
+  "Materiale som er transportert og avsatt av elver og bekker. De mest typiske formene er elvesletter, terrasser og vifter. Sand og grus dominerer, og materialet er sortert og rundet. Brukes kun i spesielle tilfeller."
+  "Elveavsetning, sammenhengende dekke" = 51
+  "Materiale som er transportert og avsatt av elver og bekker. Sortert sand og grus dominerer og partiklene er ofte godt rundet. Tykkelsen på avsetningene er normalt mindre enn 0,5 m, men den kan helt lokalt være noe større."
+  "Elve- og bekkeavsetning, usammenhengende eller tynt dekke" = 52
+  "Brukes for spesielle sedimenter avsatt ved plutselig uttapning av bresjøer."
+  "Flomavsetning fra bresjøtapping, uspesifisert" = 53
+  "Materiale transportert og avsatt av vann ved katastrofal tapping av bresjø."
+  "Flomavsetning fra bresjøtapping, sammenhengende" = 54
+  "Materiale transportert og avsatt av vann ved katastrofal tapping av bresjø. Tykkelse mindre enn 0,5 m."
+  "Flomavsetning fra bresjøtapping, usammenhengende eller tynt dekke over berggrunnen" = 55
+  "Materiale som er transportert og avsatt fra elver og bekker ved unormalt høy vannføring. I flate områder (elvesletter) vil avsetningen være finkornet (silt og sand), mens i brattere vassdrag vil relativt grovt materiale bli avsatt i vifteform der terrenget flater ut."
+  "Flomavsetning" = 56
+  "Materiale som er transportert og avsatt fra elver og bekker ved unormalt høy vannføring. I flate områder (elvesletter) vil avsetningen være finkornet (silt og sand), mens i brattere vassdrag vil relativt grovt materiale bli avsatt i vifteform der terrenget flater ut."
+  "Flomavsetning, usammenhengende eller tynt dekke" = 57
+  "Godt sortert sand og grov silt, transportert og avsatt av vind. Ofte kalt flygesand."
+  "Vindavsetning (Eolisk avsetning)" = 60
+  "Løsmasser dannet på stedet ved fysisk eller kjemisk nedbryting av berggrunnen. Gradvis overgang til underliggende fast fjell. Brukes når en ikke skiller mellom sammenhengende og usammenhengende dekke av denne avsetningstypen."
+  "Forvitringsmateriale, ikke inndelt etter mektighet" = 70
+  "Usorterte løsmasser av varierende kornstrørrelse. Materalet er dannet på stedet ved fysisk eller kjemisk nedbryting av berggrunnen. Gradvis overgang til underliggende fast fjell. Tykkelsen er mer enn 0,5 m."
+  "Forvitringsmateriale" = 71
+  "Usorterte løsmasser av varierende kornstrørrelse. Materalet er dannet på stedet ved fysisk eller kjemisk nedbryting av berggrunnen. Gradvis overgang til underliggende fast fjell."
+  "Forvitringsmateriale, usammenhengende eller tynt dekke over berggrunnen" = 72
+  "Blokkrike avsetninger, ofte kalt blokkhav. Mest vanlig i høyfjellsområder. Dannet på stedet, primært ved frostforvitring av berggrunnen over lange tidsrom. Materialet er mer finkornet under overflaten."
+  "Forvitringsmateriale, stein- og blokkrikt (blokkhav)" = 73
+  "Avsetninger dannet ved steinsprang, fjellskred, snø- eller løsmasseskred fra bratte dalsider. Uspesifisert tykkelse."
+  "Skredmateriale, ikke inndelt etter mektighet" = 80
+  "Avsetninger dannet ved steinsprang, fjellskred, snøskred eller løsmasseskred fra bratte dalsider. Materialet kan inneholde alle kornstørrelser og ha varierende sorteringsgrad. Punktsymbol viser dominerende skredtype."
+  "Skredmateriale, sammenhengende dekke" = 81
+  "Avsetninger dannet ved steinsprang, fjellskred, snø- og løsmasseskred fra bratte dalsider. Materialet kan inneholde alle kornstørrelser og ha varierende sorteringsgrad. Punktsymbol viser dominerende skredtype."
+  "Skredmateriale, usammenhengende eller tynt dekke" = 82
+  "Tungeformet masse av usortert materiale som inneholder, eller har inneholdt is og derfor er, eller har vært i bevegelse. Bevegelsen skyldes intern deformasjon av isen under påvirkning av tyngdekraften. Avsetningstypen dannes under permafrostforhold. De fleste steinbreer i Norge er i dag inaktive uten bevegelse."
+  "Steinbreavsetning" = 88
+  "Organisk materiale dannet av ikke nedbrutte planterester, akkumulert gjennom perioden etter siste istid. Det skilles ikke mellom ulike torvtyper."
+  "Torv og myr" = 90
+  "Område med tynt dekke av bakkevegetasjon og delvis nedbrutte planterester, som ligger direkte på berggrunn. Fjellblotninger opptrer hyppig innen slike områder."
+  "Tynt dekke av organisk materiale over berggrunn" = 100
+  "Forskjellige sedimenter som danner et tynt eller usammenhengende dekke over berggrunnen. Denne betegnelsen brukes bare når en ikke velger å skille mellom ulike typer av løsmasser."
+  "Usammenhengende eller tynt løsmassedekke over berggrunnen, flere løsmassetyper, uspesifisert" = 101
+  "Vanligvis skredmateriale med morenemateriale, forvitringsmateriale, torv og humus sterkt blanda ved skråningsprosesser. Brukes kun i spesielle tilfeller der det er meget vanskelig å skille mellom opprinnelige løsmassetyper."
+  "Sammenhengende løsmassedekke av flere jordarter" = 102
+  "Brukes når en ikke velger å skille mellom bart fjell og humusdekke eller tynt torvdekke over berggrunnen."
+  "Bart fjell/fjell med tynt torvdekke, uspesifisert" = 110
+  "Løsmasser som i hovedsak er transportert og avsatt av mennesker. Løsmassetypen finnes ofte i områder med nyere bygningsmasse og ved store veganlegg."
+  "Fyllmasse (antropogent materiale)" = 120
+  "Masser av sprengt fjell, transportert og avsatt av mennesker. Ofte knyttet til gruvedrift."
+  "Steintipp" = 121
+  "Dominerende stedegne masser, omarbeidet i overflaten slik at opprinnelig løsmassetype ikke er gjenkjennelig."
+  "Menneskepåvirket materiale, ikke nærmere spesifisert" = 122
+  "Fjelloverflate uten løsmassedekke."
+  "Bart fjell" = 130
+  "Oppsprukket/deformert fjell, men den primære fjelloverflata kan fortsatt spores."
+  "Oppsprukket fjell" = 135
+  "Oppsprukket/deformert fjell, og den primære fjelloverflata kan ikke lenger spores."
+  "Deformert fjell" = 136
+  "Brukes på oversiktskart der bart fjell slås sammen med alle typer tynt eller usammenhengende løsmassedekke."
+  "Bart fjell/fjell med usammenhengende eller tynt løsmassedekke" = 140
+  "Blotning av konsoliderte sedimenter eller sedimentære bergarter på havbunnen."
+  "Harde sedimenter eller sedimentære bergarter (maringeologi)" = 150
+  "Finkornete (leire, silt) sedimenter transportert og avsatt fra suspensjon. Draperer vanligvis underliggende sedimenter eller fjell og er oftest lagdelt."
+  "Marin suspensjonsavsetning (maringeologi)" = 200
+  "Sedimenter som består av hovedsaklig sand og grus transportert og avsatt fra bunnstrømmer. Dekker bunnen av undersjøiske kanaler laget av bunnstrømmer. Har ofte kryss-sjiktet og lentikulær- sjiktet indre struktur."
+  "Marin bunnstrømavsetning (maringeologi)" = 201
+  "Hovedsakelig finkornete suspensjonsavsetninger (silt, leire) avsatt i nærhet av is/isbreer. Kan være påvirket av bunnstrømmer og utjevner topografien mer enn draperer. Forekommer i mektige lag i områder på kontinentalhyllen langs kysten og i fjorder."
+  "Glasimarin avsetning (maringeologi)" = 202
+  "Sedimenter avsatt i kontakt med is. Kan være morene, glasifluvialt materiale, eller en blanding av glasialt avsatte sedimenter. Kornstørrelsen veksler mellom leire og grus alt etter hvilke prosesser som virket."
+  "Iskontaktavsetning (maringeologi)" = 203
+  "Sedimenter bestående av sand, grus og bergartsfragmenter etter at finstoffet er vasket vekk av bølger og strøm. Danner et dekkende lag over morene eller andre jordarter med stor variasjon i kornstørrelser."
+  "Utvaskingslag (maringeologi)" = 204
+  "Sedimenter transportert av breelver og avsatt i hav, bresjø eller innsjø."
+  "Glasifluvial deltaavsetning (maringeologi)" = 205
+  "Sedimenter avsatt ved utløpet av en elv i en fjord, innsjø eller i havet. Kornstørrelsen er ofte i sandfraksjonen nær elveutløpet og mer finkornete på dypere vann. Har typisk skrålaging med helling i strømretningen."
+  "Fluvial deltaavsetning (maringeologi)" = 206
+  "Avsetning dannet i kystnære områder ved tidevannstransport. Sedimentene er sandige til leirholdige med typiske strukturer som sanddyner, rifler, kryss-sjikting, mikro-kryss-sjikting, flasersjikting og lentikulær sjikting."
+  "Tidevannsavsetning (maringeologi)" = 207
+  "Et sediment avsatt i brakkvann i et estuarie. Sedimentet er karakterisert av finkornet materiale (silt, leire) av marin og fluvial opprinnelse blandet med en høy andel rester av terrestrisk organisk materiale."
+  "Estuarin avsetning (maringeologi)" = 208
+  "Avsetning dannet som en forhøyning av sedimenter langs en eller begge sidene  av en undersjøisk kanal (kløft, viftedal eller dyphavskanal). Avsetningen kan ha varierende kornstørrelse, fra finkornet (leir) til nokså grovt materiale (sand)."
+  "Levé avsetning (maringeologi)" = 209
+  "Sedimenter avsatt i turbulent grunt marint miljø der det fineste materialet er vasket ut og transportert til dypere vann av strømmer og bølger. Består av sand, grus og stein. I områder med mye sand kan sandbølger bygges med en karakteristisk kryss-sjikting og skrålaging."
+  "Grunnmarin avsetning (maringeologi)" = 210
+  "Klastiske sedimenter transportert og avsatt av kontur-strømmer langs egga kanten. Består av fint, velsortert materiale (silt og leir). Avsetningene har vanligvis horisontal- eller kryss-sjiktning og normal- eller omvendt gradering."
+  "Konturittavsetning (maringeologi)" = 211
+  "Avsetninger dannet ved sedimenttransport og utfelling fra en turbidittstrøm.  Består av materiale i kornstørrelse fra leire til sand og er ofte karakterisert ved normalgradert lagning og moderat til dårlig sortering. Finnes oftest ved foten av skråninger med stor mektighet av løse sedimenter (for eksempel langs kontinentalskråningen)."
+  "Turbidittavsetning (maringeologi)" = 212
+  "Avsetning fra en flytende masse av stein, jord og slam. Den består av usortert materiale der mer enn halvparten av partiklene er større enn sandstørrelse."
+  "Debrisstrømavsetning (maringeologi)" = 213
+  "En konisk eller vifteformet avsetning beliggende ved munningen av en undersjøisk kløft. Består for det meste av fine sedimenter (leire, silt). Viften har en finlaget indre struktur med en svak helling av lagene mot dyphavet."
+  "Undersjøisk vifteavsetning (maringeologi)" = 214
+  "Sedimenter avsatt i en kanal. Avsetningene vil vanligvis bestå av relativt grove sedimenter (sand, grus)."
+  "Kanalsavsetning (maringeologi)" = 215
+  "Samlebetegnelse på dyphavssedimenter. Kan være både konturittisk, hemipelagisk, eupelagisk osv. Dette er fine sedimenter bunnfelt utenfor kontinentalmarginen. Består i stor grad av leire og rester av pelagiske organismer."
+  "Dypmarin avsetning (maringeologi)" = 216
+  "Sediment som for en stor del består av små partikler av biologisk opprinnelse (skjell, korall). Kornstørrelsen kan variere fra sand til hele skjell eller korallkolonier. Forekommer i begrensete områder der vekstforholdene har vært optimale over lengre tid og mengden av annet klastisk materiale liten."
+  "Bioklastisk avsetning (maringeologi)" = 217
+  "Avsetning som består av materiale av vulkansk opprinnelse. Alt etter kornstørrelse kan sedimentene deles inn i vulkansk aske, lapilli (2-64 mm) og breksje (>64mm)."
+  "Vulkanosedimentær avsetning (maringeologi)" = 218
+  "Lagdelte sedimenter (>1m) over debrisstrømavsetning."
+  "Lagdelte sedimenter (>1 m) over debrisstrøm (maringeologi)" = 219
+  "Forekomster av karbonatsementerte sedimenter som danner opp til flere desimeter tykke skorper på havbunnen."
+  "Karbonatskorpe (maringeologi)" = 220
+  "Sedimenter avsatt i en dal erodert av smeltevann under isdekke. Sedimenter kan være av ulik opprinnelse, f.eks. subglasiale deformasjonssedimenter, glasitektonitter, glasifluviale eller glasimarine sedimenter, eller blanding av disse."
+  "Tunneldalavsetning" = 221
+  "Morene med tynt dekke (mindre enn 1-2 m) av glasimarine sedimenter."
+  "Morene med tynt dekke av glasimarine sedimenter (maringeologi)" = 230
+  "Morene med tynt dekke (mindre enn 1-2 m) av finkornige sedimenter."
+  "Morene med tynt dekke av finkornige sedimenter (maringeologi)" = 231
+  "Skredmateriale, dekket av yngre sedimenter."
+  "Skredmateriale, dekket av yngre sedimenter (maringeologi)" = 240
+  "Skredmateriale, delvis dekket av yngre sedimenter."
+  "Skredmateriale, delvis dekket av yngre sedimenter (maringeologi)" = 241
+  "Veksling mellom skredavsetninger og hemipelagiske avsetninger. Hemipelagiske avsetninger består stort sett av finkornet materiale, delvis produsert i vannmassene lokalt, og delvis tilført utenifra."
+  "Skredmateriale og hemipelagiske avsetninger (maringeologi)" = 242
+  "Marin avsetning med ukjent opprinnelse."
+  "Uspesifisert marin avsetning (maringeologi)" = 250
+  "Materiale transportert og avsatt av løsmasseskred (ikke leirskred). Avsetningene danner gjerne rygger, lober eller vifteformer."
+  "Jord- og flomskredavsetning" = 301
+  "Materiale transportert og avsatt av løsmasseskred (ikke leirskred). Avsetningene danner gjerne rygger, lober eller vifteformer."
+  "Jord- og flomskredavsetning, usammenhengende eller tynt dekke" = 302
+  "Avsetning som dannes når leirholdige sedimenter løsner og glir ut."
+  "Leirskredavsetning, stedvis med stor mektighet" = 303
+  "Avsetning som dannes når leirholdige sedimenter løsner og glir ut."
+  "Leirskredavsetning, usammenhengende eller tynt dekke over berggrunnen" = 304
+  "Materiale transportert og avsatt av fjellskred. Fjellskred har stort volum og svært lang utløpslengde og avsetningen har derfor typisk stor utstrekning. Avsetningens overflate er ofte dominert av kantete blokker."
+  "Fjellskredavsetning, stedvis med stor mektighet" = 305
+  "Materiale transportert og avsatt av fjellskred. Fjellskred har stort volum og svært lang utløpslengde og avsetningen har derfor typisk stor utstrekning. Avsetningens overflate er ofte dominert av kantete blokker."
+  "Fjellskredavsetning, usammenhengende eller tynt dekke" = 306
+  "Avsetning bestående av usortert materiale nedenfor en bratt kant i fast fjell, hvor stein og blokk over tid har løsnet og falt ned til skråningsfoten. Materialet varierer i kornstørrelse fra sand til blokk, med generelt økende kornstørrelse med lengre avstand fra løsneområdet."
+  "Steinsprangavsetning, stedvis med stor mektighet" = 307
+  "Avsetning bestående av usortert materiale nedenfor en bratt kant i fast fjell, hvor stein og blokk over tid har løsnet og falt ned til skråningsfoten. Materialet varierer i kornstørrelse fra sand til blokk, med generelt økende kornstørrelse med lengre avstand fra løsneområdet."
+  "Steinsprangavsetning, usammenhengende eller tynt dekke" = 308
+  "Materiale transportert og avsatt av snøskred. Kan omfatte alle kornstørrelser og er usortert. Gjentatt snøskredaktivitet over tid kan bygge store vifteformete avsetninger."
+  "Snøskredavsetning, stedvis med stor mektighet" = 309
+  "Materiale transportert og avsatt av snøskred. Kan omfatte alle kornstørrelser og er usortert."
+  "Snøskredavsetning, usammenhengende eller tynt dekke" = 310
+  "Materiale transportert og avsatt av steinskred. Steinskred har mindre volum og kortere utløpslengde enn fjellskred, men består hovedsakelig av større blokker enn nærliggende steinsprangavsetninger. Avsetningens overflate er ofte dominert av kantete blokker."
+  "Steinskredavsetning, stedvis med stor mektighet" = 311
+  "Materiale transportert og avsatt av steinskred. Steinskred har mindre volum og kortere utløpslengde enn fjellskred, men består hovedsakelig av større blokker enn nærliggende steinsprangavsetninger. Avsetningens overflate er ofte dominert av kantete blokker."
+  "Steinskredavsetning, usammenhengende eller tynt dekke" = 312
+  "Materiale transportert og avsatt av snøskred og jordskred. Begge prosessene er aktive ulike tider på året. Materialet omfatter alle kornstørrelser og er usortert. Gjentatt skredaktivitet over tid kan bygge store vifteformete avsetninger."
+  "Snø- og jordskredavsetning, stedvis med stor mektighet" = 313
+  "Materiale transportert og avsatt av snøskred og jordskred. Begge prosessene er aktive ulike tider på året. Materialet omfatter alle kornstørrelser og er usortert."
+  "Snø- og jordskredavsetning, usammenhengende eller tynt dekke" = 314
+  "Materiale transportert og avsatt av jordskred og steinsprang. Sorteringsgraden er varierende i avsetningen. Gjentatt skredaktivitet over tid kan danne tykke avsetninger."
+  "Jordskred- og steinsprangavsetning, stedvis med stor mektighet" = 315
+  "Materiale transportert og avsatt av jordskred og steinsprang. Sorteringsgraden er varierende i avsetningen."
+  "Jordskred- og steinsprangavsetning, usammenhengende eller tynt dekke" = 316
+  "Materiale transportert og avsatt av snøskred og steinsprang. Sorteringsgraden er varierende i avsetningen. Gjentatt skredaktivitet over tid kan danne tykke avsetninger."
+  "Snø- og steinsprangavsetning, stedvis med stor mektighet" = 317
+  "Materiale transportert og avsatt av snøskred og steinsprang. Sorteringsgraden er varierende i avsetningen."
+  "Snø- og steinsprangavsetning, usammenhengende eller tynt dekke" = 318
+  "Sterkt frostpåvirket blandingsmateriale som beveger seg sakte nedover en slak skråning. Materialet har opprinnelse i en eller flere finstoffholdige løsmassetyper, ofte morene."
+  "Sigejord med høyt organisk innhold" = 320
+  "Grovkornet, frostpåvirket blandingsmateriale som beveger seg sakte nedover en skråning. Materialet har opprinnelse i forvitret fjell eller skredmateriale."
+  "Steinrikt, sigende skråningsmateriale" = 321
+}
+
+"løsmassenes egenskaper til å infiltrere og rense avløpsvann"
+codelist InfiltrasjonPotensial {
+  "Løsmassenes kornfordeling og permeabilitet, samt jorddybde og terrengforhold indikerer godt infiltrasjonspotensial. Tilstrekkelig tykkelse av sand og grus over grunnvannsnivået. Omfatter store breelv- og elveavsetninger, samt strandavsetninger og randmorener. Mektige strandavsetninger og sorterte partier i randmoren kan ha godt infiltrasjonspotensial."
+  "Antatt godt egnet" = 1
+  "Løsmassenes kornfordeling og permeabilitet, samt jorddybde og terrengforhold indikerer middels infiltrasjonspotensial. Avsetningen har begrenset tykkelse av sand og grus over grunnvannsnivået, er en større avsetning med noe redusert infiltrasjonskapasitet. Omfatter hovedsakelig tykke sand- og grusrike moreneavsetninger, tykt/sammenhengende dekke av forvitringsmateriale, sandige strandavsetninger og bresjø-/innsjøavsetninger."
+  "Antatt middels egnet" = 2
+  "Løsmassenes kornfordeling og permeabilitet, samt jorddybde og terrengforhold indikerer dårlig infiltrasjonspotensial. Små/grunne avsetninger, stedvis med noe infiltrasjonskapasitet, eller tykke avsetninger med liten infiltrasjonskapasitet."
+  "Antatt lite egnet" = 3
+  "Løsmassenes kornfordeling og permeabilitet, samt jorddybde og terrengforhold indikerer meget dårlig eller ikke infiltrasjonspotensial. Omfatter tette, leirdominerte avsetninger, grovt blokk- og steinmateriale, myr, fyllmasser, tynne løsmasseavsetninger med liten infiltrasjonskapasitet, samt bart fjell."
+  "Antatt uegnet" = 4
+  "Infiltrasjonspotensialet er ikke klassifisert. Løsmassekartleggingen har ikke tilstrekkelig detaljgrad."
+  "Ikke klassifisert" = 5
+}
+
+"løsmassenes potensial til å inneholde grunnvannsressurser"
+codelist GrunnvannPotensial {
+  "Grunnvannsressursen er påvist med godt resultat ved detaljundersøkelser (prøveboring)."
+  "Påvist betydelig grunnvannsressurs" = 1
+  "Omfatter hovedsakelig sorterte breelv- og elveavsetninger, samt enkelte mektige strandavsetninger hvor grunnvannet står høyt i forbindelse med vassdrag/innsjø. Andre store breelv- og elveavsetninger med selvmatende grunnvannsmagasin kan også inngå."
+  "Antatt betydelig grunnvannspotensial" = 2
+  "Små grunnvannsuttak kan være mulig fra mindre breeelv- og elveavsetninger som ikke står i forbindelse med vassdrag/innsjø. Sand- og grusholdige morener, strandavsetninger og innsjø-/bresjøavsetninger med dominans av sand, samt skredmateriale kan også inngå."
+  "Antatt begrenset grunnvannspotensial" = 3
+  "Omfatter finkornet morene, hav- og fjordavsetninger og generelt tynne, usammenhengende løsmasseavsetninger, samt bart fjell og myr."
+  "Antatt ikke grunnvannspotensial i løsmassene" = 4
+  "Grunnvannspotensialet er ikke klassifisert. Løsmassekartleggingen har ikke tilstrekkelig detaljgrad."
+  "Ikke klassifisert" = 5
+}
+
+"beskriver avvik fra forventet kvalitet i kvartærgeologiske kart innenfor den kartlagte målestokken. Denne egenskapen gir veiledning om hvilke kartdata som skal brukes med varsomhet og sammn med tilleggsinformasjon fra andre datakilder."
+codelist LøsmasseAvvikKartdata {
+  "Ikke vurdert"
+  ikkeVurdert
+  "Stort avvik"
+  stortAvvik
+  "Middels avvik"
+  middelsAvvik
+  "Ingen eller lite avvik"
+  ingenLiteAvvik
+}
+
+"kvartærgeologiske formelementlinjer"
+codelist KvFormLinjetype {
+  "Ikke angitt" = 0
+  "Strømlinjeformet rygg i løsmasser og/eller berggrunn, orientert parallelt med isbevegelsesretningen. Hvis løsmasseryggen er akkumulert i le av oppstikkende berggrunn kan formen kalles knaus og hale."
+  "Drumlin" = 1
+  "Utydelig strømlinjeformet rygg i løsmasser og/eller berggrunn, orientert parallelt med isbevegelsesretningen. Hvis løsmasseryggen er akkumulert i le av oppstikkende berggrunn kan formen kalles knaus og hale."
+  "Drumlinoid rygg" = 2
+  "Ryggformet moreneavsetning dannet langs ytterkanten av en bre. Omfatter ende- og sidemorener."
+  "Randmorene" = 3
+  "Langstrakte strømlinjeformede rygger og furer i overflaten. Formene er orientert parallelt med tidligere isbevegelsesretning og er dannet under en isbre. Lavt relieff og liten bredde i forhold til lengde."
+  "Parallelle rygger og furer i overflaten" = 5
+  "Ryggform som dannes ved at løsmasser blir presset opp i sprekk i sålen av en isbre. Forbindes med stagnasjon av breen."
+  "Sprekkefyllrygg" = 7
+  "Morenerygger avsatt foran breen ved lite fremstøt eller stillstand av brefronten, i en periode med generell tilbaketrekning av breen"
+  "Tilbaketrekningsmorene" = 8
+  "Ryggformet moreneavsetning"
+  "Morenerygg" = 9
+  "Klar ryggform i løsmasser. Angir at materialet er avsatt i tunneler eller sprekker i eller under en bre. Dersom den ryggformete breelvavsetningen er stor nok til å danne figur på kartet brukes fargen for breelvavsetninger til å angi utbredelsen og eskersymbolet til å angi ryggformen."
+  "Esker (ryggformet breelvavsetning)" = 12
+  "Erosjonskant dannet av breelv"
+  "Breelvnedskjæring" = 13
+  "Smeltevannsløp dannet langs kanten av en bre (venstre side)"
+  "Bre-lateralt smeltevannsløp (spylerenne, venstre side) (2)" = 20
+  "Kanal i løsmasser dannet av smeltevann fra isbreer"
+  "Smeltevannsløp (spylerenne)" = 21
+  "Smeltevannsløp dannet langs kanten av en bre (høyre side)"
+  "Bre-lateralt smeltevannsløp (spylerenne, høyre side) (1)" = 22
+  "Smeltevannsspor dannet ved overløp mellom to høyder (passpunkt)"
+  "Smeltevannsløp over passpunkt" = 23
+  "Tørrlagt gjel utformet i fast fjell av smeltevann fra en isbre (venstre side)"
+  "Side av smeltevannsgjel (1)" = 24
+  "Tørrlagt gjel utformet i fast fjell av smeltevann fra en isbre (høyre side)"
+  "Side av smeltevannsgjel (2)" = 25
+  "Tørrlagt gjel, utformet i fast fjell av smeltevann fra en isbre"
+  "Smeltevannsgjel" = 26
+  "Fjelloverflate avspylt av smeltevann fra en isbre"
+  "Spylefelt" = 27
+  "Bratt skråning utformet i løsmasser avsatt med støtte mot en brekant"
+  "Iskontaktskråning" = 41
+  "Horisontal linje i landskapet som markerer ytterkanten av en tidligere bredemt sjø. Kan være utformet både i løsmasser og i fast fjell. Blir også kalt sete."
+  "Strandlinje fra bredemt sjø" = 42
+  "Voll av sorterte løsmasser. Dannet av bølgeaktivitet langs strandsonen i en bredemt sjø."
+  "Strandvoll fra bredemt sjø" = 43
+  "Avlange grøfter i løsmasser. Dannet av drivende isfjell i kontakt med bunnen av hav eller innsjø."
+  "Pløyespor fra isfjell" = 44
+  "Stor forsenkning i løsmasser. Dannet ved smelting av begravde isrester. Kalles også grytehull."
+  "Stor dødisgrop" = 45
+  "Forsenkning i løsmasser. Dannet ved at et grunnstøtt isfjell blir liggende i ro."
+  "Grop dannet av isfjell" = 46
+  "Vifteformet løsmasseavsetning, hovedsaklig formet av rennende smeltevann fra en isbre."
+  "Breelvvifte" = 47
+  "Skrent dannet i bakkant av snøleie"
+  "Nivasjonskant" = 51
+  "Bratt kant/skråning som avgrenser en terrasseflate i sorterte løsmasser. Dannet i brenært miljø."
+  "Terrassekant, glasial" = 52
+  "Bratt skråning dannet der en isbre har dratt med seg et flak av underlaget"
+  "Glasitektonisk skrent" = 53
+  "Kant dannet av rennende vann som har erodert ned i underlaget"
+  "Elve-/bekkenedskjæring" = 101
+  "Inaktiv kanal/løp, formet av rennende vann"
+  "Tidligere elve-/bekkeløp" = 102
+  "Kanal formet av fluvial erosjon under ekstremt stor vannføring"
+  "Flomløp" = 103
+  "Gjel utformet i fast fjell av vann"
+  "Gjel, elv/bekk" = 105
+  "Vifteformet løsmasseavsetning, hovedsaklig formet av rennende vann"
+  "Vifteform" = 106
+  "Dypt nedskåret, v-formet kanal i løsmasser"
+  "Ravine" = 107
+  "Bratt kant/skråning som avgrenser en terrasseflate i sorterte løsmasser"
+  "Terrassekant" = 108
+  "Nedskåret elve- eller bekkeløp, vannførende" = 109
+  "Nedskåret elve- eller bekkeløp, sjeldent vannførende" = 110
+  "Stort gjel (eller canyon) utformet av vann, i fast fjell (venstre side)"
+  "Stor gjel utformet av elv og/eller breelv (venstre side)" = 111
+  "Stort gjel (eller canyon) utformet av vann, i fast fjell (høyre side)"
+  "Stor gjel utformet av elv og/eller breelv (høyre side)" = 112
+  "Erosjonsgroper som dannes i elvebunn og på elvesletter i flomperioder."
+  "Strømgrop" = 113
+  "Kanal på sjøbunnen"
+  "Kanal, uspesifisert (under vann)" = 114
+  "Kløft eller sprekk i fast fjell på sjøbunnen"
+  "Fjellkløft (under vann)" = 115
+  "Side av en kanal på sjøbunnen, som definerer bredden av kanalen"
+  "Kanalside (under vann)" = 116
+  "Voll av sorterte løsmasser. Dannet av bølgeaktivitet langs en strandsone."
+  "Strandvoll" = 201
+  "Horisontal linje i landskapet som markerer en tidligere strandlinje. Utformet i løsmasser."
+  "Strandlinje utformet i løsmasser" = 202
+  "Horisontal linje i landskapet som markerer en tidligere strandlinje. Utformet i fast fjell."
+  "Strandlinje utformet i fast fjell" = 203
+  "Tydelig skrent i løsmasse eller fast fjell. Erodert av bølgeaktivitet i strandsone."
+  "Abrasjonskant" = 204
+  "Ytre grense av vifteformet skredavsetning. Ikke knyttet til en spesifikk skredprosess."
+  "Skredvifte, ytterkant" = 301
+  "Kanal i bratt skråning dannet av gjentatte skred av forskjellig type (snøskred, jordskred, steinsprang)"
+  "Skredløp, tydelig" = 302
+  "Snøskredvoll" = 303
+  "Snøskredtunge" = 304
+  "Ytre grense av fjellskredavsetning"
+  "Front av fjellskredavsetning" = 305
+  "Bratt skrent som markerer løsnekant av et skred. Kan være dannet av forskjellige typer skred i både løsmasser og fast fjell."
+  "Skredkant" = 306
+  "Kanal i løsmasser dannet som følge av jord- eller flomskred"
+  "Jord- og flomskredløp" = 307
+  "Grop dannet ved foten av skråning i sjøen pga. skred"
+  "Nedslagsgrop (maringeologi)" = 308
+  "Bakkant av flakformet skred på sjøbunnen"
+  "Skredkant, flak (maringeologi)" = 309
+  "Front av et løsmasseskred. Viser utstrekning av en skredvifte på sjøbunnen."
+  "Skredfront (maringeologi)" = 310
+  "Tydelig løp, erodert gjennom gjentatte snøskred"
+  "Snøskredløp" = 311
+  "Små rygger langs jord- og flomskredløp"
+  "Jord- og flomskredslevée" = 312
+  "Kant i løsmassedekket langs skredløp. Dannet av gjentatte skred langs samme løp."
+  "Skrederosjonskant" = 313
+  "Rekker av steiner orientert nedover en skråning grunnet gjentatte fryse- og tineprosesser. Fremstår som striper nedover fjellsider."
+  "Steinstriper" = 350
+  "Ryggform i løsmasser. Primært brukt for rygger dannet ved avsetning eller deformasjon, ikke for ryggformer som har oppstått som følge av erosjon."
+  "Rygg" = 351
+  "Fordypning i løsmasser dannet ved vinderosjon. Kan være flere meter bred og dyp."
+  "Deflasjonsgrop" = 352
+  "Avgrensning av en enkelt haug eller rygg i løsmasser"
+  "Markert haug eller rygg" = 353
+  "Nedskjæring i løsmasser"
+  "Nedskjæring i løsmasser (maringeologi)" = 501
+  "Regionalt utstrakt, linjeformet landskapstrekk som antas å avspeile svakhetsstrukturer eller inhomogeniteter i jordskorpen"
+  "Lineament (maringeologi)" = 502
+  "Sandbølge eller sanddyne dannet av strømmende vann eller vind"
+  "Sandbølge (maringeologi)" = 503
+  "Horisont med grunnvannsutslag"
+  "Kildehorisont" = 552
+  "Rettlinjet form i landoverflaten, som oftest synlig som en bratt skrent. Tolket som en forkastning med antatt aktivitet i glasial eller postglasial tid, basert på påvist deformasjon og skred/utglidninger av glasiale eller postglasiale løsmasser."
+  "Forkastningslinje med antatt glasial og/eller postglasial aktivitet" = 601
+  "Haug- og ryggformet terreng som dannes når isbreen drar med seg og senere legger igjen store flak av underlaget"
+  "Glasitektonisk haug (maringeologi)" = 911
+  "Forsenkning som dannes når isbreen beveger seg framover underlaget og drar med seg store flak av underlaget"
+  "Glasitektonisk grop (maringeologi)" = 913
+  "Rygg, uspesifisert"
+  "Rygg, uspesifisert (maringeologi)" = 920
+  "Renner på havbunnen dannet av bunnstrømmer"
+  "Strømrenne (maringeologi)" = 921
+  "Renne, uspesifisert"
+  "Renne, uspesifisert (maringeologi)" = 922
+  "Stor, bølgelignende landform på havbunnen dannet av bunnstrømmer. Toppen av bølgen er vanligvis orientert vinkelrett på strømretningen. Sedimentbølger består oftest av en blanding av slam, silt og sand, men kan og inneholde grus."
+  "Sedimentbølge (maringeologi)" = 923
+  "Korallrev"
+  "Korallrev (maringeologi)" = 924
+  "Bruddflate der det har foregått målbar/visuell forskyving av bergartene. Bevegelsesretningen på forskyvningen mellom forkastningsblokkene definerer betegnelsen for forkastningstypen, deriblant normal-, revers-, skrå- og sidelengsforkastning."
+  "Forkastning (maringeologi)" = 925
+  "Smal fordypning i havbunnen, som dannes ved nedsynkning av sedimenter pga. forkastning, utslipp av gass fra oppløsning av gasshydrater, eller svekket stabilitet av skråning etter utglidning av et skred."
+  "Sprekk (maringeologi)" = 926
+  "Kant av usikker opprinnelse i løsmasser (f.eks. pga. skred, strøm eller en kombinasjon)"
+  "Kant, uspesifisert (maringeologi)" = 927
+  "Forkastningsrygg er en forhøyning/rygg som dannes når berggrunnen brytes opp og forskyves langs sprø deformasjonssoner. Forflyttingen kan ha gått i flere forskjellige retninger, men har resultert i markerte rygger i terrenget."
+  "Forkastningsrygg (maringeologi) " = 928
+  "Ankerspor på sjøbunnen"
+  "Ankerspor (maringeologi)" = 930
+  "Kabel"
+  "Kabel (maringeologi)" = 931
+  "Rørledning"
+  "Rørledning (maringeologi)" = 932
+  "Kanal dannet under isdekke, der smeltevann under høyt trykk har erodert daler ned i underliggende sedimenter og/eller sedimentære bergarter"
+  "Tunneldal" = 933
+  "Kileformet rygg dannet ved brefronten i perioder av stillstand eller korte fremstøt av breen."
+  "Grunningssonekile" = 970
+}
+
+"kvartærgeologiske formelementpunkter"
+codelist KvFormPunkttype {
+  "Strømlinjeformet rygg i løsmasser og/eller berggrunn, orientert parallelt med isbevegelsesretningen. Hvis løsmasseryggen er akkumulert i le av oppstikkende berggrunn kan formen kalles knaus og hale. Brukes i målestokk 1:250 000 eller mindre."
+  "Drumlin" = 201
+  "Utydelig strømlinjeformet rygg i løsmasser og/eller berggrunn, orientert parallelt med isbevegelsesretningen. Hvis løsmasseryggen er akkumulert i le av oppstikkende berggrunn kan formen kalles knaus og hale. Brukes i målestokk 1:250.000 eller mindre."
+  "Drumlinoid rygg" = 202
+  "Langstrakte strømlinjeformede rygger og furer i overflaten. Formene er orientert parallelt med tidligere isbevegelsesretning og er dannet under en isbre. Lavt relieff og liten bredde i forhold til lengde. Brukes i målestokk 1:250.000 eller mindre."
+  "Parallelle rygger og furer i overflaten" = 203
+  "Bølgende rygger av hovedsakelig morenemateriale, orientert på tvers av brebevegelsen. Forekommer ofte i nær relasjon til områder med drumliner. Brukes i målestokk 1:250.000 eller mindre."
+  "Rogenmorene" = 204
+  "Trekantformet eller tungformet haug som er orientert parallelt med tidligere isbevegelsesretning.  Murtoos har en sandig eller grusig diamikton, men kan også inneholde deler av lagdelt sortert sand og/eller silt. Dannelsen av murtoo er knyttet til smeltevannsdrenering ved bresålen. Murtoo defineres ut fra opptreden i grupper på fem eller flere enkelt-landformer."
+  "Murtoo" = 205
+  "Furer i fjelloverflaten. Furene ble dannet under en isbre og er orientert parallelt med tidligere isbevegelsesretning. Isbevegelse mot observasjonspunktet."
+  "Isskuringsstriper, isbevegelse mot observasjonspunktet" = 211
+  "Furer i fjelloverflaten. Furene ble dannet under en isbre og er orientert parallelt med tidligere isbevegelsesretning. Furene representerer to mulige isbevegelsesretninger."
+  "Isskuringsstriper, to mulige isbevegelsesretninger" = 212
+  "Furer i fjelloverflaten. Furene ble dannet under en isbre og er orientert parallelt med tidligere isbevegelsesretning. Aldersrelasjon ukjent. Isbevegelse mot observasjonspunktet."
+  "Isskuringsstriper, relativ alder ikke fastlagt" = 213
+  "Furer i fjelloverflaten. Furene ble dannet under en isbre og er orientert parallelt med tidligere isbevegelsesretning. Isbevegelsen var innenfor den angitte sektoren. Isbevegelse mot observasjonspunktet."
+  "Isskuringsstriper innenfor den angitte sektoren" = 214
+  "Furer i fjelloverflaten. Furene ble dannet under en isbre og er orientert parallelt med tidligere isbevegelsesretning. Yngste isbevegelsesretning. Isbevegelse mot observasjonspunktet."
+  "Kryssende isskuringsstriper (relativ alder 1)" = 215
+  "Furer i fjelloverflaten. Furene ble dannet under en isbre og er orientert parallelt med tidligere isbevegelsesretning. Nest yngste isbevegelsesretning. Isbevegelse mot observasjonspunktet."
+  "Kryssende isskuringsstriper, økende antall haker med økende relativ alder (relativ alder 2)" = 216
+  "Furer i fjelloverflaten. Furene ble dannet under en isbre og er orientert parallelt med tidligere isbevegelsesretning. Tredje yngste isbevegelsesretning. Isbevegelse mot observasjonspunktet"
+  "Kryssende isskuringsstriper, økende antall haker med økende relativ alder (relativ alder 3)" = 217
+  "Furer i fjelloverflaten. Furene ble dannet under en isbre og er orientert parallelt med tidligere isbevegelsesretning. Fjerde yngste isbevegelsesretning. Isbevegelse mot observasjonspunktet."
+  "Kryssende isskuringsstriper, økende antall haker med økende relativ alder (relativ alder 4)" = 218
+  "Furer i fjelloverflaten. Furene ble dannet under en isbre og er orientert parallelt med tidligere isbevegelsesretning. Femte yngste isbevegelsesretning. Isbevegelse mot observasjonspunktet."
+  "Kryssende isskuringsstriper, økende antall haker med økende relativ alder (relativ alder 5)" = 219
+  "Furer i fjelloverflaten. Furene ble dannet under en isbre og er orientert parallelt med tidligere isbevegelsesretning. Sjette yngste isbevegelsesretning. Isbevegelse mot observasjonspunktet."
+  "Kryssende isskuringsstriper, økende antall haker med økende relativ alder (relativ alder 6)" = 220
+  "Dominerende retningsorientering av avlange steiner innenfor klart avgrensede stratigrafiske enheter indikerer tidligere isbevegelsesretning."
+  "Steinorientering i morene" = 221
+  "Dominerende retningsorientering av avlange steiner innenfor klart avgrensede stratigrafiske enheter indikerer tidligere isbevegelsesretning. To mulige retninger er indikert."
+  "Steinorientering i morene, to mulige isbevegelsesretninger" = 222
+  "Dominerende retningsorientering av avlange steiner innenfor klart avgrensede stratigrafiske enheter indikerer tidligere isbevegelsesretning."
+  "Steinorientering, relativ alder ikke fastlagt" = 223
+  "Yngste isbevegelsesretning"
+  "Steinorientering, økende antall haker med økende relativ alder (relativ alder 1)" = 224
+  "Nest yngste isbevegelsesretning"
+  "Steinorientering, økende antall haker med økende relativ alder (relativ alder 2)" = 225
+  "Eldste isbevegelsesretning"
+  "Steinorientering, økende antall haker med økende relativ alder (relativ alder 3)" = 226
+  "Bueformet bruddmerke på isskurt bergoverflate. Buen er konveks i isbevegelsesretningen."
+  "Sigdbrudd, isbevegelse mot observasjonspunktet" = 231
+  "Sprekkemønster på en jevnt skrånende bergoverflate. Sprekkene danner buer som konkave i isbevegelsesretningen."
+  "Parabelriss, isbevegelse mot observasjonspunktet" = 232
+  "Glattskurt, avlang overflateform i fast fjell, dannet ved erosjon under is. Asymmetrisk form orientert parallelt med isbevegelsesretningen, med slak, blankskurt støtside og bratt, kantete leside. Også kalt hvalskrottfjell."
+  "Rundsva, observasjonspunktet i pilspissen" = 233
+  "Haug av breelvmateriale, opprinnelig avsatt i et hulrom i en bre. Kan ha terrasseform hvis materialet ble avsatt langs en iskant."
+  "Kame (haugformet breelvavsetning)" = 234
+  "Tydelig forsenkning i løsmasser dannet ved smelting av begravde isbrerester. Også kalt grytehull. Kan også symboliseres med linjesymbol, avhengig av detaljgrad ved kartlegging."
+  "Dødisgrop" = 241
+  "Tydelig ryggform i løsmasser. Brukes i målestokk 1:250.000 eller mindre."
+  "Rygg" = 242
+  "Forsenkning dannet ved at et grunnstøtt isfjell ble liggende i ro. Tidligere også kalt synkegrop."
+  "Grop dannet av isfjell" = 243
+  "Dype nedskjæringer i fjell der dannelsen er usikker eller kompleks. Brukes i målestokk 1:250.000 eller mindre."
+  "Gjel utformet av smeltevann" = 244
+  "Brukes i målestokk 1:250.000 eller mindre."
+  "Flomløp/smeltevannsløp" = 246
+  "Furer i fjelloverflaten. Furene ble dannet under en isbre og er orientert parallelt med tidligere isbevegelsesretning."
+  "Isskuringsstriper innenfor sektoren, kryssende, relativ alder 1 (1)" = 260
+  "Furer i fjelloverflaten. Furene ble dannet under en isbre og er orientert parallelt med tidligere isbevegelsesretning."
+  "Isskuringsstriper innenfor sektoren, kryssende, relativ alder 2 (1)" = 261
+  "Furer i fjelloverflaten. Furene ble dannet under en isbre og er orientert parallelt med tidligere isbevegelsesretning."
+  "Isskuringsstriper innenfor sektoren, kryssende, relativ alder 3 (1)" = 262
+  "Furer i fjelloverflaten. Furene ble dannet under en isbre og er orientert parallelt med tidligere isbevegelsesretning."
+  "Isskuringsstriper innenfor sektoren, kryssende, relativ alder 4 (1)" = 263
+  "Furer i fjelloverflaten. Furene ble dannet under en isbre og er orientert parallelt med tidligere isbevegelsesretning."
+  "Isskuringsstriper innenfor sektoren, kryssende, relativ alder 5 (1)" = 264
+  "Furer i fjelloverflaten. Furene ble dannet under en isbre og er orientert parallelt med tidligere isbevegelsesretning."
+  "Isskuringsstriper innenfor sektoren (2)" = 265
+  "Furer i fjelloverflaten. Furene ble dannet under en isbre og er orientert parallelt med tidligere isbevegelsesretning."
+  "Isskuringsstriper innenfor sektoren, kryssende, relativ alder 1 (2)" = 266
+  "Furer i fjelloverflaten. Furene ble dannet under en isbre og er orientert parallelt med tidligere isbevegelsesretning."
+  "Isskuringsstriper innenfor sektoren, kryssende, relativ alder 2 (2)" = 267
+  "Furer i fjelloverflaten. Furene ble dannet under en isbre og er orientert parallelt med tidligere isbevegelsesretning."
+  "Isskuringsstriper innenfor sektoren, kryssende, relativ alder 3 (2)" = 268
+  "Furer i fjelloverflaten. Furene ble dannet under en isbre og er orientert parallelt med tidligere isbevegelsesretning."
+  "Isskuringsstriper innenfor sektoren, kryssende, relativ alder 4 (2)" = 269
+  "Furer i fjelloverflaten. Furene ble dannet under en isbre og er orientert parallelt med tidligere isbevegelsesretning."
+  "Isskuringsstriper innenfor sektoren, kryssende, relativ alder 5 (2)" = 270
+  "Små dyneformer i områder med eolisk (vindtransportert) sand. Kan også symboliseres med linjesymbolet \"markert haug eller rygg\", avhengig av detaljgrad ved kartlegging."
+  "Liten flygesanddyne" = 303
+  "Sanddyner" = 304
+  "Område karakterisert av mindre hauger og tilfeldig orienterte, korte rygger. Symbolet representerer kun former og er ikke knyttet til spesifikk dannelsesprosess. Symbolet brukes ofte i områder preget av dødisformer"
+  "Haug og ryggformet overflate" = 305
+  "Løsnekant etter skred i løsmasser. Kan også symboliseres med linjesymbolet «skredkant», avhengig av detaljgrad ved kartlegging."
+  "Liten utglidning" = 307
+  "P-form betyr plastisk form og viser til breisens egenskaper under dannelse av slike erosjonsformer i fast fjell. P-former er antatt erodert av is og vann under høyt trykk. Symbolet kan representere enkeltformer eller et område med mange former."
+  "P-former i fjelloverflaten" = 311
+  "Skålformet fordypning i fjelloverflaten, som regel med større dybde enn bredde. Dannet over tid ved erosjon i fjell på grunn av at stein eller grus settes i roterende bevegelse av strømmende vann. De fleste større jettegryter knyttes til smeltevann under siste istid, men prosessen er også aktiv i dag. Symbolet kan representere enkeltformer eller et område med mange former."
+  "Jettegryte" = 312
+  "Områder med tydelige groper og grotter dannet ved vannoppløsning av kalkholdig berg."
+  "Karst" = 313
+  "Område sterkt preget av tuedannelse i overflaten. Kan være knyttet til frostaktivitet, gjerne i kombinasjon med våtmark."
+  "Tuemark" = 321
+  "Opptil flere meter høy torvhaug med en kjerne av is."
+  "Pals" = 322
+  "Overflate med polygonformete mønstre. Mønstrene er oppstått i permafrostmiljø som følge av gjentatt iskilsdannelse i sprekker i bakken."
+  "Polygonmark" = 323
+  "Tungeform i en skrånende overflate. Formen har oppstått på grunn av jordsig og buer ned skråningen."
+  "Sigejordstunge (solifluksjonstunge)" = 324
+  "Kjegleformet haug i permafrostområde som har oppstått på grunn av fokusert isdannelse i bakken. Kan være flere titalls meter høy og flere hundre meter bred."
+  "Pingo" = 325
+  "Sirkulær fordypning på sjøbunnen som skyldes gassutsiving eller væskeutsiving."
+  "Pockmark, sirkulær" = 901
+  "Oval fordypning på sjøbunnen som skyldes gassutsiving eller væskeutsiving."
+  "Pockmark, langstrakt" = 902
+  "Undersjøisk rygg dannet av koraller og andre organismer"
+  "Korallrev" = 903
+  "Domform som dannes ved at salt eller leir trenger seg opp gjennom overliggende tyngre lag"
+  "Diapir" = 904
+  "Blokk" = 905
+  "Bombekrater" = 906
+  "Vrak" = 907
+  "Fordypning av uspesifisert opprinnelse"
+  "Grop" = 908
+  "Forhøyning av uspesifisert opprinnelse"
+  "Haug" = 909
+}
+
+"kvartærgeologiske symboler som ikke er formelementer"
+codelist AndreKvSymbol {
+  "Ikke angitt" = 0
+  "Erosjon i underliggende materiale ved vindaktivitet"
+  "Vindabrasjon" = 301
+  "Liten fjellblotning" = 401
+  "Områder hvor mer enn ca. 20% av overflaten er dekket av blokk. Symbolet kan brukes på ulike jordarter."
+  "Høyt blokkinnhold i overflaten" = 402
+  "Beliggenheten av en enkelt blokk på mindre enn ca. 10 m3."
+  "Enkelt blokk, mindre enn ca 10 m3" = 404
+  "Beliggenheten av en enkelt blokk større enn ca. 10 m3."
+  "Enkelt stor blokk, større enn ca 10 m3" = 405
+  "Den opprinnelige avsetningstypen er i sterk grad endret av frysing og tining."
+  "Overflate sterkt påvirket av frostprosesser" = 406
+  "Områder der overflaten består av grovere materiale enn dypereliggende masser. Dette skyldes først og fremst utvasking på grunn av smeltevann."
+  "Utvasket overflatelag, underliggende masser er mer finkornete" = 407
+  "Brukes hvor opprinnelige løsmassetyper er sterkt påvirket av flomvann i forbindelse med bresjøtapning"
+  "Flompåvirkning bresjøtapning" = 408
+  "Tsunamiavsetning" = 409
+  "Markert forsenkning i løsmasse, dannet der snøskred med stor kraft treffer slakere områder."
+  "Grop dannet av snøskred" = 410
+  "Leirskredavsetning" = 411
+  "Steinsprang og fjellskred" = 412
+  "Løsmasseskred i bratt terreng"
+  "Jord- og flomskredavsetning" = 413
+  "Aktiv elve-/bekke- eller grunnvannserosjon i et lite område" = 414
+  "Snøskredavsetning" = 417
+  "Snøskredtunge" = 418
+  "Områder hvor utplanering av den opprinnelige overflata er registrert"
+  "Bakkeplanering" = 419
+  "Tilført eller sterkt menneskepåvirkete løsmasser"
+  "Fyllmasse" = 420
+  "Erosjon av sørpeskred" = 421
+  "Sørpeskredavsetning" = 422
+  "Blokk transportert som steinsprang/steinskred"
+  "Steinsprang-/steinskredsblokk" = 451
+  "Skjellbanke eller løsmasser med høyt innslag av skjellsand."
+  "Skjellokalitet" = 501
+  "Mulig skjellsandforekomst" = 502
+  "Påvist skjellsandforekomst" = 503
+  "Uttak av løsmasser med noenlunde regelmessig drift"
+  "Massetak i drift" = 504
+  "Uttak av løsmasser hvor driften er sporadisk eller nedlagt."
+  "Massetak, nedlagt eller i sporadisk drift" = 505
+  "Kildeutspring. Benyttes for å angi stedet hvor grunnvannet kommer i dagen"
+  "Kilde (Grunnvannsutslag)" = 551
+  "Horisont med grunnvannsutslag"
+  "Kildehorisont" = 552
+  "Fossilfunnsted" = 602
+  "Radiokarbon-datering med referanse" = 603
+  "Prøvelokalitet med referanse" = 610
+  "Prøvelokalitet for kornfordelingsanalyse" = 611
+  "Prøvelokalitet for mekanisk styrke (sprøhet/flisighetsanalyse)" = 612
+  "Prøvelokalitet for bergarts- og mineralinnhold analyse" = 613
+  "Prøvelokalitet for andre formål (betong, abrasjon ol.)" = 614
+  "Boring med referanse" = 615
+  "(SE=seismikk, GR=georadar)"
+  "Geofysisk profil med referanse" = 616
+  "Elektrisk motstandsmåling med referanse" = 617
+  "Avsetning domineres av leir"
+  "Leir" = 701
+  "Avsetning domineres av siltig leir"
+  "Siltig leir" = 702
+  "Avsetning domineres av leirig silt"
+  "Leirig silt" = 703
+  "Avsetning domineres av silt"
+  "Silt" = 704
+  "Avsetning domineres av sandig silt"
+  "Sandig silt" = 705
+  "Avsetning domineres av siltig sand"
+  "Siltig sand" = 706
+  "Avsetning domineres av sand"
+  "Sand" = 707
+  "Avsetning domineres av grusig sand"
+  "Grusig sand" = 708
+  "Avsetning domineres av sandig grus"
+  "Sandig grus" = 709
+  "Avsetning domineres av grus"
+  "Grus" = 710
+  "Avsetning domineres av steinig grus"
+  "Steinig grus" = 711
+  "Avsetning domineres av grusig stein"
+  "Grusig stein" = 712
+  "Avsetning domineres av stein"
+  "Stein" = 713
+  "Avsetning domineres av blokk"
+  "Blokk" = 714
+  "Angir steder der stein/blokk har blitt ryddet fra jorder og lagt i hauger (røys)"
+  "Rydningsrøys" = 720
+  "Grunn grusgrop (depresjon)" = 801
+  "Gassutsivingsgrop, sirkulær" = 802
+  "Gassutsivingsgrop, avlang" = 803
+  "Fjellrester fra forvitring i prekvartær tid, indikerer lite glasial erosjon"
+  "Tor-former" = 901
+  "Små forvitringsgroper i blokker eller fast fjell. Ofte relatert til saltforvitring i tidligere eller dagens strandsone, men eksakt genese er ikke kjent."
+  "Tafoni" = 902
+}
+
+"type avsetning eller landskapsform registreringen er basert på"
+codelist MarinGrenseType {
+  "MGtype ikke angitt"
+  "Uspesifisert" = 0
+  "MG bedømt ut fra høyde på glasifluvial avsetning"
+  "Glasifluvial avsetning" = 1
+  "MG bedømt ut fra høyde på strandavsetning"
+  "Strandavsetning" = 2
+  "MG bedømt ut fra høyde på spor etter marin abrasjon"
+  "Marin abrasjon" = 3
+  "MG bedømt ved analyser i isolasjonsbasseng"
+  "Isolasjonsbasseng" = 4
+  "MG bedømt på annen måte"
+  "Annet" = 5
+}
+
+"høyeste havnivå etter siste istid"
+codelist MarinGrenseRegistreringstype {
+  "Teoretisk marin grense (m.o.h.)" = 600
+  "MG, angir det høyeste havnivået under/etter isavsmeltningen. På steder hvor den lar seg bestemme nøyaktig, blir høyden oppgitt i m.o.h."
+  "Observert marin grense (m.o.h.)" = 601
+}
+
+"hvor sikkert et geologisk objekt er påvist i terrenget, eller hvilken metode som ligger til grunn for å påvisningen/registreringen"
+codelist Påvisningstype {
+  "Ikke spesifisert" = 0
+  "Sikker påvisning/observasjon" = 1
+  "Usikker påvisning/observasjon" = 2
+  "Konstruert avgrensning" = 3
+  "Påvisningstype 4" = 4
+  "Dårlig synlig avgrensning i terrenget" = 5
+  "Påvisningstype 6" = 6
+  "Tolket avgrensning/registrering" = 7
+  "Flyfototolket objekt eller delobjekt" = 8
+  "Observasjon med usikker geografisk beliggenhet" = 9
+  "Avgrensning ikke basert på geologi" = 10
+  "Påvisningstype 11" = 11
+  "Påvisningstype 12" = 12
+  "Påvisningstype 13" = 13
+  "Påvisningstype 14" = 14
+  "Påvisningstype 21" = 21
+  "Påvisningstype 22" = 22
+  "Påvisningstype 23" = 23
+  "Påvisningstype 24" = 24
+  "Påvisningstype 25" = 25
+  "Påvisningstype 26" = 26
+  "Påvisningstype 27" = 27
+  "Påvisningstype 28" = 28
+  "Påvisningstype 29" = 29
+  "Avgrensningen er foretatt ut fra tolkning basert på tilgjengelige batymetriske data (varierende oppløsning), litteratur og kart" = 30
+  "Påvisningstype 31" = 31
+  "Påvisningstype 32" = 32
+  "Påvisningstype 33" = 33
+}
+// Only the codes with a name in the data have one here; the others are listed as "Påvisningstype <kode>".
+
+"kvaliteten på registrering/kartlegging av tema sett i forhold til faktiske forhold i naturen. Ulik tematisk oppløsning/generaliseringsgrad kan være styrt av temaets samfunnsmessige betydning, områdets arealmessige betydning eller prosjektets økonomi. Med nøyaktighet i denne sammenheng menes hvor korrekt registreringen avspeiler objektets posisjon i naturen og presisjonen i valg av tematisk innhold i forhold til generalisering\r\nMerknad: Tematisk oppløsning/generaliseringsgrad kan være styrt av temaets samfunnsmessige betydning, områdets arealmessige betydning eller prosjektets målsetning"
+codelist Temakvalitet {
+  dårlig
+  noeDårlig
+  noksåGod
+  god
+  megetGod
+  særdelesGod
+}
+
+"objektets beliggenhet i forhold til jordoverflaten\r\nEksempel:\r\nPå bro, i tunnel, inne i et bygningsmessig anlegg, etc."
+codelist Medium {
+  "Alltid i vann"
+  alltidIVann
+  iBygning
+  iLuft
+  "På isbre"
+  påIsbre
+  "På sjøbunnen"
+  påSjøbunnen
+  "På terrenget/på bakkenivå"
+  påTerrenget
+  påVannoverflaten
+  "Tidvis under vann"
+  tidvisUnderVann
+  "Ukjent"
+  ukjent
+  underIsbre
+  "Under sjøbunnen"
+  underSjøbunnen
+  "Under terrenget"
+  underTerrenget
+}
+
+"type kartbladinndeling"
+codelist Karttype {
+  Norge250000ngo1948
+  Norge250000utm
+  lokaltNettAsker
+  lokaltNettBergen_Askøy
+  lokaltNettBodø
+  lokaltNettBærum
+  lokaltNettDrammen
+  lokaltNettKristiansund
+  lokaltNettLillehammer
+  lokaltNettOslo
+  lokaltNettTrondheim
+  lokaltNettÅlesund
+  m711euref89
+  m711ngo1948
+  møre56A
+  møre56B
+  møre64A
+  møre64B
+  turkart50000euref89
+  øk10000euref89
+  øk1000euref89
+  øk1000ngo1948
+  øk20000euref89
+  øk2000euref89
+  øk5000euref89
+  øk5000ngo1948
+  øk500euref89
+  øk500ngo1948
+}
+
+"justering/endring av en automatisk klassifikasjon av geologisk tema"
+codelist GeolTemajustering {
+  ikkeJustertTema
+  justertTema
+}

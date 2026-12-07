@@ -1,0 +1,200 @@
+model no.ngu.losmasse
+
+import no.ngu.losmasse.builtins
+import no.ngu.losmasse.generelle_typer
+import no.ngu.losmasse.kodelister
+
+// One model for the three publications Løsmasse detaljert, lokalt and regionalt: their schemas are
+// the same. The service gives every type an integer key (objid) and a type name (objtype), which
+// the model leaves out (the identity is identifikasjon, as in the other examples).
+// LøsmasseFlate is not a LøsmasseObjekt: it lacks kvalitet, temakvalitet and geolPåvisningstype.
+
+"felles egenskaper for kartlagte løsmasseobjekter (linjer og punkter)"
+abstract feature LøsmasseObjekt {
+  "unik identifikasjon av et objekt"
+  identity identifikasjon: Identifikasjon
+  "dato når en representasjon av objektet i digital form første gang ble etablert\r\nMerknad:\r\nFørsteDigitaliseringsdato kan skille seg fra førsteDatafangstdato ved at den første datafangsten skjedde analogt og gjort om til digital form senere i en produksjonsprosess.\r\nEventuelt at innlegging i databasen skjedde på et senere tidspunkt enn registreringen /observasjonen / målingen av objektet."
+  førsteDigitaliseringsdato?: Date
+  "dato for siste endring på objektetdataene\r\nMerknad: \r\nOppdateringsdato kan være forskjellig fra Datafangsdato ved at data som er registrert kan bufres en kortere eller lengre periode før disse legges inn i datasystemet (databasen).\r\n-Definition-\r\nDate and time at which this version of the spatial object was inserted or changed in the spatial data set."
+  oppdateringsdato?: Date
+  "dato for uttak fra en database\r\nMerknad:\r\nSkiller seg fra Kopidato ved at en ikke skiller på om det er uttak fra en originaldatabase eller en kopidatabase."
+  datauttaksdato: Date
+  "kvaliteten på registrering/kartlegging av tema sett i forhold til faktiske forhold i naturen. Ulik tematisk oppløsning/generaliseringsgrad kan være styrt av temaets samfunnsmessige betydning, områdets arealmessige betydning eller prosjektets økonomi. Med nøyaktighet i denne sammenheng menes hvor korrekt registreringen avspeiler objektets posisjon i naturen og presisjonen i valg av tematisk innhold i forhold til generalisering\r\nMerknad: Tematisk oppløsning/generaliseringsgrad kan være styrt av temaets samfunnsmessige betydning, områdets arealmessige betydning eller prosjektets målsetning"
+  temakvalitet?: Temakvalitet
+  "beskriver det målestokksområdet hvor dataene er best egnet. Egenskapen viser målestokktallet, eksempel: 1:50 000 = 50000.\r\nObjekter kan være utvalgt, plassert eller generalisert i forhold til egnet målestokk.\r\nDenne egenskapen kan benyttes for å velge hvilke objekter som skal tegnes ut i ulike målestokker."
+  egnetMålestokk?: Integer
+  "hvor sikkert et geologisk objekt er påvist i terrenget, eller hvilken metode som ligger til grunn for å påvisningen/registreringen"
+  geolPåvisningstype?: Påvisningstype
+  "referanse til opphavsmaterialet, kildematerialet, organisasjons/publiseringskilde\r\nMerknad:\r\nKan også beskrive navn på person og årsak til oppdatering"
+  opphav?: CharacterString
+  "beskrivelse av kvaliteten på stedfestingen"
+  kvalitet?: Posisjonskvalitet
+  "objektets beliggenhet i forhold til jordoverflaten\r\nEksempel:\r\nPå bro, i tunnel, inne i et bygningsmessig anlegg, etc."
+  medium?: Medium
+}
+
+"generell avgrensningslinje, f.eks. mellom datasett med ulik kvalitet, innhold eller detaljering"
+feature Dataavgrensning extends LøsmasseObjekt {
+  "forløp som følger overgang mellom ulike fenomener"
+  geometry grense: Kurve
+}
+
+"linje for å dele opp store flateobjekter\r\nMerknad:\r\nEn del produktspesifikasjoner benytter spesifikke fiktive delelinjer."
+feature FiktivDelelinje extends LøsmasseObjekt {
+  "forløp som følger overgang mellom ulike fenomener"
+  geometry grense: Kurve
+}
+
+"avgrensningslinje for et kart som dekker et nærmere angitt geografisk område, ofte basert på en offentlig kartbladinndeling"
+feature Kartbladkant extends LøsmasseObjekt {
+  "forløp som følger overgang mellom ulike fenomener"
+  geometry grense: Kurve
+  "type kartbladinndeling"
+  karttype?: Karttype
+}
+
+"avgrensning av ulike typer løsmasser (jordarter)"
+feature LøsmasseGrense extends LøsmasseObjekt {
+  "forløp som følger overgang mellom ulike fenomener"
+  geometry grense: Kurve
+  "beskriver avvik fra forventet kvalitet i kvartærgeologiske kart innenfor den kartlagte målestokken. Denne egenskapen gir veiledning om hvilke kartdata som skal brukes med varsomhet og sammn med tilleggsinformasjon fra andre datakilder."
+  løsmasseAvvikKartdata?: LøsmasseAvvikKartdata
+}
+
+"avgrensningslinje for et temakart"
+feature Temakartavgrensning extends LøsmasseObjekt {
+  "forløp som følger overgang mellom ulike fenomener"
+  geometry grense: Kurve
+}
+
+"observert overflateform med lineær utstrekning\r\nEksempel: Terrassekant, vifte, haug, rygg"
+feature LøsmasseOverflateformLinje extends LøsmasseObjekt {
+  "forløp som følger objektets sentrale del"
+  geometry senterlinje: Kurve
+  "kvartærgeologiske formelementlinjer"
+  kvFormLinjetype: KvFormLinjetype
+}
+
+"diverse kvartærgeologiske punkter"
+feature LøsmasseAndrePkt extends LøsmasseObjekt {
+  "sted som objektet eksisterer på"
+  geometry posisjon: Punkt
+  "kvartærgeologiske symboler som ikke er formelementer"
+  andreKvSymbol?: AndreKvSymbol
+  "verdi på måling i horisontalplanet (0-360°). Angir stupretning for linjestrukturer og strøkretning (i henhold til høyrehåndsregelen) for planstrukturer."
+  geolHorisontalverdi?: Integer
+}
+
+"punkter som beskriver kornstørrelse i området som de er plassert innenfor. Punktene har ikke en absolutt plassering, men er kartografisk plassert i det området som beskrives."
+feature LøsmasseKornstørrelsePkt extends LøsmasseObjekt {
+  "sted som objektet eksisterer på"
+  geometry posisjon: Punkt
+  "kvartærgeologiske symboler som ikke er formelementer"
+  andreKvSymbol?: AndreKvSymbol
+}
+
+"punkter som beskriver overflatens karakter i området som de er plassert innenfor. Punktene har ikke en absolutt plassering, men er kartografisk plassert i det området som beskrives."
+feature LøsmasseOverflateEgenskapPkt extends LøsmasseObjekt {
+  "sted som objektet eksisterer på"
+  geometry posisjon: Punkt
+  "kvartærgeologiske symboler som ikke er formelementer"
+  andreKvSymbol?: AndreKvSymbol
+}
+
+"punktobservasjon av overflateform i løsmassene\r\nEksempel: Dødisgrop, haug"
+feature LøsmasseOverflateformPkt extends LøsmasseObjekt {
+  "sted som objektet eksisterer på"
+  geometry posisjon: Punkt
+  "kvartærgeologiske formelementpunkter"
+  kvFormPunkttype: KvFormPunkttype
+  "kvartærgeologiske løsmassetyper (jordartstyper)"
+  løsmassetype?: Løsmassetype
+  "verdi på måling i horisontalplanet (0-360°). Angir stupretning for linjestrukturer og strøkretning (i henhold til høyrehåndsregelen) for planstrukturer."
+  geolHorisontalverdi?: Integer
+}
+
+"små løsmasseavsetninger. Lokalitet for angivelse av løsmassetype som\r\nSymbol der utbredelsen er for liten til å registrere den som areal med hensyn til målestokken det er kartlagt i."
+feature LøsmasseTypePkt extends LøsmasseObjekt {
+  "sted som objektet eksisterer på"
+  geometry posisjon: Punkt
+  "kvartærgeologiske løsmassetyper (jordartstyper)"
+  løsmassetype?: Løsmassetype
+}
+
+"lokalitet hvor det er gitt informasjon om sedimenters stratigrafi og kornstørrelse"
+feature StratigrafiPkt extends LøsmasseObjekt {
+  "sted som objektet eksisterer på"
+  geometry posisjon: Punkt
+  "kodet informasjon om mektighet og lagfølge i strategrafipunktet merket x\r\nEks:\r\nX  3      - den kartlagte avsetning er 3 m mektig\r\nx  >2    - mektigheten til den kartlagte avsetningen er større enn 2 m\r\nx  1S/3SG/Fj   - den kartlagte avsetningenbestår av 1 m sand, under er det 3 m sandig grus over fjell\r\nX  2/5B/>1M  - den kartlagte avsetningen er 2 m mektig, under er det en 5 m mektig breelvavsetning over morenemateriale som er mer enn 1 m mektig"
+  stratigrafiInfo: CharacterString
+}
+
+"punktobservasjon for marin grense"
+feature LøsmasseMarinGrensePkt extends LøsmasseObjekt {
+  "sted som objektet eksisterer på"
+  geometry posisjon: Punkt
+  "høyeste havnivå etter siste istid"
+  marinGrenseRegType?: MarinGrenseRegistreringstype
+  "type avsetning eller landskapsform registreringen er basert på"
+  marinGrenseType?: MarinGrenseType
+  "definerer om marin grense-observasjonen er inkludert (Ja) eller ikke (Nei) i modellering av marin grense og tidligere havdekte områder. Ekskludering av marin grense-observasjoner er basert på en regionalgeologisk vurdering."
+  inklModellering?: Boolean
+  "et punkts vertikale avstand over en fysisk eller matematisk definert referanseflate [H]"
+  høyde: Integer
+  "ord som noen eller noe kalles ved"
+  navn?: CharacterString
+}
+
+"areal bestående av en løsmassetype (jordart)"
+feature LøsmasseFlate {
+  "unik identifikasjon av et objekt"
+  identity identifikasjon: Identifikasjon
+  "dato når en representasjon av objektet i digital form første gang ble etablert\r\nMerknad:\r\nFørsteDigitaliseringsdato kan skille seg fra førsteDatafangstdato ved at den første datafangsten skjedde analogt og gjort om til digital form senere i en produksjonsprosess.\r\nEventuelt at innlegging i databasen skjedde på et senere tidspunkt enn registreringen /observasjonen / målingen av objektet."
+  førsteDigitaliseringsdato?: Date
+  "dato for siste endring på objektetdataene\r\nMerknad: \r\nOppdateringsdato kan være forskjellig fra Datafangsdato ved at data som er registrert kan bufres en kortere eller lengre periode før disse legges inn i datasystemet (databasen).\r\n-Definition-\r\nDate and time at which this version of the spatial object was inserted or changed in the spatial data set."
+  oppdateringsdato?: Date
+  "dato for uttak fra en database\r\nMerknad:\r\nSkiller seg fra Kopidato ved at en ikke skiller på om det er uttak fra en originaldatabase eller en kopidatabase."
+  datauttaksdato: Date
+  "objektets beliggenhet i forhold til jordoverflaten\r\nEksempel:\r\nPå bro, i tunnel, inne i et bygningsmessig anlegg, etc."
+  medium?: Medium
+  "referanse til opphavsmaterialet, kildematerialet, organisasjons/publiseringskilde\r\nMerknad:\r\nKan også beskrive navn på person og årsak til oppdatering"
+  opphav?: CharacterString
+  "beskriver det målestokksområdet hvor dataene er best egnet. Egenskapen viser målestokktallet, eksempel: 1:50 000 = 50000.\r\nObjekter kan være utvalgt, plassert eller generalisert i forhold til egnet målestokk.\r\nDenne egenskapen kan benyttes for å velge hvilke objekter som skal tegnes ut i ulike målestokker."
+  egnetMålestokk?: Integer
+  "kvartærgeologiske løsmassetyper (jordartstyper)"
+  løsmassetype: Løsmassetype
+  "løsmassenes egenskaper til å infiltrere og rense avløpsvann"
+  infiltrasjonPotensial?: InfiltrasjonPotensial
+  "løsmassenes potensial til å inneholde grunnvannsressurser"
+  grunnvannPotensial?: GrunnvannPotensial
+  "justering/endring av en automatisk klassifikasjon av geologisk tema"
+  geolTemajustering?: GeolTemajustering
+  "objektets utstrekning"
+  geometry område: Flate
+}
+
+"dekningskart for løsmasse detaljert"
+feature Dekningsområde $distdb.table="dekning" {
+  "unik identifikasjon av et objekt"
+  identity identifikasjon: Identifikasjon
+  "dato for uttak fra en database Merknad: Skiller seg fra Kopidato ved at en ikke skiller på om det er uttak fra en originaldatabase eller en kopidatabase."
+  datauttaksdato: Date
+  "tidspunkt for siste endring på objektet Merknad: Oppdateringsdato kan være forskjellig fra datafangsdato ved at data som er registrert kan bufres en kortere eller lengre periode før disse legges inn i datasystemet (databasen)."
+  oppdateringsdato?: Date
+  "referanse til opphavsmaterialet, kildematerialet, organisasjons/publiseringskilde\r\nMerknad:\r\nKan også beskrive navn på person og årsak til oppdatering"
+  opphav?: CharacterString
+  "generell opplysning. Merknad: mulighet til å legge inn utfyllende informasjon om objektet."
+  informasjon?: CharacterString
+  datasettid?: CharacterString
+  datasettnavn?: CharacterString
+  doktema?: CharacterString
+  "rettighetshaver til datasettet/tjenesten"
+  dataeier?: CharacterString
+  dekningsstatus?: CharacterString
+  "utfyllende informasjon om fullstendighet"
+  dekningsinfo?: CharacterString
+  "referanse til et informasjonselement, enten lokalt eller globalt"
+  link?: CharacterString
+  "objektets utstrekning"
+  geometry område: Flate
+}

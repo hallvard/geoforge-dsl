@@ -1,0 +1,94 @@
+{
+  "elementType": "package",
+  "name": [
+    "no",
+    "ngu",
+    "radon",
+    "generelle_typer"
+  ],
+  "tags": [],
+  "types": [
+    {
+      "elementType": "dataType",
+      "name": [
+        "no",
+        "ngu",
+        "radon",
+        "generelle_typer",
+        "Identifikasjon"
+      ],
+      "description": "Unik identifikasjon av et objekt",
+      "tags": [],
+      "abstract": false,
+      "properties": [
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "lokalId"
+          ],
+          "description": "lokal identifikator av et objekt\r\n\r\nMerknad: Det er dataleverandørens ansvar å sørge for at den lokale identifikatoren er unik innenfor navnerommet.",
+          "tags": [],
+          "kind": "id",
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "radon",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "radon-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "navnerom"
+          ],
+          "description": "navnerom som unikt identifiserer datakilden til et objekt, anbefales å være en http-URI\r\n\r\nEksempel: http://data.geonorge.no/SentraltStedsnavnsregister/1.0\r\n\r\nMerknad: Verdien for navnerom vil eies av den dataprodusent som har ansvar for de unike identifikatorene og må være registrert i data.geonorge.no eller data.norge.no",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "radon",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "radon-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "versjonId"
+          ],
+          "description": "identifikasjon av en spesiell versjon av et geografisk objekt (instans)",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "radon",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "radon-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        }
+      ]
+    }
+  ]
+}

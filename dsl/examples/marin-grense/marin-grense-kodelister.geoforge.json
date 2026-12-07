@@ -1,0 +1,208 @@
+{
+  "elementType": "package",
+  "name": [
+    "no",
+    "ngu",
+    "maringrense",
+    "kodelister"
+  ],
+  "tags": [],
+  "types": [
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "maringrense",
+        "kodelister",
+        "MarinGrenseType"
+      ],
+      "description": "type avsetning eller landskapsform registreringen er basert på",
+      "tags": [],
+      "items": [
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Uspesifisert"
+          ],
+          "description": "MGtype ikke angitt",
+          "tags": [],
+          "value": "0"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Glasifluvial avsetning"
+          ],
+          "description": "MG bedømt ut fra høyde på glasifluvial avsetning",
+          "tags": [],
+          "value": "1"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Strandavsetning"
+          ],
+          "description": "MG bedømt ut fra høyde på strandavsetning",
+          "tags": [],
+          "value": "2"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Marin abrasjon"
+          ],
+          "description": "MG bedømt ut fra høyde på spor etter marin abrasjon",
+          "tags": [],
+          "value": "3"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Isolasjonsbasseng"
+          ],
+          "description": "MG bedømt ved analyser i isolasjonsbasseng",
+          "tags": [],
+          "value": "4"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Annet"
+          ],
+          "description": "MG bedømt på annen måte",
+          "tags": [],
+          "value": "5"
+        }
+      ],
+      "asDictionary": false
+    },
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "maringrense",
+        "kodelister",
+        "MarinGrenseRegistreringstype"
+      ],
+      "description": "høyeste havnivå etter siste istid",
+      "tags": [],
+      "items": [
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Teoretisk marin grense (m.o.h.)"
+          ],
+          "tags": [],
+          "value": "600"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Observert marin grense (m.o.h.)"
+          ],
+          "description": "MG, angir det høyeste havnivået under/etter isavsmeltningen. På steder hvor den lar seg bestemme nøyaktig, blir høyden oppgitt i m.o.h.",
+          "tags": [],
+          "value": "601"
+        }
+      ],
+      "asDictionary": false
+    },
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "maringrense",
+        "kodelister",
+        "AnnetKvartærgeologiTema"
+      ],
+      "description": "andre kvartærgeologiske tema",
+      "tags": [],
+      "items": [
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Areal over marin grense"
+          ],
+          "tags": [],
+          "value": "1"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Areal under marin grense"
+          ],
+          "tags": [],
+          "value": "2"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Areal med lite eller ingen marin påvirkning etter istiden"
+          ],
+          "description": "Areal under marin grense med lite eller ingen marin påvirkning etter istiden.",
+          "tags": [],
+          "value": "3"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Isskille før hovedavsmeltingen"
+          ],
+          "tags": [],
+          "value": "11"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Hovedvannskillet"
+          ],
+          "tags": [],
+          "value": "21"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Infiltrasjonsflate"
+          ],
+          "tags": [],
+          "value": "30"
+        }
+      ],
+      "asDictionary": false
+    },
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "maringrense",
+        "kodelister",
+        "Påvisningstype"
+      ],
+      "description": "hvor sikkert et geologisk objekt er påvist i terrenget, eller hvilken metode som ligger til grunn for å påvisningen/registreringen",
+      "tags": [],
+      "items": [
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Konstruert avgrensning"
+          ],
+          "tags": [],
+          "value": "3"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Tolket avgrensning/registrering"
+          ],
+          "tags": [],
+          "value": "7"
+        }
+      ],
+      "asDictionary": false
+    }
+  ]
+}

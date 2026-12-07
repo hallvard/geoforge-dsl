@@ -1,0 +1,8 @@
+{
+  "title": "Mulig marin leire (jdal)",
+  "parts": [
+    {"model": "mulig-marin-leire.geoforge.json", "schema": "muligmarinleire"},
+    {"model": "../marin-grense/marin-grense.geoforge.json", "schema": "maringrense"}
+  ],
+  "destinationFile": "generated-sources/muligmarinleire.jdal.json"
+}

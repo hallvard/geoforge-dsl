@@ -1,0 +1,115 @@
+package no.ngu.grunnvann.kodelister
+
+// The service gives these as strings with the names as values, so the names are the values here.
+// The names of the code lists are guessed.
+
+"definerer om et borehull er boret slik at den blir permanent åpen; et stykke ned i fjellgrunnen (fjell) eller kun i løsmasser (løsmasse).\r\nI dette tilfellet definerer den om brønnpark er basert på boringer kun i løsmasse (vanligvis for oppumping av varmt grunnvann) eller også er  boret videre ned i berggrunn (vanligvis varmeuttak via kollektorslanger)."
+codelist GeolMedium {
+  Fjell
+  Løsmasse
+}
+
+"beskriver type kollektorvæske (Metanol osv)"
+codelist KollektorVæske {
+  Etanol
+  Etylenglykol
+  Kaliumformiat
+  Kaliumklorid
+  Metanol
+  Propylenglykol
+  Vann
+}
+
+"hvor omfattende bruken er (til enkelthusholdning, gårdsbruk osv.). Brukes for både brønner og oppkomme."
+codelist BrukOmfang {
+  "Annen industri"
+  Enkelthusholdning
+  Forskning
+  Gårdsbruk
+  "Hytte/fritidsbolig"
+  "Miljøundersøkelser/overvåkning"
+  Næringsmiddelproduksjon
+  "Større anlegg"
+  Turistnæring
+  Ukjent
+  "Undersøkelse for energibrønn/anlegg"
+  "Undersøkelse for vannforsyning"
+  Vannforsyning
+  Vanningsanlegg
+  Vannverk
+}
+
+"hvilken type helning borehullet kan ha (grovinndeling)"
+codelist HelningType {
+  Horisontal
+  Loddrett
+  Skrå
+}
+
+"foringsrørets materialtype"
+codelist ForingsrørMateriale {
+  Damprør
+  PE
+  PVC
+  Plast
+  "Rustfritt stål"
+  Stål
+}
+
+"beskriver målemetode brukt for å måle brønnens kapasitet (vanngiverevne). Hvis brønnen senere er trykket eller sprengt for å øke kapasiteten,  oppgis her den målemetoden som er brukt FØR denne kapasitetsøkningen."
+codelist KapasitetMålemetode {
+  Blåsing
+  Prøvepumping
+  Stigningstest
+}
+
+"beskriver om brønnen er sprengt eller trykket for å øke kapasiteten"
+codelist KapasitetØkningType {
+  Sprengning
+  Trykking
+  Ukjent
+}
+
+"overordnet bruksområde for naturlig oppkomme (kilde)"
+codelist OppkommeBruk {
+  Ukjent
+  Undersøkelse
+  Vannforsyning
+}
+
+"beskriver om oppkomme er naturlig uten inngrep, eller lagt i rør/kum"
+codelist OppkommeUtforming {
+  Kum
+  Naturlig
+  Rør
+}
+
+"beskriver hvordan oppkommet evnt er besyttet (drenering, gjerde, overbygg)"
+codelist OppkommeBeskyttelse {
+  "Drensledning/-grøft"
+  Gjerde
+  Overbygg
+}
+
+"inndeler forurensningsfaren for oppkommet til liten/middels/stor"
+codelist Forurensingsfare {
+  Liten
+  Middels
+  Stor
+}
+
+"definerer om eventuell forurensningsfare stammer fra bebyggelse, industri, jordbruk etc"
+codelist ForurensingType {
+  Annen
+  Bebyggelse
+  Beitemark
+  Industri
+  Jordbruk
+}
+
+"beskriver akvifertype i LGN-området."
+codelist AkviferType {
+  Artesisk
+  Lukket
+  Åpen
+}

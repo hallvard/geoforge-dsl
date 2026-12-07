@@ -1,0 +1,1966 @@
+{
+  "elementType": "model",
+  "name": [
+    "no",
+    "ngu",
+    "grunnvann"
+  ],
+  "tags": [],
+  "types": [
+    {
+      "elementType": "layerType",
+      "name": [
+        "no",
+        "ngu",
+        "grunnvann",
+        "Grunnvannspunkt"
+      ],
+      "description": "felles egenskaper for punkter i grunnvannsdatabasen",
+      "tags": [],
+      "abstract": true,
+      "properties": [
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "datauttaksdato"
+          ],
+          "description": "dato for uttak fra en database",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "builtins",
+              "Date"
+            ],
+            "sourceFile": "grunnvann-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "posisjon"
+          ],
+          "description": "objektet har punktgeometri",
+          "tags": [],
+          "kind": "geometry",
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "builtins",
+              "Punkt"
+            ],
+            "sourceFile": "grunnvann-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        }
+      ]
+    },
+    {
+      "elementType": "layerType",
+      "name": [
+        "no",
+        "ngu",
+        "grunnvann",
+        "Brønn"
+      ],
+      "description": "borehull for uttak av grunnvann, grunnvarme eller undersøkelse",
+      "tags": [],
+      "abstract": true,
+      "superType": {
+        "qName": [
+          "no",
+          "ngu",
+          "grunnvann",
+          "Grunnvannspunkt"
+        ]
+      },
+      "properties": [
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "brønnNr"
+          ],
+          "description": "brønnummer i NGUs database",
+          "tags": [],
+          "kind": "id",
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "builtins",
+              "Integer"
+            ],
+            "sourceFile": "grunnvann-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "geolMedium"
+          ],
+          "description": "definerer om et borehull er boret slik at den blir permanent åpen; et stykke ned i fjellgrunnen (fjell) eller kun i løsmasser (løsmasse).",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "kodelister",
+              "GeolMedium"
+            ],
+            "sourceFile": "grunnvann-kodelister.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "stedfestelseMetodeInfo"
+          ],
+          "description": "stedfestelsesmetode, for eksempel GPS, kart med flere. Fram til ca 2000 finnes en del registreringer som avviker betydelig fra brønnhullets reelle koordinater.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "grunnvann-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "oppdragstaker"
+          ],
+          "description": "navn på borefirma som har utført boringen",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "grunnvann-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "brønnBrukOmfang"
+          ],
+          "description": "hvor omfattende vannforsyningen er (til enkelthusholdning, gårdsbruk osv.)",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "kodelister",
+              "BrukOmfang"
+            ],
+            "sourceFile": "grunnvann-kodelister.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "boreDato"
+          ],
+          "description": "dato for boringen",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "builtins",
+              "Date"
+            ],
+            "sourceFile": "grunnvann-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "konsulentFirma"
+          ],
+          "description": "konsulentfirma, som for eksempel har valgt ut borelokalitet, eller som har utredet aspekter ved bruk av brønnen.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "grunnvann-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "boretLengde"
+          ],
+          "description": "total lengde av borehullets forløp, tilsvarer dyp ved vertikal boring",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "builtins",
+              "Real"
+            ],
+            "sourceFile": "grunnvann-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "boretLengdeTilBerg"
+          ],
+          "description": "dybde til berg som ikke er målt men basert på tolkning",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "builtins",
+              "Real"
+            ],
+            "sourceFile": "grunnvann-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "vannstandBorehull"
+          ],
+          "description": "stabil vannstand etter boring målt fra overflaten i meter.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "builtins",
+              "Real"
+            ],
+            "sourceFile": "grunnvann-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "datoVannstandBorehull"
+          ],
+          "description": "dato for når vannstand etter boring er målt  (før eventuell kapasitetsøkning).",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "builtins",
+              "Date"
+            ],
+            "sourceFile": "grunnvann-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "brønnHelningType"
+          ],
+          "description": "hvilken type helning borehullet kan ha (grovinndeling)",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "kodelister",
+              "HelningType"
+            ],
+            "sourceFile": "grunnvann-kodelister.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "diameterBorehull"
+          ],
+          "description": "borehullets diameter målt i millimeter. For fjellbrønner oppgis dominerende diameter på borhullet nedenfor foringsrørets avslutning.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "builtins",
+              "Integer"
+            ],
+            "sourceFile": "grunnvann-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "boretHelningsgrad"
+          ],
+          "description": "borehullets hellning målt som avvik i grader fra loddlinje",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "builtins",
+              "Integer"
+            ],
+            "sourceFile": "grunnvann-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "boretAzimuth"
+          ],
+          "description": "helning hvor  90 grader er vertikalt , 0 grader er horisontalt",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "builtins",
+              "Integer"
+            ],
+            "sourceFile": "grunnvann-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "materialForingsrør"
+          ],
+          "description": "foringsrørets materialtype",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "kodelister",
+              "ForingsrørMateriale"
+            ],
+            "sourceFile": "grunnvann-kodelister.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "lengdeForingsrør"
+          ],
+          "description": "foringsrørets lengde i meter",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "builtins",
+              "Real"
+            ],
+            "sourceFile": "grunnvann-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "boretKapasitet"
+          ],
+          "description": "brønnens kapasitet (\"vannføring\") i liter/time før eventuell kapsitetsøkende trykking eller sprengning. Vanligvis målt nokså usikkert av boreren i forbindelse med selve boringen.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "builtins",
+              "Real"
+            ],
+            "sourceFile": "grunnvann-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "kapasMålemet"
+          ],
+          "description": "beskriver målemetode brukt for å måle brønnens kapasitet (vanngiverevne). Hvis brønnen senere er trykket eller sprengt for å øke kapasiteten,  oppgis her den målemetoden som er brukt FØR denne kapasitetsøkningen.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "kodelister",
+              "KapasitetMålemetode"
+            ],
+            "sourceFile": "grunnvann-kodelister.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "kapasØkningType"
+          ],
+          "description": "beskriver om brønnen er sprengt eller trykket for å øke kapasiteten",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "kodelister",
+              "KapasitetØkningType"
+            ],
+            "sourceFile": "grunnvann-kodelister.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "øktKapasitet"
+          ],
+          "description": "brønnens kapasitet (\"vannføring\") i liter/time målt etter eventuell kapsitetsøkende trykking eller sprengning.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "builtins",
+              "Real"
+            ],
+            "sourceFile": "grunnvann-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "beskrivelse"
+          ],
+          "description": "forklaring til objektet og undersøkelser utført på lokaliteten.\r\nBrønnborers generelle kommentarer til boringen, gitt på brønnskjema",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "grunnvann-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        }
+      ]
+    },
+    {
+      "elementType": "layerType",
+      "name": [
+        "no",
+        "ngu",
+        "grunnvann",
+        "Oppkomme"
+      ],
+      "description": "naturlig utstrømmende grunnvann",
+      "tags": [],
+      "abstract": true,
+      "superType": {
+        "qName": [
+          "no",
+          "ngu",
+          "grunnvann",
+          "Grunnvannspunkt"
+        ]
+      },
+      "properties": [
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "oppkomNr"
+          ],
+          "description": "oppkommets nummer i Nasjonal Grunnvannsdatabase",
+          "tags": [],
+          "kind": "id",
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "builtins",
+              "Integer"
+            ],
+            "sourceFile": "grunnvann-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "geolMedium"
+          ],
+          "description": "definerer om et borehull er boret slik at den blir permanent åpen; et stykke ned i fjellgrunnen (fjell) eller kun i løsmasser (løsmasse).\r\nI dette tilfellet definerer den om et oppkommet forekommer i løsmasse eller i fjell",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "kodelister",
+              "GeolMedium"
+            ],
+            "sourceFile": "grunnvann-kodelister.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "oppkomVannføring"
+          ],
+          "description": "oppkommets vanngiverevne målt i liter/time målt ved registrering. (vil variere)",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "builtins",
+              "Real"
+            ],
+            "sourceFile": "grunnvann-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "oppkomBruk"
+          ],
+          "description": "overordnet bruksområde for naturlig oppkomme (kilde)",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "kodelister",
+              "OppkommeBruk"
+            ],
+            "sourceFile": "grunnvann-kodelister.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "oppkomBrukOmfang"
+          ],
+          "description": "underordnet bruksområde (til enkelthusholdning, gårdsbruk osv.)",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "kodelister",
+              "BrukOmfang"
+            ],
+            "sourceFile": "grunnvann-kodelister.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "oppkomUtforming"
+          ],
+          "description": "beskriver om oppkomme er naturlig uten inngrep, eller lagt i rør/kum",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "kodelister",
+              "OppkommeUtforming"
+            ],
+            "sourceFile": "grunnvann-kodelister.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "oppkomBeskyttelse"
+          ],
+          "description": "beskriver hvordan oppkommet evnt er besyttet (drenering, gjerde, overbygg)",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "kodelister",
+              "OppkommeBeskyttelse"
+            ],
+            "sourceFile": "grunnvann-kodelister.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "oppkomFareForurensing"
+          ],
+          "description": "inndeler forurensningsfaren for oppkommet til liten/middels/stor",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "kodelister",
+              "Forurensingsfare"
+            ],
+            "sourceFile": "grunnvann-kodelister.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "konsulentFirma"
+          ],
+          "description": "navn på konsulentfirma som evnt har utredet kilden/oppkommet.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "grunnvann-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "oppkomRegDato"
+          ],
+          "description": "dato når oppkomme ble registrert",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "builtins",
+              "Date"
+            ],
+            "sourceFile": "grunnvann-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "oppkomKommentar"
+          ],
+          "description": "beskriver formål, historikk, referanser og kontakt",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "grunnvann-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "stedfestelseMetodeInfo"
+          ],
+          "description": "metoden brukt for å stedfeste lokaliteten",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "grunnvann-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        }
+      ]
+    },
+    {
+      "elementType": "layerType",
+      "name": [
+        "no",
+        "ngu",
+        "grunnvann",
+        "BrønnPark"
+      ],
+      "description": "anlegg for uttak og/eller deponering av grunnvarme. Anlegg må ha tilsluttet minst fem energibrønner for å falle inn under NGUs definisjon av \"Brønnpark\".",
+      "tags": [],
+      "abstract": false,
+      "superType": {
+        "qName": [
+          "no",
+          "ngu",
+          "grunnvann",
+          "Grunnvannspunkt"
+        ]
+      },
+      "properties": [
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "brønnParkNr"
+          ],
+          "description": "brønnparknummer  i NGUs database",
+          "tags": [],
+          "kind": "id",
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "builtins",
+              "Integer"
+            ],
+            "sourceFile": "grunnvann-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "brønnpOmrNavn"
+          ],
+          "description": "lokalt stedsnavn der brønnparken ligger.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "grunnvann-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "geolMedium"
+          ],
+          "description": "definerer om et borehull er boret slik at den blir permanent åpen; et stykke ned i fjellgrunnen (fjell) eller kun i løsmasser (løsmasse).\r\nI dette tilfellet definerer den om brønnpark er basert på boringer kun i løsmasse (vanligvis for oppumping av varmt grunnvann) eller også er  boret videre ned i berggrunn (vanligvis varmeuttak via kollektorslanger).",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "kodelister",
+              "GeolMedium"
+            ],
+            "sourceFile": "grunnvann-kodelister.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "antallEnergiBrønner"
+          ],
+          "description": "beskriver antall energibrønner i brønnparken (minimum 5 for å defineres som brønnpark)",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "builtins",
+              "Integer"
+            ],
+            "sourceFile": "grunnvann-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "brønnpKommentar"
+          ],
+          "description": "brønnboreres kommentarer om brønnparken",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "grunnvann-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "brønnpVEffekt"
+          ],
+          "description": "brønnparkens maksimale varmeeffekt i kW",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "builtins",
+              "Integer"
+            ],
+            "sourceFile": "grunnvann-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "brønnpVEnergi"
+          ],
+          "description": "brønnparkens maksimale varmeenergi i kWh/år",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "builtins",
+              "Integer"
+            ],
+            "sourceFile": "grunnvann-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "brønnpKEffekt"
+          ],
+          "description": "brønnparkens maksimale kjøleeffekt i kW",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "builtins",
+              "Integer"
+            ],
+            "sourceFile": "grunnvann-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "brønnpKEnergi"
+          ],
+          "description": "brønnparkens maksimale kjøleeffekt i kWh/år",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "builtins",
+              "Integer"
+            ],
+            "sourceFile": "grunnvann-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "brønnpFrikjøling"
+          ],
+          "description": "beskriver om brønnparken benyttes til frikjøling (ja/nei)",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "grunnvann-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "brønnpKollVæske"
+          ],
+          "description": "beskriver type kollektorvæske (Metanol osv)",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "kodelister",
+              "KollektorVæske"
+            ],
+            "sourceFile": "grunnvann-kodelister.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "energibrønn"
+          ],
+          "description": "energibrønnene i brønnparken",
+          "tags": [
+            {
+              "name": "distdb.column",
+              "value": "bronnparknr"
+            }
+          ],
+          "kind": "containment",
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "EnergiBrønn"
+            ]
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": -1
+          }
+        }
+      ]
+    },
+    {
+      "elementType": "layerType",
+      "name": [
+        "no",
+        "ngu",
+        "grunnvann",
+        "EnergiBrønn"
+      ],
+      "description": "grunnvannborehull som helt eller delvis er dedikert for uttak eller deponering av grunnvarme, enten gjennom kollektorslanger eller pumping av grunnvann hvis temperatur benyttes til oppvarming eller avkjøling.",
+      "tags": [],
+      "abstract": false,
+      "superType": {
+        "qName": [
+          "no",
+          "ngu",
+          "grunnvann",
+          "Brønn"
+        ]
+      },
+      "properties": [
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "brønnpark"
+          ],
+          "description": "brønnparken brønnen hører til",
+          "tags": [
+            {
+              "name": "distdb.column",
+              "value": "bronnparknr"
+            }
+          ],
+          "kind": "container",
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "BrønnPark"
+            ]
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        }
+      ]
+    },
+    {
+      "elementType": "layerType",
+      "name": [
+        "no",
+        "ngu",
+        "grunnvann",
+        "GrunnvannBrønn"
+      ],
+      "description": "boret brønn for uttak av grunnvann til vannforsyning",
+      "tags": [],
+      "abstract": false,
+      "superType": {
+        "qName": [
+          "no",
+          "ngu",
+          "grunnvann",
+          "Brønn"
+        ]
+      },
+      "properties": []
+    },
+    {
+      "elementType": "layerType",
+      "name": [
+        "no",
+        "ngu",
+        "grunnvann",
+        "Sonderboring"
+      ],
+      "description": "undersøkelsesboring benyttet til å karakterisere løsmassenes egenskaper, vanligvis for å estimere om massene er grove og velsorterte nok til å kunne levere grunnvann til vannforsyning. Før ca år 2000   var håndholdt borutstyr vanligst, etter hvert mer vanlig med utstyr tilsvarende det som benyttes under geotekniske boringer.",
+      "tags": [],
+      "abstract": false,
+      "superType": {
+        "qName": [
+          "no",
+          "ngu",
+          "grunnvann",
+          "Brønn"
+        ]
+      },
+      "properties": []
+    },
+    {
+      "elementType": "layerType",
+      "name": [
+        "no",
+        "ngu",
+        "grunnvann",
+        "LGNBrønn"
+      ],
+      "description": "brønn som benyttes eller har vært benyttet under monitorering av upåvirkede grunnvannsakviferer (\"Landsomfattende grunnvannsnett - LGN\" -http://www.grunnvann.no/overvaking_eks.php)",
+      "tags": [],
+      "abstract": false,
+      "superType": {
+        "qName": [
+          "no",
+          "ngu",
+          "grunnvann",
+          "Brønn"
+        ]
+      },
+      "properties": [
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "målePunktNr"
+          ],
+          "description": "merking av observasjonspunkter (brønner og oppkommer) som forekommer i et LGNområde (LGN overvåkingsstasjon).\r\nEn slags merkelapp/nummerering, men som også kan inneholde bokstaver. Tallverdier over 50 representerer oppkommer.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "grunnvann-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "måleFrekvens"
+          ],
+          "description": "hvor hyppig det blir utført målinger/ kjemiske analyser",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "grunnvann-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "driftStartMåling"
+          ],
+          "description": "startmåned/år for innsamling av kjemiske data",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "grunnvann-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "driftStoppMåling"
+          ],
+          "description": "sluttmåned/år for innsamling av kjemiske analyser",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "grunnvann-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "referansepunkt"
+          ],
+          "description": "brønnområdet (LGN-området) som målingen hører til",
+          "tags": [
+            {
+              "name": "distdb.column",
+              "value": "lgnnummer"
+            }
+          ],
+          "kind": "container",
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "LGNOmrådeRefPkt"
+            ]
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        }
+      ]
+    },
+    {
+      "elementType": "layerType",
+      "name": [
+        "no",
+        "ngu",
+        "grunnvann",
+        "LGNOmrådeRefPkt"
+      ],
+      "description": "cirka plassert senterpunkt i lokalt \"LGN-område\" bestående av en eller flere brønner/oppkommer som benyttes eller har vært benyttet under monitorering av upåvirkede grunnvannsakviferer (\"Landsomfattende grunnvannsnett - LGN\" -http://www.grunnvann.no/overvaking_eks.php)",
+      "tags": [],
+      "abstract": false,
+      "superType": {
+        "qName": [
+          "no",
+          "ngu",
+          "grunnvann",
+          "Grunnvannspunkt"
+        ]
+      },
+      "properties": [
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "lgnNummer"
+          ],
+          "description": "angir NGUs stasjonsnummer i overvåkningsprogrammet \"Landsomfattende grunnvannsnett\" (LGN)",
+          "tags": [],
+          "kind": "id",
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "builtins",
+              "Integer"
+            ],
+            "sourceFile": "grunnvann-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "geolMedium"
+          ],
+          "description": "definerer om et borehull er boret slik at den blir permanent åpen; et stykke ned i fjellgrunnen (fjell) eller kun i løsmasser (løsmasse).\r\nI dette tilfellet definerer den om LGN-området består av løsmassebrønner eller fjellbrønner",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "kodelister",
+              "GeolMedium"
+            ],
+            "sourceFile": "grunnvann-kodelister.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "antallBrønnerKilder"
+          ],
+          "description": "antall brønner og kilder i LGN-området",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "builtins",
+              "Integer"
+            ],
+            "sourceFile": "grunnvann-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "posisjonHøyde"
+          ],
+          "description": "LGN områdets høyde over havet målt i meter",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "builtins",
+              "Integer"
+            ],
+            "sourceFile": "grunnvann-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "nveNummer"
+          ],
+          "description": "angir NVEs stasjonsnummer i overvåkningsprogrammet \"Landsomfattende grunnvannsnett\" (LGN)",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "grunnvann-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "lgnOmrNavn"
+          ],
+          "description": "stasjonsnavn i overvåkningsprogrammet \"Landsomfattende grunnvannsnett\" (LGN)",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "grunnvann-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "akviferType"
+          ],
+          "description": "beskriver akvifertype i LGN-området.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "kodelister",
+              "AkviferType"
+            ],
+            "sourceFile": "grunnvann-kodelister.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "omrEtableringDato"
+          ],
+          "description": "beskriver når LGN-området ble etablert",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "builtins",
+              "Date"
+            ],
+            "sourceFile": "grunnvann-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "nedbørÅrMin"
+          ],
+          "description": "angir LGN-områdets minste årlige nedbør i perioden 1960 til 1990",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "builtins",
+              "Integer"
+            ],
+            "sourceFile": "grunnvann-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "nedbørÅrMid"
+          ],
+          "description": "angir LGN-områdets gjennomsnittlig årlig nedbør i perioden 1960 til 1990",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "builtins",
+              "Integer"
+            ],
+            "sourceFile": "grunnvann-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "nedbørÅrMaks"
+          ],
+          "description": "angir LGN-områdets høyeste årlige nedbør i perioden 1960 til 1990",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "builtins",
+              "Integer"
+            ],
+            "sourceFile": "grunnvann-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "tempÅrMiddel"
+          ],
+          "description": "angir LGN-områdets gjennomsnittlig årlig temperatur 1960 til 1990",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "builtins",
+              "Integer"
+            ],
+            "sourceFile": "grunnvann-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "navnPåVassdrag"
+          ],
+          "description": "vassdragsnavn jf NVEs databaser (ved eventuelle endringer ikke oppdatert, se NVEs nettsider)",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "grunnvann-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "vassdragsnummer"
+          ],
+          "description": "unik identifikasjon på nedbørsfelt som et hierarkisk system i henhold til NVEs REGINE (REGIster over NEdbørsfelt (T15).\r\nVassdragsnummer jf NVEs databaser (ved eventuelle endringer ikke oppdatert, se NVEs nettsider)",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "grunnvann-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "kommentar"
+          ],
+          "description": "beskriver formål, historikk, referanser og kontakt",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "grunnvann-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "lgnbrønn"
+          ],
+          "description": "grunnvannsbrønnene i LGN-området",
+          "tags": [
+            {
+              "name": "distdb.column",
+              "value": "lgnnummer"
+            }
+          ],
+          "kind": "containment",
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "LGNBrønn"
+            ]
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": -1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "lgngrunnvannoppkomme"
+          ],
+          "description": "oppkommene i LGN-området",
+          "tags": [
+            {
+              "name": "distdb.column",
+              "value": "lgnnummer"
+            }
+          ],
+          "kind": "containment",
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "LGNGrunnvannOppkomme"
+            ]
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": -1
+          }
+        }
+      ]
+    },
+    {
+      "elementType": "layerType",
+      "name": [
+        "no",
+        "ngu",
+        "grunnvann",
+        "LGNGrunnvannOppkomme"
+      ],
+      "description": "forekomst av oppkomme/ naturlig utstrømmende grunnvann som benyttes eller har vært benyttet under monitorering av upåvirkede grunnvannsakviferer (\"Landsomfattende grunnvannsnett - LGN\" -http://www.grunnvann.no/overvaking_eks.php)",
+      "tags": [],
+      "abstract": false,
+      "superType": {
+        "qName": [
+          "no",
+          "ngu",
+          "grunnvann",
+          "Oppkomme"
+        ]
+      },
+      "properties": [
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "målePunktNr"
+          ],
+          "description": "merking av observasjonspunkter (brønner og oppkommer) som forekommer i et LGNområde (LGN overvåkingsstasjon).\r\nEn slags merkelapp/nummerering, men som også kan inneholde bokstaver. Tallverdier over 50 representerer oppkommer.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "grunnvann-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "måleFrekvens"
+          ],
+          "description": "hvor hyppig det utføres målinger/kjemiske analyser",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "grunnvann-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "driftStartMåling"
+          ],
+          "description": "startmåned/år for innsamling av kjemiske data",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "grunnvann-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "driftStoppMåling"
+          ],
+          "description": "sluttmåned/år for innsamling av kjemiske analyser",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "grunnvann-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "referansepunkt"
+          ],
+          "description": "brønnområdet (LGN-området) som målingen hører til",
+          "tags": [
+            {
+              "name": "distdb.column",
+              "value": "lgnnummer"
+            }
+          ],
+          "kind": "container",
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "LGNOmrådeRefPkt"
+            ]
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        }
+      ]
+    },
+    {
+      "elementType": "layerType",
+      "name": [
+        "no",
+        "ngu",
+        "grunnvann",
+        "GrunnvannOppkomme"
+      ],
+      "description": "forekomst av oppkomme/kilde/ naturlig utstrømmende grunnvann",
+      "tags": [],
+      "abstract": false,
+      "superType": {
+        "qName": [
+          "no",
+          "ngu",
+          "grunnvann",
+          "Oppkomme"
+        ]
+      },
+      "properties": [
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "oppkomTypeForurensing"
+          ],
+          "description": "definerer om eventuell forurensningsfare stammer fra bebyggelse, industri, jordbruk etc",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "grunnvann",
+              "kodelister",
+              "ForurensingType"
+            ],
+            "sourceFile": "grunnvann-kodelister.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        }
+      ]
+    }
+  ]
+}

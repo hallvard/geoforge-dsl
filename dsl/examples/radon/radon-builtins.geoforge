@@ -1,0 +1,13 @@
+package no.ngu.radon.builtins
+
+builtin Boolean
+
+builtin CharacterString
+
+builtin Date
+
+builtin DateTime
+
+builtin Flate
+
+builtin Integer

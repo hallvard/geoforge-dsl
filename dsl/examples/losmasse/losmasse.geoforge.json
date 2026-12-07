@@ -1,0 +1,1788 @@
+{
+  "elementType": "model",
+  "name": [
+    "no",
+    "ngu",
+    "losmasse"
+  ],
+  "tags": [],
+  "types": [
+    {
+      "elementType": "layerType",
+      "name": [
+        "no",
+        "ngu",
+        "losmasse",
+        "LøsmasseObjekt"
+      ],
+      "description": "felles egenskaper for kartlagte løsmasseobjekter (linjer og punkter)",
+      "tags": [],
+      "abstract": true,
+      "properties": [
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "identifikasjon"
+          ],
+          "description": "unik identifikasjon av et objekt",
+          "tags": [],
+          "kind": "id",
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "generelle_typer",
+              "Identifikasjon"
+            ],
+            "sourceFile": "losmasse-generelle-typer.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "førsteDigitaliseringsdato"
+          ],
+          "description": "dato når en representasjon av objektet i digital form første gang ble etablert\r\nMerknad:\r\nFørsteDigitaliseringsdato kan skille seg fra førsteDatafangstdato ved at den første datafangsten skjedde analogt og gjort om til digital form senere i en produksjonsprosess.\r\nEventuelt at innlegging i databasen skjedde på et senere tidspunkt enn registreringen /observasjonen / målingen av objektet.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "builtins",
+              "Date"
+            ],
+            "sourceFile": "losmasse-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "oppdateringsdato"
+          ],
+          "description": "dato for siste endring på objektetdataene\r\nMerknad: \r\nOppdateringsdato kan være forskjellig fra Datafangsdato ved at data som er registrert kan bufres en kortere eller lengre periode før disse legges inn i datasystemet (databasen).\r\n-Definition-\r\nDate and time at which this version of the spatial object was inserted or changed in the spatial data set.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "builtins",
+              "Date"
+            ],
+            "sourceFile": "losmasse-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "datauttaksdato"
+          ],
+          "description": "dato for uttak fra en database\r\nMerknad:\r\nSkiller seg fra Kopidato ved at en ikke skiller på om det er uttak fra en originaldatabase eller en kopidatabase.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "builtins",
+              "Date"
+            ],
+            "sourceFile": "losmasse-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "temakvalitet"
+          ],
+          "description": "kvaliteten på registrering/kartlegging av tema sett i forhold til faktiske forhold i naturen. Ulik tematisk oppløsning/generaliseringsgrad kan være styrt av temaets samfunnsmessige betydning, områdets arealmessige betydning eller prosjektets økonomi. Med nøyaktighet i denne sammenheng menes hvor korrekt registreringen avspeiler objektets posisjon i naturen og presisjonen i valg av tematisk innhold i forhold til generalisering\r\nMerknad: Tematisk oppløsning/generaliseringsgrad kan være styrt av temaets samfunnsmessige betydning, områdets arealmessige betydning eller prosjektets målsetning",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "kodelister",
+              "Temakvalitet"
+            ],
+            "sourceFile": "losmasse-kodelister.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "egnetMålestokk"
+          ],
+          "description": "beskriver det målestokksområdet hvor dataene er best egnet. Egenskapen viser målestokktallet, eksempel: 1:50 000 = 50000.\r\nObjekter kan være utvalgt, plassert eller generalisert i forhold til egnet målestokk.\r\nDenne egenskapen kan benyttes for å velge hvilke objekter som skal tegnes ut i ulike målestokker.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "builtins",
+              "Integer"
+            ],
+            "sourceFile": "losmasse-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "geolPåvisningstype"
+          ],
+          "description": "hvor sikkert et geologisk objekt er påvist i terrenget, eller hvilken metode som ligger til grunn for å påvisningen/registreringen",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "kodelister",
+              "Påvisningstype"
+            ],
+            "sourceFile": "losmasse-kodelister.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "opphav"
+          ],
+          "description": "referanse til opphavsmaterialet, kildematerialet, organisasjons/publiseringskilde\r\nMerknad:\r\nKan også beskrive navn på person og årsak til oppdatering",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "losmasse-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "kvalitet"
+          ],
+          "description": "beskrivelse av kvaliteten på stedfestingen",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "generelle_typer",
+              "Posisjonskvalitet"
+            ],
+            "sourceFile": "losmasse-generelle-typer.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "medium"
+          ],
+          "description": "objektets beliggenhet i forhold til jordoverflaten\r\nEksempel:\r\nPå bro, i tunnel, inne i et bygningsmessig anlegg, etc.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "kodelister",
+              "Medium"
+            ],
+            "sourceFile": "losmasse-kodelister.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        }
+      ]
+    },
+    {
+      "elementType": "layerType",
+      "name": [
+        "no",
+        "ngu",
+        "losmasse",
+        "Dataavgrensning"
+      ],
+      "description": "generell avgrensningslinje, f.eks. mellom datasett med ulik kvalitet, innhold eller detaljering",
+      "tags": [],
+      "abstract": false,
+      "superType": {
+        "qName": [
+          "no",
+          "ngu",
+          "losmasse",
+          "LøsmasseObjekt"
+        ]
+      },
+      "properties": [
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "grense"
+          ],
+          "description": "forløp som følger overgang mellom ulike fenomener",
+          "tags": [],
+          "kind": "geometry",
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "builtins",
+              "Kurve"
+            ],
+            "sourceFile": "losmasse-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        }
+      ]
+    },
+    {
+      "elementType": "layerType",
+      "name": [
+        "no",
+        "ngu",
+        "losmasse",
+        "FiktivDelelinje"
+      ],
+      "description": "linje for å dele opp store flateobjekter\r\nMerknad:\r\nEn del produktspesifikasjoner benytter spesifikke fiktive delelinjer.",
+      "tags": [],
+      "abstract": false,
+      "superType": {
+        "qName": [
+          "no",
+          "ngu",
+          "losmasse",
+          "LøsmasseObjekt"
+        ]
+      },
+      "properties": [
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "grense"
+          ],
+          "description": "forløp som følger overgang mellom ulike fenomener",
+          "tags": [],
+          "kind": "geometry",
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "builtins",
+              "Kurve"
+            ],
+            "sourceFile": "losmasse-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        }
+      ]
+    },
+    {
+      "elementType": "layerType",
+      "name": [
+        "no",
+        "ngu",
+        "losmasse",
+        "Kartbladkant"
+      ],
+      "description": "avgrensningslinje for et kart som dekker et nærmere angitt geografisk område, ofte basert på en offentlig kartbladinndeling",
+      "tags": [],
+      "abstract": false,
+      "superType": {
+        "qName": [
+          "no",
+          "ngu",
+          "losmasse",
+          "LøsmasseObjekt"
+        ]
+      },
+      "properties": [
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "grense"
+          ],
+          "description": "forløp som følger overgang mellom ulike fenomener",
+          "tags": [],
+          "kind": "geometry",
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "builtins",
+              "Kurve"
+            ],
+            "sourceFile": "losmasse-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "karttype"
+          ],
+          "description": "type kartbladinndeling",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "kodelister",
+              "Karttype"
+            ],
+            "sourceFile": "losmasse-kodelister.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        }
+      ]
+    },
+    {
+      "elementType": "layerType",
+      "name": [
+        "no",
+        "ngu",
+        "losmasse",
+        "LøsmasseGrense"
+      ],
+      "description": "avgrensning av ulike typer løsmasser (jordarter)",
+      "tags": [],
+      "abstract": false,
+      "superType": {
+        "qName": [
+          "no",
+          "ngu",
+          "losmasse",
+          "LøsmasseObjekt"
+        ]
+      },
+      "properties": [
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "grense"
+          ],
+          "description": "forløp som følger overgang mellom ulike fenomener",
+          "tags": [],
+          "kind": "geometry",
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "builtins",
+              "Kurve"
+            ],
+            "sourceFile": "losmasse-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "løsmasseAvvikKartdata"
+          ],
+          "description": "beskriver avvik fra forventet kvalitet i kvartærgeologiske kart innenfor den kartlagte målestokken. Denne egenskapen gir veiledning om hvilke kartdata som skal brukes med varsomhet og sammn med tilleggsinformasjon fra andre datakilder.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "kodelister",
+              "LøsmasseAvvikKartdata"
+            ],
+            "sourceFile": "losmasse-kodelister.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        }
+      ]
+    },
+    {
+      "elementType": "layerType",
+      "name": [
+        "no",
+        "ngu",
+        "losmasse",
+        "Temakartavgrensning"
+      ],
+      "description": "avgrensningslinje for et temakart",
+      "tags": [],
+      "abstract": false,
+      "superType": {
+        "qName": [
+          "no",
+          "ngu",
+          "losmasse",
+          "LøsmasseObjekt"
+        ]
+      },
+      "properties": [
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "grense"
+          ],
+          "description": "forløp som følger overgang mellom ulike fenomener",
+          "tags": [],
+          "kind": "geometry",
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "builtins",
+              "Kurve"
+            ],
+            "sourceFile": "losmasse-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        }
+      ]
+    },
+    {
+      "elementType": "layerType",
+      "name": [
+        "no",
+        "ngu",
+        "losmasse",
+        "LøsmasseOverflateformLinje"
+      ],
+      "description": "observert overflateform med lineær utstrekning\r\nEksempel: Terrassekant, vifte, haug, rygg",
+      "tags": [],
+      "abstract": false,
+      "superType": {
+        "qName": [
+          "no",
+          "ngu",
+          "losmasse",
+          "LøsmasseObjekt"
+        ]
+      },
+      "properties": [
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "senterlinje"
+          ],
+          "description": "forløp som følger objektets sentrale del",
+          "tags": [],
+          "kind": "geometry",
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "builtins",
+              "Kurve"
+            ],
+            "sourceFile": "losmasse-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "kvFormLinjetype"
+          ],
+          "description": "kvartærgeologiske formelementlinjer",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "kodelister",
+              "KvFormLinjetype"
+            ],
+            "sourceFile": "losmasse-kodelister.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        }
+      ]
+    },
+    {
+      "elementType": "layerType",
+      "name": [
+        "no",
+        "ngu",
+        "losmasse",
+        "LøsmasseAndrePkt"
+      ],
+      "description": "diverse kvartærgeologiske punkter",
+      "tags": [],
+      "abstract": false,
+      "superType": {
+        "qName": [
+          "no",
+          "ngu",
+          "losmasse",
+          "LøsmasseObjekt"
+        ]
+      },
+      "properties": [
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "posisjon"
+          ],
+          "description": "sted som objektet eksisterer på",
+          "tags": [],
+          "kind": "geometry",
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "builtins",
+              "Punkt"
+            ],
+            "sourceFile": "losmasse-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "andreKvSymbol"
+          ],
+          "description": "kvartærgeologiske symboler som ikke er formelementer",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "kodelister",
+              "AndreKvSymbol"
+            ],
+            "sourceFile": "losmasse-kodelister.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "geolHorisontalverdi"
+          ],
+          "description": "verdi på måling i horisontalplanet (0-360°). Angir stupretning for linjestrukturer og strøkretning (i henhold til høyrehåndsregelen) for planstrukturer.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "builtins",
+              "Integer"
+            ],
+            "sourceFile": "losmasse-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        }
+      ]
+    },
+    {
+      "elementType": "layerType",
+      "name": [
+        "no",
+        "ngu",
+        "losmasse",
+        "LøsmasseKornstørrelsePkt"
+      ],
+      "description": "punkter som beskriver kornstørrelse i området som de er plassert innenfor. Punktene har ikke en absolutt plassering, men er kartografisk plassert i det området som beskrives.",
+      "tags": [],
+      "abstract": false,
+      "superType": {
+        "qName": [
+          "no",
+          "ngu",
+          "losmasse",
+          "LøsmasseObjekt"
+        ]
+      },
+      "properties": [
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "posisjon"
+          ],
+          "description": "sted som objektet eksisterer på",
+          "tags": [],
+          "kind": "geometry",
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "builtins",
+              "Punkt"
+            ],
+            "sourceFile": "losmasse-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "andreKvSymbol"
+          ],
+          "description": "kvartærgeologiske symboler som ikke er formelementer",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "kodelister",
+              "AndreKvSymbol"
+            ],
+            "sourceFile": "losmasse-kodelister.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        }
+      ]
+    },
+    {
+      "elementType": "layerType",
+      "name": [
+        "no",
+        "ngu",
+        "losmasse",
+        "LøsmasseOverflateEgenskapPkt"
+      ],
+      "description": "punkter som beskriver overflatens karakter i området som de er plassert innenfor. Punktene har ikke en absolutt plassering, men er kartografisk plassert i det området som beskrives.",
+      "tags": [],
+      "abstract": false,
+      "superType": {
+        "qName": [
+          "no",
+          "ngu",
+          "losmasse",
+          "LøsmasseObjekt"
+        ]
+      },
+      "properties": [
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "posisjon"
+          ],
+          "description": "sted som objektet eksisterer på",
+          "tags": [],
+          "kind": "geometry",
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "builtins",
+              "Punkt"
+            ],
+            "sourceFile": "losmasse-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "andreKvSymbol"
+          ],
+          "description": "kvartærgeologiske symboler som ikke er formelementer",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "kodelister",
+              "AndreKvSymbol"
+            ],
+            "sourceFile": "losmasse-kodelister.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        }
+      ]
+    },
+    {
+      "elementType": "layerType",
+      "name": [
+        "no",
+        "ngu",
+        "losmasse",
+        "LøsmasseOverflateformPkt"
+      ],
+      "description": "punktobservasjon av overflateform i løsmassene\r\nEksempel: Dødisgrop, haug",
+      "tags": [],
+      "abstract": false,
+      "superType": {
+        "qName": [
+          "no",
+          "ngu",
+          "losmasse",
+          "LøsmasseObjekt"
+        ]
+      },
+      "properties": [
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "posisjon"
+          ],
+          "description": "sted som objektet eksisterer på",
+          "tags": [],
+          "kind": "geometry",
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "builtins",
+              "Punkt"
+            ],
+            "sourceFile": "losmasse-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "kvFormPunkttype"
+          ],
+          "description": "kvartærgeologiske formelementpunkter",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "kodelister",
+              "KvFormPunkttype"
+            ],
+            "sourceFile": "losmasse-kodelister.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "løsmassetype"
+          ],
+          "description": "kvartærgeologiske løsmassetyper (jordartstyper)",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "kodelister",
+              "Løsmassetype"
+            ],
+            "sourceFile": "losmasse-kodelister.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "geolHorisontalverdi"
+          ],
+          "description": "verdi på måling i horisontalplanet (0-360°). Angir stupretning for linjestrukturer og strøkretning (i henhold til høyrehåndsregelen) for planstrukturer.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "builtins",
+              "Integer"
+            ],
+            "sourceFile": "losmasse-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        }
+      ]
+    },
+    {
+      "elementType": "layerType",
+      "name": [
+        "no",
+        "ngu",
+        "losmasse",
+        "LøsmasseTypePkt"
+      ],
+      "description": "små løsmasseavsetninger. Lokalitet for angivelse av løsmassetype som\r\nSymbol der utbredelsen er for liten til å registrere den som areal med hensyn til målestokken det er kartlagt i.",
+      "tags": [],
+      "abstract": false,
+      "superType": {
+        "qName": [
+          "no",
+          "ngu",
+          "losmasse",
+          "LøsmasseObjekt"
+        ]
+      },
+      "properties": [
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "posisjon"
+          ],
+          "description": "sted som objektet eksisterer på",
+          "tags": [],
+          "kind": "geometry",
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "builtins",
+              "Punkt"
+            ],
+            "sourceFile": "losmasse-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "løsmassetype"
+          ],
+          "description": "kvartærgeologiske løsmassetyper (jordartstyper)",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "kodelister",
+              "Løsmassetype"
+            ],
+            "sourceFile": "losmasse-kodelister.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        }
+      ]
+    },
+    {
+      "elementType": "layerType",
+      "name": [
+        "no",
+        "ngu",
+        "losmasse",
+        "StratigrafiPkt"
+      ],
+      "description": "lokalitet hvor det er gitt informasjon om sedimenters stratigrafi og kornstørrelse",
+      "tags": [],
+      "abstract": false,
+      "superType": {
+        "qName": [
+          "no",
+          "ngu",
+          "losmasse",
+          "LøsmasseObjekt"
+        ]
+      },
+      "properties": [
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "posisjon"
+          ],
+          "description": "sted som objektet eksisterer på",
+          "tags": [],
+          "kind": "geometry",
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "builtins",
+              "Punkt"
+            ],
+            "sourceFile": "losmasse-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "stratigrafiInfo"
+          ],
+          "description": "kodet informasjon om mektighet og lagfølge i strategrafipunktet merket x\r\nEks:\r\nX  3      - den kartlagte avsetning er 3 m mektig\r\nx  >2    - mektigheten til den kartlagte avsetningen er større enn 2 m\r\nx  1S/3SG/Fj   - den kartlagte avsetningenbestår av 1 m sand, under er det 3 m sandig grus over fjell\r\nX  2/5B/>1M  - den kartlagte avsetningen er 2 m mektig, under er det en 5 m mektig breelvavsetning over morenemateriale som er mer enn 1 m mektig",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "losmasse-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        }
+      ]
+    },
+    {
+      "elementType": "layerType",
+      "name": [
+        "no",
+        "ngu",
+        "losmasse",
+        "LøsmasseMarinGrensePkt"
+      ],
+      "description": "punktobservasjon for marin grense",
+      "tags": [],
+      "abstract": false,
+      "superType": {
+        "qName": [
+          "no",
+          "ngu",
+          "losmasse",
+          "LøsmasseObjekt"
+        ]
+      },
+      "properties": [
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "posisjon"
+          ],
+          "description": "sted som objektet eksisterer på",
+          "tags": [],
+          "kind": "geometry",
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "builtins",
+              "Punkt"
+            ],
+            "sourceFile": "losmasse-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "marinGrenseRegType"
+          ],
+          "description": "høyeste havnivå etter siste istid",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "kodelister",
+              "MarinGrenseRegistreringstype"
+            ],
+            "sourceFile": "losmasse-kodelister.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "marinGrenseType"
+          ],
+          "description": "type avsetning eller landskapsform registreringen er basert på",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "kodelister",
+              "MarinGrenseType"
+            ],
+            "sourceFile": "losmasse-kodelister.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "inklModellering"
+          ],
+          "description": "definerer om marin grense-observasjonen er inkludert (Ja) eller ikke (Nei) i modellering av marin grense og tidligere havdekte områder. Ekskludering av marin grense-observasjoner er basert på en regionalgeologisk vurdering.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "builtins",
+              "Boolean"
+            ],
+            "sourceFile": "losmasse-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "høyde"
+          ],
+          "description": "et punkts vertikale avstand over en fysisk eller matematisk definert referanseflate [H]",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "builtins",
+              "Integer"
+            ],
+            "sourceFile": "losmasse-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "navn"
+          ],
+          "description": "ord som noen eller noe kalles ved",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "losmasse-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        }
+      ]
+    },
+    {
+      "elementType": "layerType",
+      "name": [
+        "no",
+        "ngu",
+        "losmasse",
+        "LøsmasseFlate"
+      ],
+      "description": "areal bestående av en løsmassetype (jordart)",
+      "tags": [],
+      "abstract": false,
+      "properties": [
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "identifikasjon"
+          ],
+          "description": "unik identifikasjon av et objekt",
+          "tags": [],
+          "kind": "id",
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "generelle_typer",
+              "Identifikasjon"
+            ],
+            "sourceFile": "losmasse-generelle-typer.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "førsteDigitaliseringsdato"
+          ],
+          "description": "dato når en representasjon av objektet i digital form første gang ble etablert\r\nMerknad:\r\nFørsteDigitaliseringsdato kan skille seg fra førsteDatafangstdato ved at den første datafangsten skjedde analogt og gjort om til digital form senere i en produksjonsprosess.\r\nEventuelt at innlegging i databasen skjedde på et senere tidspunkt enn registreringen /observasjonen / målingen av objektet.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "builtins",
+              "Date"
+            ],
+            "sourceFile": "losmasse-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "oppdateringsdato"
+          ],
+          "description": "dato for siste endring på objektetdataene\r\nMerknad: \r\nOppdateringsdato kan være forskjellig fra Datafangsdato ved at data som er registrert kan bufres en kortere eller lengre periode før disse legges inn i datasystemet (databasen).\r\n-Definition-\r\nDate and time at which this version of the spatial object was inserted or changed in the spatial data set.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "builtins",
+              "Date"
+            ],
+            "sourceFile": "losmasse-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "datauttaksdato"
+          ],
+          "description": "dato for uttak fra en database\r\nMerknad:\r\nSkiller seg fra Kopidato ved at en ikke skiller på om det er uttak fra en originaldatabase eller en kopidatabase.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "builtins",
+              "Date"
+            ],
+            "sourceFile": "losmasse-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "medium"
+          ],
+          "description": "objektets beliggenhet i forhold til jordoverflaten\r\nEksempel:\r\nPå bro, i tunnel, inne i et bygningsmessig anlegg, etc.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "kodelister",
+              "Medium"
+            ],
+            "sourceFile": "losmasse-kodelister.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "opphav"
+          ],
+          "description": "referanse til opphavsmaterialet, kildematerialet, organisasjons/publiseringskilde\r\nMerknad:\r\nKan også beskrive navn på person og årsak til oppdatering",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "losmasse-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "egnetMålestokk"
+          ],
+          "description": "beskriver det målestokksområdet hvor dataene er best egnet. Egenskapen viser målestokktallet, eksempel: 1:50 000 = 50000.\r\nObjekter kan være utvalgt, plassert eller generalisert i forhold til egnet målestokk.\r\nDenne egenskapen kan benyttes for å velge hvilke objekter som skal tegnes ut i ulike målestokker.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "builtins",
+              "Integer"
+            ],
+            "sourceFile": "losmasse-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "løsmassetype"
+          ],
+          "description": "kvartærgeologiske løsmassetyper (jordartstyper)",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "kodelister",
+              "Løsmassetype"
+            ],
+            "sourceFile": "losmasse-kodelister.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "infiltrasjonPotensial"
+          ],
+          "description": "løsmassenes egenskaper til å infiltrere og rense avløpsvann",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "kodelister",
+              "InfiltrasjonPotensial"
+            ],
+            "sourceFile": "losmasse-kodelister.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "grunnvannPotensial"
+          ],
+          "description": "løsmassenes potensial til å inneholde grunnvannsressurser",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "kodelister",
+              "GrunnvannPotensial"
+            ],
+            "sourceFile": "losmasse-kodelister.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "geolTemajustering"
+          ],
+          "description": "justering/endring av en automatisk klassifikasjon av geologisk tema",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "kodelister",
+              "GeolTemajustering"
+            ],
+            "sourceFile": "losmasse-kodelister.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "område"
+          ],
+          "description": "objektets utstrekning",
+          "tags": [],
+          "kind": "geometry",
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "builtins",
+              "Flate"
+            ],
+            "sourceFile": "losmasse-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        }
+      ]
+    },
+    {
+      "elementType": "layerType",
+      "name": [
+        "no",
+        "ngu",
+        "losmasse",
+        "Dekningsområde"
+      ],
+      "description": "dekningskart for løsmasse detaljert",
+      "tags": [
+        {
+          "name": "distdb.table",
+          "value": "dekning"
+        }
+      ],
+      "abstract": false,
+      "properties": [
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "identifikasjon"
+          ],
+          "description": "unik identifikasjon av et objekt",
+          "tags": [],
+          "kind": "id",
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "generelle_typer",
+              "Identifikasjon"
+            ],
+            "sourceFile": "losmasse-generelle-typer.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "datauttaksdato"
+          ],
+          "description": "dato for uttak fra en database Merknad: Skiller seg fra Kopidato ved at en ikke skiller på om det er uttak fra en originaldatabase eller en kopidatabase.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "builtins",
+              "Date"
+            ],
+            "sourceFile": "losmasse-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "oppdateringsdato"
+          ],
+          "description": "tidspunkt for siste endring på objektet Merknad: Oppdateringsdato kan være forskjellig fra datafangsdato ved at data som er registrert kan bufres en kortere eller lengre periode før disse legges inn i datasystemet (databasen).",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "builtins",
+              "Date"
+            ],
+            "sourceFile": "losmasse-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "opphav"
+          ],
+          "description": "referanse til opphavsmaterialet, kildematerialet, organisasjons/publiseringskilde\r\nMerknad:\r\nKan også beskrive navn på person og årsak til oppdatering",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "losmasse-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "informasjon"
+          ],
+          "description": "generell opplysning. Merknad: mulighet til å legge inn utfyllende informasjon om objektet.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "losmasse-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "datasettid"
+          ],
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "losmasse-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "datasettnavn"
+          ],
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "losmasse-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "doktema"
+          ],
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "losmasse-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "dataeier"
+          ],
+          "description": "rettighetshaver til datasettet/tjenesten",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "losmasse-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "dekningsstatus"
+          ],
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "losmasse-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "dekningsinfo"
+          ],
+          "description": "utfyllende informasjon om fullstendighet",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "losmasse-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "link"
+          ],
+          "description": "referanse til et informasjonselement, enten lokalt eller globalt",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "losmasse-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "område"
+          ],
+          "description": "objektets utstrekning",
+          "tags": [],
+          "kind": "geometry",
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "builtins",
+              "Flate"
+            ],
+            "sourceFile": "losmasse-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        }
+      ]
+    }
+  ]
+}

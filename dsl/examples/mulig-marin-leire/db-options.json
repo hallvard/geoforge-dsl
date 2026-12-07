@@ -1,0 +1,6 @@
+{
+  "$schema": "../../packages/extension/schemas/db-options.schema.json",
+  "schema": "muligmarinleire",
+  "srid": 25833,
+  "destinationFile": "generated-sources/mulig-marin-leire.sql"
+}

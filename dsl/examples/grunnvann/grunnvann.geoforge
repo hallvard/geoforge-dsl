@@ -1,0 +1,211 @@
+model no.ngu.grunnvann
+
+import no.ngu.grunnvann.builtins
+import no.ngu.grunnvann.kodelister
+
+// The service has no identification (identifikasjon) here: the numbers are the identities.
+// Left out of the model: the links rapport-HTML and rapport-JSON (made by the service from the
+// number), and the key columns of the relations, which the relations stand for (brønnParkNr,
+// lgnNummer; the $distdb.column tags give the column).
+// The database has more columns than the model (rapport, the *Filer columns, kjemiskeAnalyser,
+// lgn_bronn_nr): the model is what the service gives, the rest is for other uses of the database.
+// The identity of an LGN well in the service is "<lgnNummer>-<brønnNr>" (for example 10-39410):
+// the model has brønnNr, and LGNBrønn as a well of one LGN area. Check that against the database.
+
+"felles egenskaper for punkter i grunnvannsdatabasen"
+abstract feature Grunnvannspunkt {
+  "dato for uttak fra en database"
+  datauttaksdato: Date
+  "objektet har punktgeometri"
+  geometry posisjon: Punkt
+}
+
+"borehull for uttak av grunnvann, grunnvarme eller undersøkelse"
+abstract feature Brønn extends Grunnvannspunkt {
+  "brønnummer i NGUs database"
+  identity brønnNr: Integer
+  "definerer om et borehull er boret slik at den blir permanent åpen; et stykke ned i fjellgrunnen (fjell) eller kun i løsmasser (løsmasse)."
+  geolMedium: GeolMedium
+  "stedfestelsesmetode, for eksempel GPS, kart med flere. Fram til ca 2000 finnes en del registreringer som avviker betydelig fra brønnhullets reelle koordinater."
+  stedfestelseMetodeInfo: CharacterString
+  "navn på borefirma som har utført boringen"
+  oppdragstaker: CharacterString
+  "hvor omfattende vannforsyningen er (til enkelthusholdning, gårdsbruk osv.)"
+  brønnBrukOmfang?: BrukOmfang
+  "dato for boringen"
+  boreDato?: Date
+  "konsulentfirma, som for eksempel har valgt ut borelokalitet, eller som har utredet aspekter ved bruk av brønnen."
+  konsulentFirma?: CharacterString
+  "total lengde av borehullets forløp, tilsvarer dyp ved vertikal boring"
+  boretLengde?: Real
+  "dybde til berg som ikke er målt men basert på tolkning"
+  boretLengdeTilBerg?: Real
+  "stabil vannstand etter boring målt fra overflaten i meter."
+  vannstandBorehull?: Real
+  "dato for når vannstand etter boring er målt  (før eventuell kapasitetsøkning)."
+  datoVannstandBorehull?: Date
+  "hvilken type helning borehullet kan ha (grovinndeling)"
+  brønnHelningType?: HelningType
+  "borehullets diameter målt i millimeter. For fjellbrønner oppgis dominerende diameter på borhullet nedenfor foringsrørets avslutning."
+  diameterBorehull?: Integer
+  "borehullets hellning målt som avvik i grader fra loddlinje"
+  boretHelningsgrad?: Integer
+  "helning hvor  90 grader er vertikalt , 0 grader er horisontalt"
+  boretAzimuth?: Integer
+  "foringsrørets materialtype"
+  materialForingsrør?: ForingsrørMateriale
+  "foringsrørets lengde i meter"
+  lengdeForingsrør?: Real
+  "brønnens kapasitet (\"vannføring\") i liter/time før eventuell kapsitetsøkende trykking eller sprengning. Vanligvis målt nokså usikkert av boreren i forbindelse med selve boringen."
+  boretKapasitet?: Real
+  "beskriver målemetode brukt for å måle brønnens kapasitet (vanngiverevne). Hvis brønnen senere er trykket eller sprengt for å øke kapasiteten,  oppgis her den målemetoden som er brukt FØR denne kapasitetsøkningen."
+  kapasMålemet?: KapasitetMålemetode
+  "beskriver om brønnen er sprengt eller trykket for å øke kapasiteten"
+  kapasØkningType?: KapasitetØkningType
+  "brønnens kapasitet (\"vannføring\") i liter/time målt etter eventuell kapsitetsøkende trykking eller sprengning."
+  øktKapasitet?: Real
+  "forklaring til objektet og undersøkelser utført på lokaliteten.\r\nBrønnborers generelle kommentarer til boringen, gitt på brønnskjema"
+  beskrivelse?: CharacterString
+}
+
+"naturlig utstrømmende grunnvann"
+abstract feature Oppkomme extends Grunnvannspunkt {
+  "oppkommets nummer i Nasjonal Grunnvannsdatabase"
+  identity oppkomNr: Integer
+  "definerer om et borehull er boret slik at den blir permanent åpen; et stykke ned i fjellgrunnen (fjell) eller kun i løsmasser (løsmasse).\r\nI dette tilfellet definerer den om et oppkommet forekommer i løsmasse eller i fjell"
+  geolMedium: GeolMedium
+  "oppkommets vanngiverevne målt i liter/time målt ved registrering. (vil variere)"
+  oppkomVannføring?: Real
+  "overordnet bruksområde for naturlig oppkomme (kilde)"
+  oppkomBruk?: OppkommeBruk
+  "underordnet bruksområde (til enkelthusholdning, gårdsbruk osv.)"
+  oppkomBrukOmfang?: BrukOmfang
+  "beskriver om oppkomme er naturlig uten inngrep, eller lagt i rør/kum"
+  oppkomUtforming?: OppkommeUtforming
+  "beskriver hvordan oppkommet evnt er besyttet (drenering, gjerde, overbygg)"
+  oppkomBeskyttelse?: OppkommeBeskyttelse
+  "inndeler forurensningsfaren for oppkommet til liten/middels/stor"
+  oppkomFareForurensing?: Forurensingsfare
+  "navn på konsulentfirma som evnt har utredet kilden/oppkommet."
+  konsulentFirma?: CharacterString
+  "dato når oppkomme ble registrert"
+  oppkomRegDato?: Date
+  "beskriver formål, historikk, referanser og kontakt"
+  oppkomKommentar?: CharacterString
+  "metoden brukt for å stedfeste lokaliteten"
+  stedfestelseMetodeInfo?: CharacterString
+}
+
+"anlegg for uttak og/eller deponering av grunnvarme. Anlegg må ha tilsluttet minst fem energibrønner for å falle inn under NGUs definisjon av \"Brønnpark\"."
+feature BrønnPark extends Grunnvannspunkt {
+  "brønnparknummer  i NGUs database"
+  identity brønnParkNr: Integer
+  "lokalt stedsnavn der brønnparken ligger."
+  brønnpOmrNavn?: CharacterString
+  "definerer om et borehull er boret slik at den blir permanent åpen; et stykke ned i fjellgrunnen (fjell) eller kun i løsmasser (løsmasse).\r\nI dette tilfellet definerer den om brønnpark er basert på boringer kun i løsmasse (vanligvis for oppumping av varmt grunnvann) eller også er  boret videre ned i berggrunn (vanligvis varmeuttak via kollektorslanger)."
+  geolMedium: GeolMedium
+  "beskriver antall energibrønner i brønnparken (minimum 5 for å defineres som brønnpark)"
+  antallEnergiBrønner: Integer
+  "brønnboreres kommentarer om brønnparken"
+  brønnpKommentar?: CharacterString
+  "brønnparkens maksimale varmeeffekt i kW"
+  brønnpVEffekt?: Integer
+  "brønnparkens maksimale varmeenergi i kWh/år"
+  brønnpVEnergi?: Integer
+  "brønnparkens maksimale kjøleeffekt i kW"
+  brønnpKEffekt?: Integer
+  "brønnparkens maksimale kjøleeffekt i kWh/år"
+  brønnpKEnergi?: Integer
+  "beskriver om brønnparken benyttes til frikjøling (ja/nei)"
+  brønnpFrikjøling?: CharacterString
+  "beskriver type kollektorvæske (Metanol osv)"
+  brønnpKollVæske?: KollektorVæske
+  "energibrønnene i brønnparken"
+  child energibrønn*: EnergiBrønn $distdb.column="bronnparknr"
+}
+
+"grunnvannborehull som helt eller delvis er dedikert for uttak eller deponering av grunnvarme, enten gjennom kollektorslanger eller pumping av grunnvann hvis temperatur benyttes til oppvarming eller avkjøling."
+feature EnergiBrønn extends Brønn {
+  "brønnparken brønnen hører til"
+  parent brønnpark?: BrønnPark $distdb.column="bronnparknr"
+}
+
+"boret brønn for uttak av grunnvann til vannforsyning"
+feature GrunnvannBrønn extends Brønn {
+}
+
+"undersøkelsesboring benyttet til å karakterisere løsmassenes egenskaper, vanligvis for å estimere om massene er grove og velsorterte nok til å kunne levere grunnvann til vannforsyning. Før ca år 2000   var håndholdt borutstyr vanligst, etter hvert mer vanlig med utstyr tilsvarende det som benyttes under geotekniske boringer."
+feature Sonderboring extends Brønn {
+}
+
+"brønn som benyttes eller har vært benyttet under monitorering av upåvirkede grunnvannsakviferer (\"Landsomfattende grunnvannsnett - LGN\" -http://www.grunnvann.no/overvaking_eks.php)"
+feature LGNBrønn extends Brønn {
+  "merking av observasjonspunkter (brønner og oppkommer) som forekommer i et LGNområde (LGN overvåkingsstasjon).\r\nEn slags merkelapp/nummerering, men som også kan inneholde bokstaver. Tallverdier over 50 representerer oppkommer."
+  målePunktNr: CharacterString
+  "hvor hyppig det blir utført målinger/ kjemiske analyser"
+  måleFrekvens?: CharacterString
+  "startmåned/år for innsamling av kjemiske data"
+  driftStartMåling?: CharacterString
+  "sluttmåned/år for innsamling av kjemiske analyser"
+  driftStoppMåling?: CharacterString
+  "brønnområdet (LGN-området) som målingen hører til"
+  parent referansepunkt: LGNOmrådeRefPkt $distdb.column="lgnnummer"
+}
+
+"forekomst av oppkomme/kilde/ naturlig utstrømmende grunnvann"
+feature GrunnvannOppkomme extends Oppkomme {
+  "definerer om eventuell forurensningsfare stammer fra bebyggelse, industri, jordbruk etc"
+  oppkomTypeForurensing?: ForurensingType
+}
+
+"forekomst av oppkomme/ naturlig utstrømmende grunnvann som benyttes eller har vært benyttet under monitorering av upåvirkede grunnvannsakviferer (\"Landsomfattende grunnvannsnett - LGN\" -http://www.grunnvann.no/overvaking_eks.php)"
+feature LGNGrunnvannOppkomme extends Oppkomme {
+  "merking av observasjonspunkter (brønner og oppkommer) som forekommer i et LGNområde (LGN overvåkingsstasjon).\r\nEn slags merkelapp/nummerering, men som også kan inneholde bokstaver. Tallverdier over 50 representerer oppkommer."
+  målePunktNr: CharacterString
+  "hvor hyppig det utføres målinger/kjemiske analyser"
+  måleFrekvens?: CharacterString
+  "startmåned/år for innsamling av kjemiske data"
+  driftStartMåling?: CharacterString
+  "sluttmåned/år for innsamling av kjemiske analyser"
+  driftStoppMåling?: CharacterString
+  "brønnområdet (LGN-området) som målingen hører til"
+  parent referansepunkt: LGNOmrådeRefPkt $distdb.column="lgnnummer"
+}
+
+"cirka plassert senterpunkt i lokalt \"LGN-område\" bestående av en eller flere brønner/oppkommer som benyttes eller har vært benyttet under monitorering av upåvirkede grunnvannsakviferer (\"Landsomfattende grunnvannsnett - LGN\" -http://www.grunnvann.no/overvaking_eks.php)"
+feature LGNOmrådeRefPkt extends Grunnvannspunkt {
+  "angir NGUs stasjonsnummer i overvåkningsprogrammet \"Landsomfattende grunnvannsnett\" (LGN)"
+  identity lgnNummer: Integer
+  "definerer om et borehull er boret slik at den blir permanent åpen; et stykke ned i fjellgrunnen (fjell) eller kun i løsmasser (løsmasse).\r\nI dette tilfellet definerer den om LGN-området består av løsmassebrønner eller fjellbrønner"
+  geolMedium?: GeolMedium
+  "antall brønner og kilder i LGN-området"
+  antallBrønnerKilder: Integer
+  "LGN områdets høyde over havet målt i meter"
+  posisjonHøyde?: Integer
+  "angir NVEs stasjonsnummer i overvåkningsprogrammet \"Landsomfattende grunnvannsnett\" (LGN)"
+  nveNummer?: CharacterString
+  "stasjonsnavn i overvåkningsprogrammet \"Landsomfattende grunnvannsnett\" (LGN)"
+  lgnOmrNavn?: CharacterString
+  "beskriver akvifertype i LGN-området."
+  akviferType?: AkviferType
+  "beskriver når LGN-området ble etablert"
+  omrEtableringDato?: Date
+  "angir LGN-områdets minste årlige nedbør i perioden 1960 til 1990"
+  nedbørÅrMin?: Integer
+  "angir LGN-områdets gjennomsnittlig årlig nedbør i perioden 1960 til 1990"
+  nedbørÅrMid?: Integer
+  "angir LGN-områdets høyeste årlige nedbør i perioden 1960 til 1990"
+  nedbørÅrMaks?: Integer
+  "angir LGN-områdets gjennomsnittlig årlig temperatur 1960 til 1990"
+  tempÅrMiddel?: Integer
+  "vassdragsnavn jf NVEs databaser (ved eventuelle endringer ikke oppdatert, se NVEs nettsider)"
+  navnPåVassdrag?: CharacterString
+  "unik identifikasjon på nedbørsfelt som et hierarkisk system i henhold til NVEs REGINE (REGIster over NEdbørsfelt (T15).\r\nVassdragsnummer jf NVEs databaser (ved eventuelle endringer ikke oppdatert, se NVEs nettsider)"
+  vassdragsnummer?: CharacterString
+  "beskriver formål, historikk, referanser og kontakt"
+  kommentar?: CharacterString
+  "grunnvannsbrønnene i LGN-området"
+  child lgnbrønn*: LGNBrønn $distdb.column="lgnnummer"
+  "oppkommene i LGN-området"
+  child lgngrunnvannoppkomme*: LGNGrunnvannOppkomme $distdb.column="lgnnummer"
+}

@@ -1,0 +1,96 @@
+{
+  "elementType": "package",
+  "name": [
+    "no",
+    "ngu",
+    "maringrense",
+    "builtins"
+  ],
+  "tags": [],
+  "types": [
+    {
+      "elementType": "builtinType",
+      "name": [
+        "no",
+        "ngu",
+        "maringrense",
+        "builtins",
+        "Boolean"
+      ],
+      "tags": [],
+      "params": []
+    },
+    {
+      "elementType": "builtinType",
+      "name": [
+        "no",
+        "ngu",
+        "maringrense",
+        "builtins",
+        "CharacterString"
+      ],
+      "tags": [],
+      "params": []
+    },
+    {
+      "elementType": "builtinType",
+      "name": [
+        "no",
+        "ngu",
+        "maringrense",
+        "builtins",
+        "Date"
+      ],
+      "tags": [],
+      "params": []
+    },
+    {
+      "elementType": "builtinType",
+      "name": [
+        "no",
+        "ngu",
+        "maringrense",
+        "builtins",
+        "Flate"
+      ],
+      "tags": [],
+      "params": []
+    },
+    {
+      "elementType": "builtinType",
+      "name": [
+        "no",
+        "ngu",
+        "maringrense",
+        "builtins",
+        "Integer"
+      ],
+      "tags": [],
+      "params": []
+    },
+    {
+      "elementType": "builtinType",
+      "name": [
+        "no",
+        "ngu",
+        "maringrense",
+        "builtins",
+        "Kurve"
+      ],
+      "tags": [],
+      "params": []
+    },
+    {
+      "elementType": "builtinType",
+      "name": [
+        "no",
+        "ngu",
+        "maringrense",
+        "builtins",
+        "Punkt"
+      ],
+      "tags": [],
+      "params": []
+    }
+  ]
+}

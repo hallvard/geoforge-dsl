@@ -1,0 +1,102 @@
+// Types that several models use. A model takes the ones it needs with `use`.
+package no.ngu.generell
+
+import no.ngu.generell.builtins
+
+"Unik identifikasjon av et objekt"
+datatype Identifikasjon {
+  "lokal identifikator av et objekt\r\n\r\nMerknad: Det er dataleverandørens ansvar å sørge for at den lokale identifikatoren er unik innenfor navnerommet."
+  identity lokalId: CharacterString
+  "navnerom som unikt identifiserer datakilden til et objekt, anbefales å være en http-URI\r\n\r\nMerknad: Verdien for navnerom vil eies av den dataprodusent som har ansvar for de unike identifikatorene og må være registrert i data.geonorge.no eller data.norge.no"
+  navnerom: CharacterString
+  "identifikasjon av en spesiell versjon av et geografisk objekt (instans)"
+  versjonId?: CharacterString
+}
+
+"beskrivelse av kvaliteten på stedfestingen"
+datatype Posisjonskvalitet {
+  "metode for måling i grunnriss (x,y), og høyde (z) når metoden er den samme som ved måling i grunnriss\r\n\r\nMerknad: Tjenesten gir her heltallskoder (for eksempel 82), mens andre NGU-tjenester gir navnet på metoden. Kodene er ikke koblet til navnene ennå."
+  målemetode?: Målemetode
+  "punktstandardavviket i grunnriss for punkter samt tverravvik for linjer\r\n\r\nMerknad: Oppgitt i cm"
+  nøyaktighet?: Integer
+}
+
+// The list is the SOSI one, copied from the NADAG model.
+"metode som ligger til grunn for registrering av posisjon\r\n\r\n\r\n-- Definition - - \r\nmethod on which registration of position is based"
+codelist Målemetode {
+  Terrengmålt $alias="Measured in terrain"
+  Totalstasjon $alias="Total station"
+  Teodolitt_med_elektronisk_avstandsmåler $alias="Theodolite with electronic rangefinder"
+  Teodolitt_med_målebånd $alias="Theodolite with measuring tape"
+  Ortogonalmetoden $alias="Orthogonal method"
+  "Punkt beregnet på bakgrunn av andre punkter, slik som to avstander eller avstand + retning\r\n\r\n-- Definition -- \r\nPoint calculated on the basis of other items, such as two distances or distance + direction."
+  Utmål $alias="MeasureOut"
+  Tatt_fra_plan $alias="Taken from plan"
+  "Annet"
+  Annet_denne_har_ingen_mening_bør_fjernes_
+  Stereoinstrument $alias="Stereo instrument"
+  "(Pkt. beregnet v/ aerotriangulering)\r\n\r\n-- Definition -- \r\nPoint calculated by aerotriangulation"
+  Aerotriangulert $alias="Aerotriangulated"
+  Analytisk_plotter $alias="Analytical plotter"
+  Autograf_vanlig_registrering $alias="Autograph - normal registration"
+  Digitalt_stereoinstrument $alias="Digital stereo instrument"
+  Scannet_fra_kart $alias="Scanned from map"
+  Scannet_fra_blyantoriginal $alias="Scannet from pencilled original"
+  Scannet_fra_rissefolie $alias="Scanned from ??scribing folio"
+  Scannet_fra_transparent_folie_god_kvalitet $alias="Scanned from transparency folio - good quality"
+  Scannet_fra_transparent_folie_mindre_god_kvalitet $alias="Scanned from transparency folio - inferior quality"
+  Scannet_fra_papirkopi $alias="Scannet from paper / hard copy"
+  Flybåren_laserscanner $alias="Airbourne laser scanner"
+  Digitalisert_på_dig_bord_fra_ortofoto_flybilde $alias="Digitised on dig.table from orthophoto/aerial photo"
+  Digitalisert_fra_ortofoto_film $alias="Digitised from orthophoto - film"
+  Digitalisert_fra_ortofoto_fotokopi $alias="Digitised from orthophoto - photocopy"
+  Digitalisert_fra_flybilde_monodigitalisert_fra_film $alias="Digitised from aerial photo - mono-digitised from film"
+  Digitalisert_fra_flybilde_monodigitalisert_fra_fotokopi $alias="Digitised from aerial photo - mono-digitised from photocopy"
+  Digitalisert_fra_ortofoto $alias="Digitised from orthophoto"
+  Digitalisert_på_skjerm_fra_satellittbilde $alias="Digitised on screen from satellite photo"
+  Digitalisert_på_dig_bord_fra_strek_kart $alias="Digitised on dig.table from line-map"
+  Digitalisert_på_dig_bord_fra_blyantoriginal $alias="Digitised on dig.table from pencilled original"
+  Digitalisert_på_dig_bord_fra_rissefolie $alias="Digitised on dig.table from ??scribing folio"
+  Digitalisert_på_dig_bord_fra_transparent_film_god_kvalitet $alias="Digitised on dig.table from transparency film - good quality"
+  Digitalisert_på_dig_bord_fra_transparent_film_mindre_god_kvalitet $alias="Digitised on dig.table from transparency film - lower quality"
+  Digitalisert_på_dig_bord_fra_papirkopi $alias="Digitised on dig.table from paper copy"
+  "(Raster)"
+  Dig_på_skjerm_fra_scannet_samkopi $alias="Digitised on screen from scanned photographic combination"
+  Genererte_data_interpolasjon_ $alias="Generated data (interpolation)"
+  Generert_i_terrengmodell $alias="Generated in terrain model"
+  Vektet_middel $alias="Weighted mean"
+  Generert_sirkelgeometri $alias="Generated circular geometry"
+  Generalisert $alias="Generalised"
+  Generert_sentralpunkt $alias="Generated central point"
+  Sammenknytningspunkt_randpunkt $alias="Connection point/edge point"
+  Koordinater_hentet_fra_GAB $alias="Coordinates retrieved from GAB"
+  Koordinater_hentet_fra_JREG $alias="Coordinates retrieved from JREG"
+  Beregnet $alias="Calculated"
+  Spesielle_metoder $alias="Special methods"
+  Målt_med_stikkstang $alias="Measured with range pole"
+  Målt_med_waterstang $alias="Measured with"
+  Målt_med_målehjul $alias="Measured with measuring wheel"
+  Målt_med_stigningsmåler $alias="Measured with rate of climb indicator"
+  "punkt fastsatt ut fra et grunnlag f.eks ved partenes enighet ved oppmålingsforretning."
+  Fastsatt_punkt
+  Fastsatt_ved_dom_eller_kongelig_resolusjon $alias="Stipulated by court decision or royal decree"
+  "Annet (spesifiseres i filhode)"
+  Annet_spesifiseres_i_filhode_bør_vel_fjernes_blir_borte_ved_overføring_mellom_systemer_ $alias="????"
+  Frihåndstegning $alias="Free-hand drawing"
+  Digitalisert_fra_krokering_på_kart $alias="Digitised from sketching on map"
+  Direkte_innlagt_på_skjerm $alias="Directly input on screen"
+  Treghetsstedfesting $alias="Inertial ??positioning/localization"
+  "Tidligere GPS-Differensiell, pseudorange\r\n\r\n-- Definition -- \r\nPrevious GPS differential, pseudorange"
+  GPS_Kodemåling_relative_målinger $alias="GPS code measurement, relatively measurements"
+  "Tidligere GPS, Absolutt, pseudorange\r\n\r\n-- Definition -- \r\nPrevious GPS, absolute, pseudorange"
+  GPS_Kodemåling_enkeltmålinger $alias="GPS code measurement, individual measurements"
+  "Tidligere GPS, Differensiell\r\n\r\n-- Definition -- \r\nPrevious GPS, differential"
+  GPS_Fasemåling_statisk_måling $alias="GPS phase measurement, static measurement"
+  "(utenom RTK). Tidligere GPS-Absolutt, fase\r\n\r\n-- Definition -- \r\n(not including RTK). Previous Absolute GPS, phase"
+  GPS_Fasemåling_andre_metoder $alias="GPS phase measurement, other methods"
+  Kombinasjon_av_GPS_Treghet $alias="Combination of GPS/Inertia"
+  "(Realtids kinematisk måling). Tidligere GPS kinematisk (Real time kinematic)\r\n\r\n-- Definition -- \r\n(Real time kinematic measurement). Previous GPS kinematic (Real time kinematic)"
+  GPS_Fasemåling_RTK $alias="GPS phase measurement RTK"
+  GPS_Fasemåling_float_løsning $alias="GPS phase measurement, float solution"
+  Ukjent_målemetode $alias="Unknown measurement method"
+}

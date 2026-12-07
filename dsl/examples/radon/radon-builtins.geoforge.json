@@ -1,0 +1,84 @@
+{
+  "elementType": "package",
+  "name": [
+    "no",
+    "ngu",
+    "radon",
+    "builtins"
+  ],
+  "tags": [],
+  "types": [
+    {
+      "elementType": "builtinType",
+      "name": [
+        "no",
+        "ngu",
+        "radon",
+        "builtins",
+        "Boolean"
+      ],
+      "tags": [],
+      "params": []
+    },
+    {
+      "elementType": "builtinType",
+      "name": [
+        "no",
+        "ngu",
+        "radon",
+        "builtins",
+        "CharacterString"
+      ],
+      "tags": [],
+      "params": []
+    },
+    {
+      "elementType": "builtinType",
+      "name": [
+        "no",
+        "ngu",
+        "radon",
+        "builtins",
+        "Date"
+      ],
+      "tags": [],
+      "params": []
+    },
+    {
+      "elementType": "builtinType",
+      "name": [
+        "no",
+        "ngu",
+        "radon",
+        "builtins",
+        "DateTime"
+      ],
+      "tags": [],
+      "params": []
+    },
+    {
+      "elementType": "builtinType",
+      "name": [
+        "no",
+        "ngu",
+        "radon",
+        "builtins",
+        "Flate"
+      ],
+      "tags": [],
+      "params": []
+    },
+    {
+      "elementType": "builtinType",
+      "name": [
+        "no",
+        "ngu",
+        "radon",
+        "builtins",
+        "Integer"
+      ],
+      "tags": [],
+      "params": []
+    }
+  ]
+}

@@ -1,0 +1,631 @@
+{
+  "elementType": "model",
+  "name": [
+    "no",
+    "ngu",
+    "maringrense"
+  ],
+  "tags": [],
+  "types": [
+    {
+      "elementType": "layerType",
+      "name": [
+        "no",
+        "ngu",
+        "maringrense",
+        "MarinGrense"
+      ],
+      "description": "høyeste havnivå etter siste istid",
+      "tags": [],
+      "abstract": false,
+      "properties": [
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "identifikasjon"
+          ],
+          "description": "unik identifikasjon av et objekt",
+          "tags": [],
+          "kind": "id",
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "maringrense",
+              "generelle_typer",
+              "Identifikasjon"
+            ],
+            "sourceFile": "marin-grense-generelle-typer.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "datauttaksdato"
+          ],
+          "description": "dato for uttak fra en database\r\nMerknad:\r\nSkiller seg fra Kopidato ved at en ikke skiller på om det er uttak fra en originaldatabase eller en kopidatabase.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "maringrense",
+              "builtins",
+              "Date"
+            ],
+            "sourceFile": "marin-grense-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "kvalitet"
+          ],
+          "description": "beskrivelse av kvaliteten på stedfestingen",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "maringrense",
+              "generelle_typer",
+              "Posisjonskvalitet"
+            ],
+            "sourceFile": "marin-grense-generelle-typer.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "opphav"
+          ],
+          "description": "referanse til opphavsmaterialet, kildematerialet, organisasjons/publiseringskilde\r\nMerknad:\r\nKan også beskrive navn på person og årsak til oppdatering",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "maringrense",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "marin-grense-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "geolPåvisningstype"
+          ],
+          "description": "hvor sikkert et geologisk objekt er påvist i terrenget, eller hvilken metode som ligger til grunn for å påvisningen/registreringen",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "maringrense",
+              "kodelister",
+              "Påvisningstype"
+            ],
+            "sourceFile": "marin-grense-kodelister.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "grense"
+          ],
+          "description": "forløp som følger overgang mellom ulike fenomener",
+          "tags": [],
+          "kind": "geometry",
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "maringrense",
+              "builtins",
+              "Kurve"
+            ],
+            "sourceFile": "marin-grense-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        }
+      ]
+    },
+    {
+      "elementType": "layerType",
+      "name": [
+        "no",
+        "ngu",
+        "maringrense",
+        "MarinGrenseFlate"
+      ],
+      "description": "områdene (arealene) henholdsvis under og over marin grense",
+      "tags": [],
+      "abstract": false,
+      "properties": [
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "identifikasjon"
+          ],
+          "description": "unik identifikasjon av et objekt",
+          "tags": [],
+          "kind": "id",
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "maringrense",
+              "generelle_typer",
+              "Identifikasjon"
+            ],
+            "sourceFile": "marin-grense-generelle-typer.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "datauttaksdato"
+          ],
+          "description": "dato for uttak fra en database\r\nMerknad:\r\nSkiller seg fra Kopidato ved at en ikke skiller på om det er uttak fra en originaldatabase eller en kopidatabase.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "maringrense",
+              "builtins",
+              "Date"
+            ],
+            "sourceFile": "marin-grense-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "kvalitet"
+          ],
+          "description": "beskrivelse av kvaliteten på stedfestingen",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "maringrense",
+              "generelle_typer",
+              "Posisjonskvalitet"
+            ],
+            "sourceFile": "marin-grense-generelle-typer.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "annetKvTema"
+          ],
+          "description": "andre kvartærgeologiske tema",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "maringrense",
+              "kodelister",
+              "AnnetKvartærgeologiTema"
+            ],
+            "sourceFile": "marin-grense-kodelister.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "opphav"
+          ],
+          "description": "referanse til opphavsmaterialet, kildematerialet, organisasjons/publiseringskilde\r\nMerknad:\r\nKan også beskrive navn på person og årsak til oppdatering",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "maringrense",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "marin-grense-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "område"
+          ],
+          "description": "objektets utstrekning",
+          "tags": [],
+          "kind": "geometry",
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "maringrense",
+              "builtins",
+              "Flate"
+            ],
+            "sourceFile": "marin-grense-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        }
+      ]
+    },
+    {
+      "elementType": "layerType",
+      "name": [
+        "no",
+        "ngu",
+        "maringrense",
+        "MarinGrensePkt"
+      ],
+      "description": "punktobservasjon for marin grense",
+      "tags": [],
+      "abstract": false,
+      "properties": [
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "identifikasjon"
+          ],
+          "description": "unik identifikasjon av et objekt",
+          "tags": [],
+          "kind": "id",
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "maringrense",
+              "generelle_typer",
+              "Identifikasjon"
+            ],
+            "sourceFile": "marin-grense-generelle-typer.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "førsteDigitaliseringsdato"
+          ],
+          "description": "dato når en representasjon av objektet i digital form første gang ble etablert\r\nMerknad:\r\nFørsteDigitaliseringsdato kan skille seg fra førsteDatafangstdato ved at den første datafangsten skjedde analogt og gjort om til digital form senere i en produksjonsprosess.\r\nEventuelt at innlegging i databasen skjedde på et senere tidspunkt enn registreringen /observasjonen / målingen av objektet.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "maringrense",
+              "builtins",
+              "Date"
+            ],
+            "sourceFile": "marin-grense-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "oppdateringsdato"
+          ],
+          "description": "dato for siste endring på objektetdataene\r\nMerknad: \r\nOppdateringsdato kan være forskjellig fra Datafangsdato ved at data som er registrert kan bufres en kortere eller lengre periode før disse legges inn i datasystemet (databasen).\r\n-Definition-\r\nDate and time at which this version of the spatial object was inserted or changed in the spatial data set.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "maringrense",
+              "builtins",
+              "Date"
+            ],
+            "sourceFile": "marin-grense-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "datauttaksdato"
+          ],
+          "description": "dato for uttak fra en database\r\nMerknad:\r\nSkiller seg fra Kopidato ved at en ikke skiller på om det er uttak fra en originaldatabase eller en kopidatabase.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "maringrense",
+              "builtins",
+              "Date"
+            ],
+            "sourceFile": "marin-grense-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "kvalitet"
+          ],
+          "description": "beskrivelse av kvaliteten på stedfestingen",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "maringrense",
+              "generelle_typer",
+              "Posisjonskvalitet"
+            ],
+            "sourceFile": "marin-grense-generelle-typer.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "opphav"
+          ],
+          "description": "referanse til opphavsmaterialet, kildematerialet, organisasjons/publiseringskilde\r\nMerknad:\r\nKan også beskrive navn på person og årsak til oppdatering",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "maringrense",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "marin-grense-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "egnetMålestokk"
+          ],
+          "description": "beskriver det målestokksområdet hvor dataene er best egnet. Egenskapen viser målestokktallet, eksempel: 1:50 000 = 50000.\r\nObjekter kan være utvalgt, plassert eller generalisert i forhold til egnet målestokk.\r\nDenne egenskapen kan benyttes for å velge hvilke objekter som skal tegnes ut i ulike målestokker.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "maringrense",
+              "builtins",
+              "Integer"
+            ],
+            "sourceFile": "marin-grense-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "geolBeskrivelse"
+          ],
+          "description": "beskrivende tekstfelt eller link (URL) til tekstlig beskrivelse",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "maringrense",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "marin-grense-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "marinGrenseType"
+          ],
+          "description": "type avsetning eller landskapsform registreringen er basert på",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "maringrense",
+              "kodelister",
+              "MarinGrenseType"
+            ],
+            "sourceFile": "marin-grense-kodelister.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "marinGrenseRegType"
+          ],
+          "description": "høyeste havnivå etter siste istid",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "maringrense",
+              "kodelister",
+              "MarinGrenseRegistreringstype"
+            ],
+            "sourceFile": "marin-grense-kodelister.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "navn"
+          ],
+          "description": "ord som noen eller noe kalles ved",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "maringrense",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "marin-grense-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "inklModellering"
+          ],
+          "description": "definerer om marin grense-observasjonen er inkludert (Ja) eller ikke (Nei) i modellering av marin grense og tidligere havdekte områder. Ekskludering av marin grense-observasjoner er basert på en regionalgeologisk vurdering.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "maringrense",
+              "builtins",
+              "Boolean"
+            ],
+            "sourceFile": "marin-grense-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "høyde"
+          ],
+          "description": "et punkts vertikale avstand over en fysisk eller matematisk definert referanseflate [H]",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "maringrense",
+              "builtins",
+              "Integer"
+            ],
+            "sourceFile": "marin-grense-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "posisjon"
+          ],
+          "description": "objektet har punktgeometri",
+          "tags": [],
+          "kind": "geometry",
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "maringrense",
+              "builtins",
+              "Punkt"
+            ],
+            "sourceFile": "marin-grense-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        }
+      ]
+    }
+  ]
+}

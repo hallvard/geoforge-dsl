@@ -1,0 +1,44 @@
+model no.ngu.radon
+
+import no.ngu.radon.builtins
+import no.ngu.radon.generelle_typer
+import no.ngu.radon.kodelister
+
+"område med en klassifisering av aktsomhet, bygget på inneluftmålinger av radon, målinger av uran og geologiske forhold"
+abstract feature Aktsomhetsområde {
+  identity identifikasjon: Identifikasjon
+  "tidspunkt for siste endring på objektet\r\n\r\nMerknad: Oppdateringsdato kan være forskjellig fra datafangstdato ved at data som er registrert kan bufres en kortere eller lengre periode før disse legges inn i datasystemet (databasen)."
+  oppdateringsdato: Date
+  "dato for uttak fra en database\r\n\r\nMerknad: Skiller seg fra kopidato ved at en ikke skiller på om det er uttak fra en originaldatabase eller en kopidatabase."
+  datauttaksdato: Date
+  "generell opplysning\r\n\r\nMerknad: Mulighet til å legge inn utfyllende informasjon om objektet"
+  informasjon?: CharacterString
+  "referanse til opphavsmaterialet, kildematerialet, organisasjons-/publiseringskilde\r\n\r\nMerknad: Kan også beskrive navn på person og årsak til oppdatering"
+  opphav?: CharacterString
+  "beskrivelse av de prosesser som dataene er gått gjennom som kan ha betydning for kvaliteten og bruken av dataene\r\n\r\nMerknad: Prosesshistorie vil kunne inneholde informasjon om transformasjoner. Hva slags informasjon som angis er ofte gitt i andre standarder, for eksempel kvalitet og kvalitetssikring."
+  prosesshistorie?: CharacterString
+  "metode for angivelse av aktsomhet"
+  radonUranDatametode: RadonUranDatametode
+  "objektets utstrekning"
+  geometry område: Flate
+}
+
+"graden av aktsomhet for forhøyede konsentrasjoner av radongass i bygninger. Klassifiseringen er basert på inneluftmålinger av radon og fly-, helikopter- og bakkemålinger av uran, og på kunnskap om geologiske forhold. Dette gir kommunene et grunnlag for en første vurdering av radonfare. I områder med høy eller særlig høy aktsomhet bør kommunen undersøke om det er behov for å følge opp radonproblematikken i henhold til plan- og bygningsloven og folkehelseloven med forskrifter."
+feature RadonAktsomhet extends Aktsomhetsområde {
+  "grad av aktsomhet. Andel radonmålinger i boliger over 100 Bq/m3, oppgitt i prosent"
+  radonAktsomhetGrad: Aktsomhetsgrad
+}
+
+"sannsynligheten for at en inneluftmåling av radon vil ligge over tiltaksgrensen på 100 Bq/m3. Datagrunnlaget er anonymisert og generalisert innenfor heksagoner."
+feature RadonInneluftmålingSannsynlighet extends Aktsomhetsområde {
+  "sannsynlighet for overskridelse av 100 Bq/m3 ved ny inneluftmåling"
+  radonInneluftmålingSannsynlighet: Sannsynlighetsgrad
+  "usikkerhet for radon"
+  radonInneluftmålingUsikkerhet: Usikkerhetsgrad
+}
+
+"graden av aktsomhet for uran. Aktsomhetsklassene for uran er definert ut ifra urankonsentrasjon i berggrunnen beregnet fra flybårne radiometriske målinger."
+feature UranAktsomhet extends Aktsomhetsområde {
+  "graden av aktsomhet for uran. Urankonsentrasjon i ppm. Aktsomhetsklassene for uran er definert ut ifra urankonsentrasjon i berggrunnen beregnet fra flybårne radiometriske målinger."
+  uranAktsomhetGrad: Aktsomhetsgrad
+}

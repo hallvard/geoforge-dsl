@@ -1,0 +1,7 @@
+package no.ngu.muligmarinleire.generelle_typer
+
+import no.ngu.generell
+
+use datatype Identifikasjon
+use datatype Posisjonskvalitet
+use codelist Målemetode

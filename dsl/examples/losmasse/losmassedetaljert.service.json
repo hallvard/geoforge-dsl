@@ -1,0 +1,5 @@
+{
+  "title": "Løsmasse, detaljert (jdal)",
+  "parts": [{"model": "losmasse.geoforge.json", "schema": "losmassedetalj"}],
+  "destinationFile": "generated-sources/losmassedetaljert.jdal.json"
+}

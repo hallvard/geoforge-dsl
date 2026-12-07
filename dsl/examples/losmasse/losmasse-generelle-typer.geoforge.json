@@ -1,0 +1,634 @@
+{
+  "elementType": "package",
+  "name": [
+    "no",
+    "ngu",
+    "losmasse",
+    "generelle_typer"
+  ],
+  "tags": [],
+  "types": [
+    {
+      "elementType": "dataType",
+      "name": [
+        "no",
+        "ngu",
+        "losmasse",
+        "generelle_typer",
+        "Identifikasjon"
+      ],
+      "description": "Unik identifikasjon av et objekt",
+      "tags": [],
+      "abstract": false,
+      "properties": [
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "lokalId"
+          ],
+          "description": "lokal identifikator av et objekt\r\n\r\nMerknad: Det er dataleverandørens ansvar å sørge for at den lokale identifikatoren er unik innenfor navnerommet.",
+          "tags": [],
+          "kind": "id",
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "losmasse-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "navnerom"
+          ],
+          "description": "navnerom som unikt identifiserer datakilden til et objekt, anbefales å være en http-URI\r\n\r\nMerknad: Verdien for navnerom vil eies av den dataprodusent som har ansvar for de unike identifikatorene og må være registrert i data.geonorge.no eller data.norge.no",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "losmasse-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "versjonId"
+          ],
+          "description": "identifikasjon av en spesiell versjon av et geografisk objekt (instans)",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "losmasse-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        }
+      ]
+    },
+    {
+      "elementType": "dataType",
+      "name": [
+        "no",
+        "ngu",
+        "losmasse",
+        "generelle_typer",
+        "Posisjonskvalitet"
+      ],
+      "description": "beskrivelse av kvaliteten på stedfestingen",
+      "tags": [],
+      "abstract": false,
+      "properties": [
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "målemetode"
+          ],
+          "description": "metode for måling i grunnriss (x,y), og høyde (z) når metoden er den samme som ved måling i grunnriss",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "generelle_typer",
+              "Målemetode"
+            ]
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "nøyaktighet"
+          ],
+          "description": "punktstandardavviket i grunnriss for punkter samt tverravvik for linjer\r\n\r\nMerknad: Oppgitt i cm",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "losmasse",
+              "builtins",
+              "Integer"
+            ],
+            "sourceFile": "losmasse-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        }
+      ]
+    },
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "losmasse",
+        "generelle_typer",
+        "Målemetode"
+      ],
+      "description": "metode som ligger til grunn for registrering av posisjon. Listen er den fra SOSI, hentet fra NADAG-modellen, med navnene skrevet slik tjenesten gir dem.",
+      "tags": [],
+      "items": [
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "terrengmålt"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "totalstasjon"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "teodolittMedElektroniskAvstandsmåler"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "teodolittMedMålebånd"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "ortogonalmetoden"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "utmål"
+          ],
+          "description": "Punkt beregnet på bakgrunn av andre punkter, slik som to avstander eller avstand + retning\\r\\n\\r\\n-- Definition -- \\r\\nPoint calculated on the basis of other items, such as two distances or distance + direction.",
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "tattFraPlan"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "annetDenneHarIngenMeningBørFjernes"
+          ],
+          "description": "Annet",
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "stereoinstrument"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "aerotriangulert"
+          ],
+          "description": "(Pkt. beregnet v/ aerotriangulering)\\r\\n\\r\\n-- Definition -- \\r\\nPoint calculated by aerotriangulation",
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "analytiskPlotter"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "autografVanligRegistrering"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "digitaltStereoinstrument"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "scannetFraKart"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "scannetFraBlyantoriginal"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "scannetFraRissefolie"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "scannetFraTransparentFolieGodKvalitet"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "scannetFraTransparentFolieMindreGodKvalitet"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "scannetFraPapirkopi"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "flybårenLaserscanner"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "digitalisertPåDigBordFraOrtofotoFlybilde"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "digitalisertFraOrtofotoFilm"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "digitalisertFraOrtofotoFotokopi"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "digitalisertFraFlybildeMonodigitalisertFraFilm"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "digitalisertFraFlybildeMonodigitalisertFraFotokopi"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "digitalisertFraOrtofoto"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "digitalisertPåSkjermFraSatellittbilde"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "digitalisertPåDigBordFraStrekKart"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "digitalisertPåDigBordFraBlyantoriginal"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "digitalisertPåDigBordFraRissefolie"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "digitalisertPåDigBordFraTransparentFilmGodKvalitet"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "digitalisertPåDigBordFraTransparentFilmMindreGodKvalitet"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "digitalisertPåDigBordFraPapirkopi"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "digPåSkjermFraScannetSamkopi"
+          ],
+          "description": "(Raster)",
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "genererteDataInterpolasjon"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "generertITerrengmodell"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "vektetMiddel"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "generertSirkelgeometri"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "generalisert"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "generertSentralpunkt"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "sammenknytningspunktRandpunkt"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "koordinaterHentetFraGAB"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "koordinaterHentetFraJREG"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "beregnet"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "spesielleMetoder"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "måltMedStikkstang"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "måltMedWaterstang"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "måltMedMålehjul"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "måltMedStigningsmåler"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "fastsattPunkt"
+          ],
+          "description": "punkt fastsatt ut fra et grunnlag f.eks ved partenes enighet ved oppmålingsforretning.",
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "fastsattVedDomEllerKongeligResolusjon"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "annetSpesifiseresIFilhodeBørVelFjernesBlirBorteVedOverføringMellomSystemer"
+          ],
+          "description": "Annet (spesifiseres i filhode)",
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "frihåndstegning"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "digitalisertFraKrokeringPåKart"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "direkteInnlagtPåSkjerm"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "treghetsstedfesting"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "gPSKodemålingRelativeMålinger"
+          ],
+          "description": "Tidligere GPS-Differensiell, pseudorange\\r\\n\\r\\n-- Definition -- \\r\\nPrevious GPS differential, pseudorange",
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "gPSKodemålingEnkeltmålinger"
+          ],
+          "description": "Tidligere GPS, Absolutt, pseudorange\\r\\n\\r\\n-- Definition -- \\r\\nPrevious GPS, absolute, pseudorange",
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "gPSFasemålingStatiskMåling"
+          ],
+          "description": "Tidligere GPS, Differensiell\\r\\n\\r\\n-- Definition -- \\r\\nPrevious GPS, differential",
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "gPSFasemålingAndreMetoder"
+          ],
+          "description": "(utenom RTK). Tidligere GPS-Absolutt, fase\\r\\n\\r\\n-- Definition -- \\r\\n(not including RTK). Previous Absolute GPS, phase",
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "kombinasjonAvGPSTreghet"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "gPSFasemålingRTK"
+          ],
+          "description": "(Realtids kinematisk måling). Tidligere GPS kinematisk (Real time kinematic)\\r\\n\\r\\n-- Definition -- \\r\\n(Real time kinematic measurement). Previous GPS kinematic (Real time kinematic)",
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "gPSFasemålingFloatLøsning"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "ukjentMålemetode"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "digitalisertPåSkjermFraAndreDigitaleRasterdata"
+          ],
+          "description": "Digitalisert på skjerm fra andre digitale rasterdata (finnes i dataene, men ikke i NADAG-listen)",
+          "tags": []
+        }
+      ],
+      "asDictionary": false
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "$schema": "../../packages/extension/schemas/db-options.schema.json",
+  "schema": "grunnvannborehull",
+  "srid": 25833,
+  "typeColumn": "",
+  "destinationFile": "generated-sources/grunnvann.sql"
+}

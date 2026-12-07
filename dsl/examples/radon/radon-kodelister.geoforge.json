@@ -1,0 +1,188 @@
+{
+  "elementType": "package",
+  "name": [
+    "no",
+    "ngu",
+    "radon",
+    "kodelister"
+  ],
+  "tags": [],
+  "types": [
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "radon",
+        "kodelister",
+        "Aktsomhetsgrad"
+      ],
+      "description": "grad av aktsomhet, fra lav til meget høy. Brukes for radon (andel inneluftmålinger over 100 Bq/m3) og for uran (urankonsentrasjon i berggrunnen)",
+      "tags": [],
+      "items": [
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "lav"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "middels"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "høy"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "megetHøy"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "usikker"
+          ],
+          "description": "ikke nok grunnlag til å angi en grad",
+          "tags": []
+        }
+      ],
+      "asDictionary": false
+    },
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "radon",
+        "kodelister",
+        "Sannsynlighetsgrad"
+      ],
+      "description": "sannsynlighet for at en ny inneluftmåling av radon vil ligge over tiltaksgrensen på 100 Bq/m3",
+      "tags": [],
+      "items": [
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "megetLav"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "lav"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "middels"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "høy"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "megetHøy"
+          ],
+          "tags": []
+        }
+      ],
+      "asDictionary": false
+    },
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "radon",
+        "kodelister",
+        "Usikkerhetsgrad"
+      ],
+      "description": "usikkerhet knyttet til sannsynligheten for radon",
+      "tags": [],
+      "items": [
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "lav"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "middels"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "høy"
+          ],
+          "tags": []
+        }
+      ],
+      "asDictionary": false
+    },
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "radon",
+        "kodelister",
+        "RadonUranDatametode"
+      ],
+      "description": "metode for angivelse av aktsomhet",
+      "tags": [],
+      "items": [
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "ingenData"
+          ],
+          "description": "det finnes ikke data i området",
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "modellert"
+          ],
+          "description": "aktsomheten er modellert",
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "målt"
+          ],
+          "description": "aktsomheten er basert på målinger",
+          "tags": []
+        }
+      ],
+      "asDictionary": false
+    }
+  ]
+}

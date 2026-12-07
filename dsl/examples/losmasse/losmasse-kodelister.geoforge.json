@@ -1,0 +1,3722 @@
+{
+  "elementType": "package",
+  "name": [
+    "no",
+    "ngu",
+    "losmasse",
+    "kodelister"
+  ],
+  "tags": [],
+  "types": [
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "losmasse",
+        "kodelister",
+        "Løsmassetype"
+      ],
+      "description": "kvartærgeologiske løsmassetyper (jordartstyper)",
+      "tags": [],
+      "items": [
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Løsmasser/berggrunn under vann, uspesifisert"
+          ],
+          "description": "Brukes for en avsetning der genetisk opprinnelse ikke er påvist, og det er heller ikke bestemt  om sedimentet er av marin opprinnelse.",
+          "tags": [],
+          "value": "1"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Morenemateriale, uspesifisert"
+          ],
+          "description": "Materiale plukket opp, transportert og avsatt av isbreen. Det er vanligvis dårlig sortert og kan inneholde alt fra leir til stein og blokk. Mektighet, morenetype og overflateform kan variere. Benyttes ved kartframstilling i svært små målestokker.",
+          "tags": [],
+          "value": "10"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Morenemateriale, sammenhengende dekke, stedvis med stor mektighet"
+          ],
+          "description": "Materiale transportert og avsatt av isbreer. Materialet er dårlig sortert, ofte kompakt og kan inneholde alle kornstørrelser, alt fra leir til stein og store blokker. Avsetningens tykkelse kan variere fra noen desimeter til mange titalls meter. Eventuelle fjellblotninger er markert som punktsymboler.",
+          "tags": [],
+          "value": "11"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Morenemateriale, usammenhengende eller tynt dekke over berggrunnen"
+          ],
+          "description": "Materiale transportert og avsatt av isbreer. Materialet er dårlig sortert, ofte kompakt og kan inneholde alle kornstørrelser, alt fra leir til stein og store blokker. Avsetningen er normalt usammenhengende med hyppige fjellblotninger. Den er sjelden mer enn 0.5 m tykk, men kan enkelte steder være mektigere.",
+          "tags": [],
+          "value": "12"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Moreneleire"
+          ],
+          "description": "Morenemateriale med særlig høyt leir- og siltinnhold, oftest meget kompakt.",
+          "tags": [],
+          "value": "13"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Avsmeltningsmorene (Ablasjonsmorene)"
+          ],
+          "description": "Løst lagret, delvis sortert morenemateriale. Forekommer ofte som tilfeldig orienterte hauger og rygger, dannet ved passiv isnedsmelting (dødis).",
+          "tags": [],
+          "value": "14"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Randmorene/randmorenesone"
+          ],
+          "description": "Enkeltrygger eller større områder med morenemateriale som er avsatt langs en brefront. Materialet er usortert og kan inneholde alle kornstørrelser fra leir til stein og store blokker.",
+          "tags": [],
+          "value": "15"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Drumlin"
+          ],
+          "description": "Strømlinjeformet løsmasserygg. Vanligvis utformet i morenemateriale, men kan også bestå av sorterte sedimenter. Hvis løsmasseavsetningen er akkumulert på lesiden av oppstikkende fjell, kan formen kalles knaus-og-hale. Ryggformen orientert parallelt med tidligere isbevegelsesretning.",
+          "tags": [],
+          "value": "16"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Rogenmorene"
+          ],
+          "description": "Område med bølgende rygger av hovedsakelig morenemateriale, orientert på tvers av brebevegelsen.",
+          "tags": [],
+          "value": "17"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Breelvavsetning (Glasifluvial avsetning)"
+          ],
+          "description": "Materiale transportert og avsatt av breelver. Sedimentet består av sorterte, ofte lagdelte avsetninger av forskjellig kornstørrelse fra fin sand til stein og blokk. Breelvavsetninger har ofte tydelige overflateformer som tørrlagte kanaler, terrasser og rygger. Mektigheten er ofte flere ti-talls meter.",
+          "tags": [],
+          "value": "20"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Breelv- og elveavsetning"
+          ],
+          "description": "Materiale transportert og avsatt av elver eller breelver. Sedimentet består av sorterte lag av forskjellig kornstørrelse fra fin sand til grus og stein. Det er ikke skilt mellom breelv- og elveavsetninger. Brukes kun i spesielle tilfeller.",
+          "tags": [],
+          "value": "21"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Ryggformet breelvavsetning (Esker)"
+          ],
+          "description": "Materiale transportert og avsatt av breelver. Sorterte og lagdelte sedimenter, vesentlig sand, grus og stein, avsatt i tunneler eller sprekker i isbreer. Der avsetningen er stor nok til å danne figur på kartet brukes løsmassetypen til å angi utbredelsen og linjesymbolet for esker til å angi ryggformer.",
+          "tags": [],
+          "value": "22"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Haugformet breelvavsetning (Kame)"
+          ],
+          "description": "Område med hauger av breelvmateriale, opprinnelig avsatt i hulrom i en bre eller langs en brekant. Kan ha terrasseform hvis materialet ble avsatt langs en iskant. Der avsetningen er stor nok til å danne figur på kartet brukes løsmassetypen til å angi utbredelsen og punktsymbolet for kame til å angi haugformer.",
+          "tags": [],
+          "value": "23"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Bresjø- eller brekammeravsetning (Glasilakustrin avsetning)"
+          ],
+          "description": "Sortert, ofte finkornet materiale avsatt i bresjø eller vannfylt brekammer, hvor tykkelsen er mer enn 0,5 m. Mektigheten kan være flere ti-talls meter.",
+          "tags": [],
+          "value": "30"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Breelv- og bresjø-/brekammeravsetning (Glasifluvial og glasilakustrin avsetning)"
+          ],
+          "description": "Materiale avsatt av breelv eller i bredemte sjøer eller brekammer. Det er ikke skilt mellom breelv- og bresjø-/kammeravsetninger.",
+          "tags": [],
+          "value": "31"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Innsjøavsetning (Lakustrin avsetning)"
+          ],
+          "description": "Sortert, ofte finkornet og organisk-rikt materiale avsatt i innsjø.",
+          "tags": [],
+          "value": "35"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Bresjø-/brekammer- og innsjøavsetning (Glasilakustrin og lakustrin avsetning)"
+          ],
+          "description": "Brukt der de to avsetningstypene bresjø-/brekammer- og innsjøavsetning ikke separeres.",
+          "tags": [],
+          "value": "36"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Strandavsetning innsjø og/eller bresjø"
+          ],
+          "description": "Avsetning av sortert og godt rundet materiale dannet ved bølgeaktivitet i strandsonen i innsjø eller bredemt sjø. Kornstørrelse varierer, men grus og stein er vanlig.",
+          "tags": [],
+          "value": "37"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Hav- og fjordavsetning, uspesifisert"
+          ],
+          "description": "Finkornet, marin avsetning. Brukt for kart i små målestokker der avsetningen ikke er inndelt etter mektighet.",
+          "tags": [],
+          "value": "40"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Hav- og fjordavsetning, sammenhengende dekke, stedvis med stor mektighet"
+          ],
+          "description": "Sammenhengende, finkornet marin avsetning med mektighet opp til mange ti-talls meter. Avsetningstypen kan også omfatteskredmasser fra kvikkleireskred, ofte angitt med tilleggssymbol.",
+          "tags": [],
+          "value": "41"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Marin strandavsetning, sammenhengende dekke"
+          ],
+          "description": "Sammenhengende avsetning av strandvaskede, marine sedimenter, dannet av bølge- og strømaktivitet i strandsonen. Avsetningen danner ofte strandvoller. Materialet er ofte rundet og godt sortert. Kornstørrelsen varierer fra sand til blokk, men sand, grus og stein er vanligst. Strandavsetninger ligger som et forholdsvis tynt dekke over berggrunn eller andre sedimenter. Der avsetningen er stor nok til å danne figur på kartet brukes løsmassetypen til å angi utbredelsen og linjesymbolet for strandvoll til å angi ryggformer.",
+          "tags": [],
+          "value": "42"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Hav-, fjord- og strandavsetning, usammenhengende eller tynt dekke over berggrunnen"
+          ],
+          "description": "Område med ulike typer marine avsetninger. Tykkelsen på avsetningene er normalt mindre enn 0,5 m, men den kan helt lokalt være noe større. Kornstørrelser angis normalt ikke, men kan være alt fra leir til blokk.",
+          "tags": [],
+          "value": "43"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Skjellsand (maringeologi)"
+          ],
+          "description": "Avsetning som i stor grad består av knuste skall av kalkutskillende organismer. Er en type av bioklastisk materiale. Kornstørrelse varierer fra nesten hele skall til sand. Det kan være ansamlet store mengder av skjellsand i umiddelbar nærhet av gode skjellvekstområder.",
+          "tags": [],
+          "value": "44"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Marin gytje"
+          ],
+          "description": "Avsetning som består av finkornet materiale med høyt organisk innhold. Det organiske materialet er primærprodusert i saltvann.",
+          "tags": [],
+          "value": "45"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Elve- og bekkeavsetning (Fluvial avsetning)"
+          ],
+          "description": "Materiale som er transportert og avsatt av elver og bekker. Sortert sand og grus dominerer og partiklene er ofte godt rundet. Avsetningene kan ha meget varierende mektigheter. Typiske overflateformer er elvesletter, terrasser og vifter.",
+          "tags": [],
+          "value": "50"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Elveavsetning, sammenhengende dekke"
+          ],
+          "description": "Materiale som er transportert og avsatt av elver og bekker. De mest typiske formene er elvesletter, terrasser og vifter. Sand og grus dominerer, og materialet er sortert og rundet. Brukes kun i spesielle tilfeller.",
+          "tags": [],
+          "value": "51"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Elve- og bekkeavsetning, usammenhengende eller tynt dekke"
+          ],
+          "description": "Materiale som er transportert og avsatt av elver og bekker. Sortert sand og grus dominerer og partiklene er ofte godt rundet. Tykkelsen på avsetningene er normalt mindre enn 0,5 m, men den kan helt lokalt være noe større.",
+          "tags": [],
+          "value": "52"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Flomavsetning fra bresjøtapping, uspesifisert"
+          ],
+          "description": "Brukes for spesielle sedimenter avsatt ved plutselig uttapning av bresjøer.",
+          "tags": [],
+          "value": "53"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Flomavsetning fra bresjøtapping, sammenhengende"
+          ],
+          "description": "Materiale transportert og avsatt av vann ved katastrofal tapping av bresjø.",
+          "tags": [],
+          "value": "54"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Flomavsetning fra bresjøtapping, usammenhengende eller tynt dekke over berggrunnen"
+          ],
+          "description": "Materiale transportert og avsatt av vann ved katastrofal tapping av bresjø. Tykkelse mindre enn 0,5 m.",
+          "tags": [],
+          "value": "55"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Flomavsetning"
+          ],
+          "description": "Materiale som er transportert og avsatt fra elver og bekker ved unormalt høy vannføring. I flate områder (elvesletter) vil avsetningen være finkornet (silt og sand), mens i brattere vassdrag vil relativt grovt materiale bli avsatt i vifteform der terrenget flater ut.",
+          "tags": [],
+          "value": "56"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Flomavsetning, usammenhengende eller tynt dekke"
+          ],
+          "description": "Materiale som er transportert og avsatt fra elver og bekker ved unormalt høy vannføring. I flate områder (elvesletter) vil avsetningen være finkornet (silt og sand), mens i brattere vassdrag vil relativt grovt materiale bli avsatt i vifteform der terrenget flater ut.",
+          "tags": [],
+          "value": "57"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Vindavsetning (Eolisk avsetning)"
+          ],
+          "description": "Godt sortert sand og grov silt, transportert og avsatt av vind. Ofte kalt flygesand.",
+          "tags": [],
+          "value": "60"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Forvitringsmateriale, ikke inndelt etter mektighet"
+          ],
+          "description": "Løsmasser dannet på stedet ved fysisk eller kjemisk nedbryting av berggrunnen. Gradvis overgang til underliggende fast fjell. Brukes når en ikke skiller mellom sammenhengende og usammenhengende dekke av denne avsetningstypen.",
+          "tags": [],
+          "value": "70"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Forvitringsmateriale"
+          ],
+          "description": "Usorterte løsmasser av varierende kornstrørrelse. Materalet er dannet på stedet ved fysisk eller kjemisk nedbryting av berggrunnen. Gradvis overgang til underliggende fast fjell. Tykkelsen er mer enn 0,5 m.",
+          "tags": [],
+          "value": "71"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Forvitringsmateriale, usammenhengende eller tynt dekke over berggrunnen"
+          ],
+          "description": "Usorterte løsmasser av varierende kornstrørrelse. Materalet er dannet på stedet ved fysisk eller kjemisk nedbryting av berggrunnen. Gradvis overgang til underliggende fast fjell.",
+          "tags": [],
+          "value": "72"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Forvitringsmateriale, stein- og blokkrikt (blokkhav)"
+          ],
+          "description": "Blokkrike avsetninger, ofte kalt blokkhav. Mest vanlig i høyfjellsområder. Dannet på stedet, primært ved frostforvitring av berggrunnen over lange tidsrom. Materialet er mer finkornet under overflaten.",
+          "tags": [],
+          "value": "73"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Skredmateriale, ikke inndelt etter mektighet"
+          ],
+          "description": "Avsetninger dannet ved steinsprang, fjellskred, snø- eller løsmasseskred fra bratte dalsider. Uspesifisert tykkelse.",
+          "tags": [],
+          "value": "80"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Skredmateriale, sammenhengende dekke"
+          ],
+          "description": "Avsetninger dannet ved steinsprang, fjellskred, snøskred eller løsmasseskred fra bratte dalsider. Materialet kan inneholde alle kornstørrelser og ha varierende sorteringsgrad. Punktsymbol viser dominerende skredtype.",
+          "tags": [],
+          "value": "81"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Skredmateriale, usammenhengende eller tynt dekke"
+          ],
+          "description": "Avsetninger dannet ved steinsprang, fjellskred, snø- og løsmasseskred fra bratte dalsider. Materialet kan inneholde alle kornstørrelser og ha varierende sorteringsgrad. Punktsymbol viser dominerende skredtype.",
+          "tags": [],
+          "value": "82"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Steinbreavsetning"
+          ],
+          "description": "Tungeformet masse av usortert materiale som inneholder, eller har inneholdt is og derfor er, eller har vært i bevegelse. Bevegelsen skyldes intern deformasjon av isen under påvirkning av tyngdekraften. Avsetningstypen dannes under permafrostforhold. De fleste steinbreer i Norge er i dag inaktive uten bevegelse.",
+          "tags": [],
+          "value": "88"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Torv og myr"
+          ],
+          "description": "Organisk materiale dannet av ikke nedbrutte planterester, akkumulert gjennom perioden etter siste istid. Det skilles ikke mellom ulike torvtyper.",
+          "tags": [],
+          "value": "90"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Tynt dekke av organisk materiale over berggrunn"
+          ],
+          "description": "Område med tynt dekke av bakkevegetasjon og delvis nedbrutte planterester, som ligger direkte på berggrunn. Fjellblotninger opptrer hyppig innen slike områder.",
+          "tags": [],
+          "value": "100"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Usammenhengende eller tynt løsmassedekke over berggrunnen, flere løsmassetyper, uspesifisert"
+          ],
+          "description": "Forskjellige sedimenter som danner et tynt eller usammenhengende dekke over berggrunnen. Denne betegnelsen brukes bare når en ikke velger å skille mellom ulike typer av løsmasser.",
+          "tags": [],
+          "value": "101"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Sammenhengende løsmassedekke av flere jordarter"
+          ],
+          "description": "Vanligvis skredmateriale med morenemateriale, forvitringsmateriale, torv og humus sterkt blanda ved skråningsprosesser. Brukes kun i spesielle tilfeller der det er meget vanskelig å skille mellom opprinnelige løsmassetyper.",
+          "tags": [],
+          "value": "102"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Bart fjell/fjell med tynt torvdekke, uspesifisert"
+          ],
+          "description": "Brukes når en ikke velger å skille mellom bart fjell og humusdekke eller tynt torvdekke over berggrunnen.",
+          "tags": [],
+          "value": "110"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Fyllmasse (antropogent materiale)"
+          ],
+          "description": "Løsmasser som i hovedsak er transportert og avsatt av mennesker. Løsmassetypen finnes ofte i områder med nyere bygningsmasse og ved store veganlegg.",
+          "tags": [],
+          "value": "120"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Steintipp"
+          ],
+          "description": "Masser av sprengt fjell, transportert og avsatt av mennesker. Ofte knyttet til gruvedrift.",
+          "tags": [],
+          "value": "121"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Menneskepåvirket materiale, ikke nærmere spesifisert"
+          ],
+          "description": "Dominerende stedegne masser, omarbeidet i overflaten slik at opprinnelig løsmassetype ikke er gjenkjennelig.",
+          "tags": [],
+          "value": "122"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Bart fjell"
+          ],
+          "description": "Fjelloverflate uten løsmassedekke.",
+          "tags": [],
+          "value": "130"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Oppsprukket fjell"
+          ],
+          "description": "Oppsprukket/deformert fjell, men den primære fjelloverflata kan fortsatt spores.",
+          "tags": [],
+          "value": "135"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Deformert fjell"
+          ],
+          "description": "Oppsprukket/deformert fjell, og den primære fjelloverflata kan ikke lenger spores.",
+          "tags": [],
+          "value": "136"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Bart fjell/fjell med usammenhengende eller tynt løsmassedekke"
+          ],
+          "description": "Brukes på oversiktskart der bart fjell slås sammen med alle typer tynt eller usammenhengende løsmassedekke.",
+          "tags": [],
+          "value": "140"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Harde sedimenter eller sedimentære bergarter (maringeologi)"
+          ],
+          "description": "Blotning av konsoliderte sedimenter eller sedimentære bergarter på havbunnen.",
+          "tags": [],
+          "value": "150"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Marin suspensjonsavsetning (maringeologi)"
+          ],
+          "description": "Finkornete (leire, silt) sedimenter transportert og avsatt fra suspensjon. Draperer vanligvis underliggende sedimenter eller fjell og er oftest lagdelt.",
+          "tags": [],
+          "value": "200"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Marin bunnstrømavsetning (maringeologi)"
+          ],
+          "description": "Sedimenter som består av hovedsaklig sand og grus transportert og avsatt fra bunnstrømmer. Dekker bunnen av undersjøiske kanaler laget av bunnstrømmer. Har ofte kryss-sjiktet og lentikulær- sjiktet indre struktur.",
+          "tags": [],
+          "value": "201"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Glasimarin avsetning (maringeologi)"
+          ],
+          "description": "Hovedsakelig finkornete suspensjonsavsetninger (silt, leire) avsatt i nærhet av is/isbreer. Kan være påvirket av bunnstrømmer og utjevner topografien mer enn draperer. Forekommer i mektige lag i områder på kontinentalhyllen langs kysten og i fjorder.",
+          "tags": [],
+          "value": "202"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Iskontaktavsetning (maringeologi)"
+          ],
+          "description": "Sedimenter avsatt i kontakt med is. Kan være morene, glasifluvialt materiale, eller en blanding av glasialt avsatte sedimenter. Kornstørrelsen veksler mellom leire og grus alt etter hvilke prosesser som virket.",
+          "tags": [],
+          "value": "203"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Utvaskingslag (maringeologi)"
+          ],
+          "description": "Sedimenter bestående av sand, grus og bergartsfragmenter etter at finstoffet er vasket vekk av bølger og strøm. Danner et dekkende lag over morene eller andre jordarter med stor variasjon i kornstørrelser.",
+          "tags": [],
+          "value": "204"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Glasifluvial deltaavsetning (maringeologi)"
+          ],
+          "description": "Sedimenter transportert av breelver og avsatt i hav, bresjø eller innsjø.",
+          "tags": [],
+          "value": "205"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Fluvial deltaavsetning (maringeologi)"
+          ],
+          "description": "Sedimenter avsatt ved utløpet av en elv i en fjord, innsjø eller i havet. Kornstørrelsen er ofte i sandfraksjonen nær elveutløpet og mer finkornete på dypere vann. Har typisk skrålaging med helling i strømretningen.",
+          "tags": [],
+          "value": "206"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Tidevannsavsetning (maringeologi)"
+          ],
+          "description": "Avsetning dannet i kystnære områder ved tidevannstransport. Sedimentene er sandige til leirholdige med typiske strukturer som sanddyner, rifler, kryss-sjikting, mikro-kryss-sjikting, flasersjikting og lentikulær sjikting.",
+          "tags": [],
+          "value": "207"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Estuarin avsetning (maringeologi)"
+          ],
+          "description": "Et sediment avsatt i brakkvann i et estuarie. Sedimentet er karakterisert av finkornet materiale (silt, leire) av marin og fluvial opprinnelse blandet med en høy andel rester av terrestrisk organisk materiale.",
+          "tags": [],
+          "value": "208"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Levé avsetning (maringeologi)"
+          ],
+          "description": "Avsetning dannet som en forhøyning av sedimenter langs en eller begge sidene  av en undersjøisk kanal (kløft, viftedal eller dyphavskanal). Avsetningen kan ha varierende kornstørrelse, fra finkornet (leir) til nokså grovt materiale (sand).",
+          "tags": [],
+          "value": "209"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Grunnmarin avsetning (maringeologi)"
+          ],
+          "description": "Sedimenter avsatt i turbulent grunt marint miljø der det fineste materialet er vasket ut og transportert til dypere vann av strømmer og bølger. Består av sand, grus og stein. I områder med mye sand kan sandbølger bygges med en karakteristisk kryss-sjikting og skrålaging.",
+          "tags": [],
+          "value": "210"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Konturittavsetning (maringeologi)"
+          ],
+          "description": "Klastiske sedimenter transportert og avsatt av kontur-strømmer langs egga kanten. Består av fint, velsortert materiale (silt og leir). Avsetningene har vanligvis horisontal- eller kryss-sjiktning og normal- eller omvendt gradering.",
+          "tags": [],
+          "value": "211"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Turbidittavsetning (maringeologi)"
+          ],
+          "description": "Avsetninger dannet ved sedimenttransport og utfelling fra en turbidittstrøm.  Består av materiale i kornstørrelse fra leire til sand og er ofte karakterisert ved normalgradert lagning og moderat til dårlig sortering. Finnes oftest ved foten av skråninger med stor mektighet av løse sedimenter (for eksempel langs kontinentalskråningen).",
+          "tags": [],
+          "value": "212"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Debrisstrømavsetning (maringeologi)"
+          ],
+          "description": "Avsetning fra en flytende masse av stein, jord og slam. Den består av usortert materiale der mer enn halvparten av partiklene er større enn sandstørrelse.",
+          "tags": [],
+          "value": "213"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Undersjøisk vifteavsetning (maringeologi)"
+          ],
+          "description": "En konisk eller vifteformet avsetning beliggende ved munningen av en undersjøisk kløft. Består for det meste av fine sedimenter (leire, silt). Viften har en finlaget indre struktur med en svak helling av lagene mot dyphavet.",
+          "tags": [],
+          "value": "214"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Kanalsavsetning (maringeologi)"
+          ],
+          "description": "Sedimenter avsatt i en kanal. Avsetningene vil vanligvis bestå av relativt grove sedimenter (sand, grus).",
+          "tags": [],
+          "value": "215"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Dypmarin avsetning (maringeologi)"
+          ],
+          "description": "Samlebetegnelse på dyphavssedimenter. Kan være både konturittisk, hemipelagisk, eupelagisk osv. Dette er fine sedimenter bunnfelt utenfor kontinentalmarginen. Består i stor grad av leire og rester av pelagiske organismer.",
+          "tags": [],
+          "value": "216"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Bioklastisk avsetning (maringeologi)"
+          ],
+          "description": "Sediment som for en stor del består av små partikler av biologisk opprinnelse (skjell, korall). Kornstørrelsen kan variere fra sand til hele skjell eller korallkolonier. Forekommer i begrensete områder der vekstforholdene har vært optimale over lengre tid og mengden av annet klastisk materiale liten.",
+          "tags": [],
+          "value": "217"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Vulkanosedimentær avsetning (maringeologi)"
+          ],
+          "description": "Avsetning som består av materiale av vulkansk opprinnelse. Alt etter kornstørrelse kan sedimentene deles inn i vulkansk aske, lapilli (2-64 mm) og breksje (>64mm).",
+          "tags": [],
+          "value": "218"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Lagdelte sedimenter (>1 m) over debrisstrøm (maringeologi)"
+          ],
+          "description": "Lagdelte sedimenter (>1m) over debrisstrømavsetning.",
+          "tags": [],
+          "value": "219"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Karbonatskorpe (maringeologi)"
+          ],
+          "description": "Forekomster av karbonatsementerte sedimenter som danner opp til flere desimeter tykke skorper på havbunnen.",
+          "tags": [],
+          "value": "220"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Tunneldalavsetning"
+          ],
+          "description": "Sedimenter avsatt i en dal erodert av smeltevann under isdekke. Sedimenter kan være av ulik opprinnelse, f.eks. subglasiale deformasjonssedimenter, glasitektonitter, glasifluviale eller glasimarine sedimenter, eller blanding av disse.",
+          "tags": [],
+          "value": "221"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Morene med tynt dekke av glasimarine sedimenter (maringeologi)"
+          ],
+          "description": "Morene med tynt dekke (mindre enn 1-2 m) av glasimarine sedimenter.",
+          "tags": [],
+          "value": "230"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Morene med tynt dekke av finkornige sedimenter (maringeologi)"
+          ],
+          "description": "Morene med tynt dekke (mindre enn 1-2 m) av finkornige sedimenter.",
+          "tags": [],
+          "value": "231"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Skredmateriale, dekket av yngre sedimenter (maringeologi)"
+          ],
+          "description": "Skredmateriale, dekket av yngre sedimenter.",
+          "tags": [],
+          "value": "240"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Skredmateriale, delvis dekket av yngre sedimenter (maringeologi)"
+          ],
+          "description": "Skredmateriale, delvis dekket av yngre sedimenter.",
+          "tags": [],
+          "value": "241"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Skredmateriale og hemipelagiske avsetninger (maringeologi)"
+          ],
+          "description": "Veksling mellom skredavsetninger og hemipelagiske avsetninger. Hemipelagiske avsetninger består stort sett av finkornet materiale, delvis produsert i vannmassene lokalt, og delvis tilført utenifra.",
+          "tags": [],
+          "value": "242"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Uspesifisert marin avsetning (maringeologi)"
+          ],
+          "description": "Marin avsetning med ukjent opprinnelse.",
+          "tags": [],
+          "value": "250"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Jord- og flomskredavsetning"
+          ],
+          "description": "Materiale transportert og avsatt av løsmasseskred (ikke leirskred). Avsetningene danner gjerne rygger, lober eller vifteformer.",
+          "tags": [],
+          "value": "301"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Jord- og flomskredavsetning, usammenhengende eller tynt dekke"
+          ],
+          "description": "Materiale transportert og avsatt av løsmasseskred (ikke leirskred). Avsetningene danner gjerne rygger, lober eller vifteformer.",
+          "tags": [],
+          "value": "302"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Leirskredavsetning, stedvis med stor mektighet"
+          ],
+          "description": "Avsetning som dannes når leirholdige sedimenter løsner og glir ut.",
+          "tags": [],
+          "value": "303"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Leirskredavsetning, usammenhengende eller tynt dekke over berggrunnen"
+          ],
+          "description": "Avsetning som dannes når leirholdige sedimenter løsner og glir ut.",
+          "tags": [],
+          "value": "304"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Fjellskredavsetning, stedvis med stor mektighet"
+          ],
+          "description": "Materiale transportert og avsatt av fjellskred. Fjellskred har stort volum og svært lang utløpslengde og avsetningen har derfor typisk stor utstrekning. Avsetningens overflate er ofte dominert av kantete blokker.",
+          "tags": [],
+          "value": "305"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Fjellskredavsetning, usammenhengende eller tynt dekke"
+          ],
+          "description": "Materiale transportert og avsatt av fjellskred. Fjellskred har stort volum og svært lang utløpslengde og avsetningen har derfor typisk stor utstrekning. Avsetningens overflate er ofte dominert av kantete blokker.",
+          "tags": [],
+          "value": "306"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Steinsprangavsetning, stedvis med stor mektighet"
+          ],
+          "description": "Avsetning bestående av usortert materiale nedenfor en bratt kant i fast fjell, hvor stein og blokk over tid har løsnet og falt ned til skråningsfoten. Materialet varierer i kornstørrelse fra sand til blokk, med generelt økende kornstørrelse med lengre avstand fra løsneområdet.",
+          "tags": [],
+          "value": "307"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Steinsprangavsetning, usammenhengende eller tynt dekke"
+          ],
+          "description": "Avsetning bestående av usortert materiale nedenfor en bratt kant i fast fjell, hvor stein og blokk over tid har løsnet og falt ned til skråningsfoten. Materialet varierer i kornstørrelse fra sand til blokk, med generelt økende kornstørrelse med lengre avstand fra løsneområdet.",
+          "tags": [],
+          "value": "308"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Snøskredavsetning, stedvis med stor mektighet"
+          ],
+          "description": "Materiale transportert og avsatt av snøskred. Kan omfatte alle kornstørrelser og er usortert. Gjentatt snøskredaktivitet over tid kan bygge store vifteformete avsetninger.",
+          "tags": [],
+          "value": "309"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Snøskredavsetning, usammenhengende eller tynt dekke"
+          ],
+          "description": "Materiale transportert og avsatt av snøskred. Kan omfatte alle kornstørrelser og er usortert.",
+          "tags": [],
+          "value": "310"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Steinskredavsetning, stedvis med stor mektighet"
+          ],
+          "description": "Materiale transportert og avsatt av steinskred. Steinskred har mindre volum og kortere utløpslengde enn fjellskred, men består hovedsakelig av større blokker enn nærliggende steinsprangavsetninger. Avsetningens overflate er ofte dominert av kantete blokker.",
+          "tags": [],
+          "value": "311"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Steinskredavsetning, usammenhengende eller tynt dekke"
+          ],
+          "description": "Materiale transportert og avsatt av steinskred. Steinskred har mindre volum og kortere utløpslengde enn fjellskred, men består hovedsakelig av større blokker enn nærliggende steinsprangavsetninger. Avsetningens overflate er ofte dominert av kantete blokker.",
+          "tags": [],
+          "value": "312"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Snø- og jordskredavsetning, stedvis med stor mektighet"
+          ],
+          "description": "Materiale transportert og avsatt av snøskred og jordskred. Begge prosessene er aktive ulike tider på året. Materialet omfatter alle kornstørrelser og er usortert. Gjentatt skredaktivitet over tid kan bygge store vifteformete avsetninger.",
+          "tags": [],
+          "value": "313"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Snø- og jordskredavsetning, usammenhengende eller tynt dekke"
+          ],
+          "description": "Materiale transportert og avsatt av snøskred og jordskred. Begge prosessene er aktive ulike tider på året. Materialet omfatter alle kornstørrelser og er usortert.",
+          "tags": [],
+          "value": "314"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Jordskred- og steinsprangavsetning, stedvis med stor mektighet"
+          ],
+          "description": "Materiale transportert og avsatt av jordskred og steinsprang. Sorteringsgraden er varierende i avsetningen. Gjentatt skredaktivitet over tid kan danne tykke avsetninger.",
+          "tags": [],
+          "value": "315"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Jordskred- og steinsprangavsetning, usammenhengende eller tynt dekke"
+          ],
+          "description": "Materiale transportert og avsatt av jordskred og steinsprang. Sorteringsgraden er varierende i avsetningen.",
+          "tags": [],
+          "value": "316"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Snø- og steinsprangavsetning, stedvis med stor mektighet"
+          ],
+          "description": "Materiale transportert og avsatt av snøskred og steinsprang. Sorteringsgraden er varierende i avsetningen. Gjentatt skredaktivitet over tid kan danne tykke avsetninger.",
+          "tags": [],
+          "value": "317"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Snø- og steinsprangavsetning, usammenhengende eller tynt dekke"
+          ],
+          "description": "Materiale transportert og avsatt av snøskred og steinsprang. Sorteringsgraden er varierende i avsetningen.",
+          "tags": [],
+          "value": "318"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Sigejord med høyt organisk innhold"
+          ],
+          "description": "Sterkt frostpåvirket blandingsmateriale som beveger seg sakte nedover en slak skråning. Materialet har opprinnelse i en eller flere finstoffholdige løsmassetyper, ofte morene.",
+          "tags": [],
+          "value": "320"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Steinrikt, sigende skråningsmateriale"
+          ],
+          "description": "Grovkornet, frostpåvirket blandingsmateriale som beveger seg sakte nedover en skråning. Materialet har opprinnelse i forvitret fjell eller skredmateriale.",
+          "tags": [],
+          "value": "321"
+        }
+      ],
+      "asDictionary": false
+    },
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "losmasse",
+        "kodelister",
+        "InfiltrasjonPotensial"
+      ],
+      "description": "løsmassenes egenskaper til å infiltrere og rense avløpsvann",
+      "tags": [],
+      "items": [
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Antatt godt egnet"
+          ],
+          "description": "Løsmassenes kornfordeling og permeabilitet, samt jorddybde og terrengforhold indikerer godt infiltrasjonspotensial. Tilstrekkelig tykkelse av sand og grus over grunnvannsnivået. Omfatter store breelv- og elveavsetninger, samt strandavsetninger og randmorener. Mektige strandavsetninger og sorterte partier i randmoren kan ha godt infiltrasjonspotensial.",
+          "tags": [],
+          "value": "1"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Antatt middels egnet"
+          ],
+          "description": "Løsmassenes kornfordeling og permeabilitet, samt jorddybde og terrengforhold indikerer middels infiltrasjonspotensial. Avsetningen har begrenset tykkelse av sand og grus over grunnvannsnivået, er en større avsetning med noe redusert infiltrasjonskapasitet. Omfatter hovedsakelig tykke sand- og grusrike moreneavsetninger, tykt/sammenhengende dekke av forvitringsmateriale, sandige strandavsetninger og bresjø-/innsjøavsetninger.",
+          "tags": [],
+          "value": "2"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Antatt lite egnet"
+          ],
+          "description": "Løsmassenes kornfordeling og permeabilitet, samt jorddybde og terrengforhold indikerer dårlig infiltrasjonspotensial. Små/grunne avsetninger, stedvis med noe infiltrasjonskapasitet, eller tykke avsetninger med liten infiltrasjonskapasitet.",
+          "tags": [],
+          "value": "3"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Antatt uegnet"
+          ],
+          "description": "Løsmassenes kornfordeling og permeabilitet, samt jorddybde og terrengforhold indikerer meget dårlig eller ikke infiltrasjonspotensial. Omfatter tette, leirdominerte avsetninger, grovt blokk- og steinmateriale, myr, fyllmasser, tynne løsmasseavsetninger med liten infiltrasjonskapasitet, samt bart fjell.",
+          "tags": [],
+          "value": "4"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Ikke klassifisert"
+          ],
+          "description": "Infiltrasjonspotensialet er ikke klassifisert. Løsmassekartleggingen har ikke tilstrekkelig detaljgrad.",
+          "tags": [],
+          "value": "5"
+        }
+      ],
+      "asDictionary": false
+    },
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "losmasse",
+        "kodelister",
+        "GrunnvannPotensial"
+      ],
+      "description": "løsmassenes potensial til å inneholde grunnvannsressurser",
+      "tags": [],
+      "items": [
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Påvist betydelig grunnvannsressurs"
+          ],
+          "description": "Grunnvannsressursen er påvist med godt resultat ved detaljundersøkelser (prøveboring).",
+          "tags": [],
+          "value": "1"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Antatt betydelig grunnvannspotensial"
+          ],
+          "description": "Omfatter hovedsakelig sorterte breelv- og elveavsetninger, samt enkelte mektige strandavsetninger hvor grunnvannet står høyt i forbindelse med vassdrag/innsjø. Andre store breelv- og elveavsetninger med selvmatende grunnvannsmagasin kan også inngå.",
+          "tags": [],
+          "value": "2"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Antatt begrenset grunnvannspotensial"
+          ],
+          "description": "Små grunnvannsuttak kan være mulig fra mindre breeelv- og elveavsetninger som ikke står i forbindelse med vassdrag/innsjø. Sand- og grusholdige morener, strandavsetninger og innsjø-/bresjøavsetninger med dominans av sand, samt skredmateriale kan også inngå.",
+          "tags": [],
+          "value": "3"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Antatt ikke grunnvannspotensial i løsmassene"
+          ],
+          "description": "Omfatter finkornet morene, hav- og fjordavsetninger og generelt tynne, usammenhengende løsmasseavsetninger, samt bart fjell og myr.",
+          "tags": [],
+          "value": "4"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Ikke klassifisert"
+          ],
+          "description": "Grunnvannspotensialet er ikke klassifisert. Løsmassekartleggingen har ikke tilstrekkelig detaljgrad.",
+          "tags": [],
+          "value": "5"
+        }
+      ],
+      "asDictionary": false
+    },
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "losmasse",
+        "kodelister",
+        "LøsmasseAvvikKartdata"
+      ],
+      "description": "beskriver avvik fra forventet kvalitet i kvartærgeologiske kart innenfor den kartlagte målestokken. Denne egenskapen gir veiledning om hvilke kartdata som skal brukes med varsomhet og sammn med tilleggsinformasjon fra andre datakilder.",
+      "tags": [],
+      "items": [
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "ikkeVurdert"
+          ],
+          "description": "Ikke vurdert",
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "stortAvvik"
+          ],
+          "description": "Stort avvik",
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "middelsAvvik"
+          ],
+          "description": "Middels avvik",
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "ingenLiteAvvik"
+          ],
+          "description": "Ingen eller lite avvik",
+          "tags": []
+        }
+      ],
+      "asDictionary": false
+    },
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "losmasse",
+        "kodelister",
+        "KvFormLinjetype"
+      ],
+      "description": "kvartærgeologiske formelementlinjer",
+      "tags": [],
+      "items": [
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Ikke angitt"
+          ],
+          "tags": [],
+          "value": "0"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Drumlin"
+          ],
+          "description": "Strømlinjeformet rygg i løsmasser og/eller berggrunn, orientert parallelt med isbevegelsesretningen. Hvis løsmasseryggen er akkumulert i le av oppstikkende berggrunn kan formen kalles knaus og hale.",
+          "tags": [],
+          "value": "1"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Drumlinoid rygg"
+          ],
+          "description": "Utydelig strømlinjeformet rygg i løsmasser og/eller berggrunn, orientert parallelt med isbevegelsesretningen. Hvis løsmasseryggen er akkumulert i le av oppstikkende berggrunn kan formen kalles knaus og hale.",
+          "tags": [],
+          "value": "2"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Randmorene"
+          ],
+          "description": "Ryggformet moreneavsetning dannet langs ytterkanten av en bre. Omfatter ende- og sidemorener.",
+          "tags": [],
+          "value": "3"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Parallelle rygger og furer i overflaten"
+          ],
+          "description": "Langstrakte strømlinjeformede rygger og furer i overflaten. Formene er orientert parallelt med tidligere isbevegelsesretning og er dannet under en isbre. Lavt relieff og liten bredde i forhold til lengde.",
+          "tags": [],
+          "value": "5"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Sprekkefyllrygg"
+          ],
+          "description": "Ryggform som dannes ved at løsmasser blir presset opp i sprekk i sålen av en isbre. Forbindes med stagnasjon av breen.",
+          "tags": [],
+          "value": "7"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Tilbaketrekningsmorene"
+          ],
+          "description": "Morenerygger avsatt foran breen ved lite fremstøt eller stillstand av brefronten, i en periode med generell tilbaketrekning av breen",
+          "tags": [],
+          "value": "8"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Morenerygg"
+          ],
+          "description": "Ryggformet moreneavsetning",
+          "tags": [],
+          "value": "9"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Esker (ryggformet breelvavsetning)"
+          ],
+          "description": "Klar ryggform i løsmasser. Angir at materialet er avsatt i tunneler eller sprekker i eller under en bre. Dersom den ryggformete breelvavsetningen er stor nok til å danne figur på kartet brukes fargen for breelvavsetninger til å angi utbredelsen og eskersymbolet til å angi ryggformen.",
+          "tags": [],
+          "value": "12"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Breelvnedskjæring"
+          ],
+          "description": "Erosjonskant dannet av breelv",
+          "tags": [],
+          "value": "13"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Bre-lateralt smeltevannsløp (spylerenne, venstre side) (2)"
+          ],
+          "description": "Smeltevannsløp dannet langs kanten av en bre (venstre side)",
+          "tags": [],
+          "value": "20"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Smeltevannsløp (spylerenne)"
+          ],
+          "description": "Kanal i løsmasser dannet av smeltevann fra isbreer",
+          "tags": [],
+          "value": "21"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Bre-lateralt smeltevannsløp (spylerenne, høyre side) (1)"
+          ],
+          "description": "Smeltevannsløp dannet langs kanten av en bre (høyre side)",
+          "tags": [],
+          "value": "22"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Smeltevannsløp over passpunkt"
+          ],
+          "description": "Smeltevannsspor dannet ved overløp mellom to høyder (passpunkt)",
+          "tags": [],
+          "value": "23"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Side av smeltevannsgjel (1)"
+          ],
+          "description": "Tørrlagt gjel utformet i fast fjell av smeltevann fra en isbre (venstre side)",
+          "tags": [],
+          "value": "24"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Side av smeltevannsgjel (2)"
+          ],
+          "description": "Tørrlagt gjel utformet i fast fjell av smeltevann fra en isbre (høyre side)",
+          "tags": [],
+          "value": "25"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Smeltevannsgjel"
+          ],
+          "description": "Tørrlagt gjel, utformet i fast fjell av smeltevann fra en isbre",
+          "tags": [],
+          "value": "26"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Spylefelt"
+          ],
+          "description": "Fjelloverflate avspylt av smeltevann fra en isbre",
+          "tags": [],
+          "value": "27"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Iskontaktskråning"
+          ],
+          "description": "Bratt skråning utformet i løsmasser avsatt med støtte mot en brekant",
+          "tags": [],
+          "value": "41"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Strandlinje fra bredemt sjø"
+          ],
+          "description": "Horisontal linje i landskapet som markerer ytterkanten av en tidligere bredemt sjø. Kan være utformet både i løsmasser og i fast fjell. Blir også kalt sete.",
+          "tags": [],
+          "value": "42"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Strandvoll fra bredemt sjø"
+          ],
+          "description": "Voll av sorterte løsmasser. Dannet av bølgeaktivitet langs strandsonen i en bredemt sjø.",
+          "tags": [],
+          "value": "43"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Pløyespor fra isfjell"
+          ],
+          "description": "Avlange grøfter i løsmasser. Dannet av drivende isfjell i kontakt med bunnen av hav eller innsjø.",
+          "tags": [],
+          "value": "44"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Stor dødisgrop"
+          ],
+          "description": "Stor forsenkning i løsmasser. Dannet ved smelting av begravde isrester. Kalles også grytehull.",
+          "tags": [],
+          "value": "45"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Grop dannet av isfjell"
+          ],
+          "description": "Forsenkning i løsmasser. Dannet ved at et grunnstøtt isfjell blir liggende i ro.",
+          "tags": [],
+          "value": "46"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Breelvvifte"
+          ],
+          "description": "Vifteformet løsmasseavsetning, hovedsaklig formet av rennende smeltevann fra en isbre.",
+          "tags": [],
+          "value": "47"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Nivasjonskant"
+          ],
+          "description": "Skrent dannet i bakkant av snøleie",
+          "tags": [],
+          "value": "51"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Terrassekant, glasial"
+          ],
+          "description": "Bratt kant/skråning som avgrenser en terrasseflate i sorterte løsmasser. Dannet i brenært miljø.",
+          "tags": [],
+          "value": "52"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Glasitektonisk skrent"
+          ],
+          "description": "Bratt skråning dannet der en isbre har dratt med seg et flak av underlaget",
+          "tags": [],
+          "value": "53"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Elve-/bekkenedskjæring"
+          ],
+          "description": "Kant dannet av rennende vann som har erodert ned i underlaget",
+          "tags": [],
+          "value": "101"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Tidligere elve-/bekkeløp"
+          ],
+          "description": "Inaktiv kanal/løp, formet av rennende vann",
+          "tags": [],
+          "value": "102"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Flomløp"
+          ],
+          "description": "Kanal formet av fluvial erosjon under ekstremt stor vannføring",
+          "tags": [],
+          "value": "103"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Gjel, elv/bekk"
+          ],
+          "description": "Gjel utformet i fast fjell av vann",
+          "tags": [],
+          "value": "105"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Vifteform"
+          ],
+          "description": "Vifteformet løsmasseavsetning, hovedsaklig formet av rennende vann",
+          "tags": [],
+          "value": "106"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Ravine"
+          ],
+          "description": "Dypt nedskåret, v-formet kanal i løsmasser",
+          "tags": [],
+          "value": "107"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Terrassekant"
+          ],
+          "description": "Bratt kant/skråning som avgrenser en terrasseflate i sorterte løsmasser",
+          "tags": [],
+          "value": "108"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Nedskåret elve- eller bekkeløp, vannførende"
+          ],
+          "tags": [],
+          "value": "109"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Nedskåret elve- eller bekkeløp, sjeldent vannførende"
+          ],
+          "tags": [],
+          "value": "110"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Stor gjel utformet av elv og/eller breelv (venstre side)"
+          ],
+          "description": "Stort gjel (eller canyon) utformet av vann, i fast fjell (venstre side)",
+          "tags": [],
+          "value": "111"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Stor gjel utformet av elv og/eller breelv (høyre side)"
+          ],
+          "description": "Stort gjel (eller canyon) utformet av vann, i fast fjell (høyre side)",
+          "tags": [],
+          "value": "112"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Strømgrop"
+          ],
+          "description": "Erosjonsgroper som dannes i elvebunn og på elvesletter i flomperioder.",
+          "tags": [],
+          "value": "113"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Kanal, uspesifisert (under vann)"
+          ],
+          "description": "Kanal på sjøbunnen",
+          "tags": [],
+          "value": "114"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Fjellkløft (under vann)"
+          ],
+          "description": "Kløft eller sprekk i fast fjell på sjøbunnen",
+          "tags": [],
+          "value": "115"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Kanalside (under vann)"
+          ],
+          "description": "Side av en kanal på sjøbunnen, som definerer bredden av kanalen",
+          "tags": [],
+          "value": "116"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Strandvoll"
+          ],
+          "description": "Voll av sorterte løsmasser. Dannet av bølgeaktivitet langs en strandsone.",
+          "tags": [],
+          "value": "201"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Strandlinje utformet i løsmasser"
+          ],
+          "description": "Horisontal linje i landskapet som markerer en tidligere strandlinje. Utformet i løsmasser.",
+          "tags": [],
+          "value": "202"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Strandlinje utformet i fast fjell"
+          ],
+          "description": "Horisontal linje i landskapet som markerer en tidligere strandlinje. Utformet i fast fjell.",
+          "tags": [],
+          "value": "203"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Abrasjonskant"
+          ],
+          "description": "Tydelig skrent i løsmasse eller fast fjell. Erodert av bølgeaktivitet i strandsone.",
+          "tags": [],
+          "value": "204"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Skredvifte, ytterkant"
+          ],
+          "description": "Ytre grense av vifteformet skredavsetning. Ikke knyttet til en spesifikk skredprosess.",
+          "tags": [],
+          "value": "301"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Skredløp, tydelig"
+          ],
+          "description": "Kanal i bratt skråning dannet av gjentatte skred av forskjellig type (snøskred, jordskred, steinsprang)",
+          "tags": [],
+          "value": "302"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Snøskredvoll"
+          ],
+          "tags": [],
+          "value": "303"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Snøskredtunge"
+          ],
+          "tags": [],
+          "value": "304"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Front av fjellskredavsetning"
+          ],
+          "description": "Ytre grense av fjellskredavsetning",
+          "tags": [],
+          "value": "305"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Skredkant"
+          ],
+          "description": "Bratt skrent som markerer løsnekant av et skred. Kan være dannet av forskjellige typer skred i både løsmasser og fast fjell.",
+          "tags": [],
+          "value": "306"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Jord- og flomskredløp"
+          ],
+          "description": "Kanal i løsmasser dannet som følge av jord- eller flomskred",
+          "tags": [],
+          "value": "307"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Nedslagsgrop (maringeologi)"
+          ],
+          "description": "Grop dannet ved foten av skråning i sjøen pga. skred",
+          "tags": [],
+          "value": "308"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Skredkant, flak (maringeologi)"
+          ],
+          "description": "Bakkant av flakformet skred på sjøbunnen",
+          "tags": [],
+          "value": "309"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Skredfront (maringeologi)"
+          ],
+          "description": "Front av et løsmasseskred. Viser utstrekning av en skredvifte på sjøbunnen.",
+          "tags": [],
+          "value": "310"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Snøskredløp"
+          ],
+          "description": "Tydelig løp, erodert gjennom gjentatte snøskred",
+          "tags": [],
+          "value": "311"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Jord- og flomskredslevée"
+          ],
+          "description": "Små rygger langs jord- og flomskredløp",
+          "tags": [],
+          "value": "312"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Skrederosjonskant"
+          ],
+          "description": "Kant i løsmassedekket langs skredløp. Dannet av gjentatte skred langs samme løp.",
+          "tags": [],
+          "value": "313"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Steinstriper"
+          ],
+          "description": "Rekker av steiner orientert nedover en skråning grunnet gjentatte fryse- og tineprosesser. Fremstår som striper nedover fjellsider.",
+          "tags": [],
+          "value": "350"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Rygg"
+          ],
+          "description": "Ryggform i løsmasser. Primært brukt for rygger dannet ved avsetning eller deformasjon, ikke for ryggformer som har oppstått som følge av erosjon.",
+          "tags": [],
+          "value": "351"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Deflasjonsgrop"
+          ],
+          "description": "Fordypning i løsmasser dannet ved vinderosjon. Kan være flere meter bred og dyp.",
+          "tags": [],
+          "value": "352"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Markert haug eller rygg"
+          ],
+          "description": "Avgrensning av en enkelt haug eller rygg i løsmasser",
+          "tags": [],
+          "value": "353"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Nedskjæring i løsmasser (maringeologi)"
+          ],
+          "description": "Nedskjæring i løsmasser",
+          "tags": [],
+          "value": "501"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Lineament (maringeologi)"
+          ],
+          "description": "Regionalt utstrakt, linjeformet landskapstrekk som antas å avspeile svakhetsstrukturer eller inhomogeniteter i jordskorpen",
+          "tags": [],
+          "value": "502"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Sandbølge (maringeologi)"
+          ],
+          "description": "Sandbølge eller sanddyne dannet av strømmende vann eller vind",
+          "tags": [],
+          "value": "503"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Kildehorisont"
+          ],
+          "description": "Horisont med grunnvannsutslag",
+          "tags": [],
+          "value": "552"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Forkastningslinje med antatt glasial og/eller postglasial aktivitet"
+          ],
+          "description": "Rettlinjet form i landoverflaten, som oftest synlig som en bratt skrent. Tolket som en forkastning med antatt aktivitet i glasial eller postglasial tid, basert på påvist deformasjon og skred/utglidninger av glasiale eller postglasiale løsmasser.",
+          "tags": [],
+          "value": "601"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Glasitektonisk haug (maringeologi)"
+          ],
+          "description": "Haug- og ryggformet terreng som dannes når isbreen drar med seg og senere legger igjen store flak av underlaget",
+          "tags": [],
+          "value": "911"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Glasitektonisk grop (maringeologi)"
+          ],
+          "description": "Forsenkning som dannes når isbreen beveger seg framover underlaget og drar med seg store flak av underlaget",
+          "tags": [],
+          "value": "913"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Rygg, uspesifisert (maringeologi)"
+          ],
+          "description": "Rygg, uspesifisert",
+          "tags": [],
+          "value": "920"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Strømrenne (maringeologi)"
+          ],
+          "description": "Renner på havbunnen dannet av bunnstrømmer",
+          "tags": [],
+          "value": "921"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Renne, uspesifisert (maringeologi)"
+          ],
+          "description": "Renne, uspesifisert",
+          "tags": [],
+          "value": "922"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Sedimentbølge (maringeologi)"
+          ],
+          "description": "Stor, bølgelignende landform på havbunnen dannet av bunnstrømmer. Toppen av bølgen er vanligvis orientert vinkelrett på strømretningen. Sedimentbølger består oftest av en blanding av slam, silt og sand, men kan og inneholde grus.",
+          "tags": [],
+          "value": "923"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Korallrev (maringeologi)"
+          ],
+          "description": "Korallrev",
+          "tags": [],
+          "value": "924"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Forkastning (maringeologi)"
+          ],
+          "description": "Bruddflate der det har foregått målbar/visuell forskyving av bergartene. Bevegelsesretningen på forskyvningen mellom forkastningsblokkene definerer betegnelsen for forkastningstypen, deriblant normal-, revers-, skrå- og sidelengsforkastning.",
+          "tags": [],
+          "value": "925"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Sprekk (maringeologi)"
+          ],
+          "description": "Smal fordypning i havbunnen, som dannes ved nedsynkning av sedimenter pga. forkastning, utslipp av gass fra oppløsning av gasshydrater, eller svekket stabilitet av skråning etter utglidning av et skred.",
+          "tags": [],
+          "value": "926"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Kant, uspesifisert (maringeologi)"
+          ],
+          "description": "Kant av usikker opprinnelse i løsmasser (f.eks. pga. skred, strøm eller en kombinasjon)",
+          "tags": [],
+          "value": "927"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Forkastningsrygg (maringeologi) "
+          ],
+          "description": "Forkastningsrygg er en forhøyning/rygg som dannes når berggrunnen brytes opp og forskyves langs sprø deformasjonssoner. Forflyttingen kan ha gått i flere forskjellige retninger, men har resultert i markerte rygger i terrenget.",
+          "tags": [],
+          "value": "928"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Ankerspor (maringeologi)"
+          ],
+          "description": "Ankerspor på sjøbunnen",
+          "tags": [],
+          "value": "930"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Kabel (maringeologi)"
+          ],
+          "description": "Kabel",
+          "tags": [],
+          "value": "931"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Rørledning (maringeologi)"
+          ],
+          "description": "Rørledning",
+          "tags": [],
+          "value": "932"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Tunneldal"
+          ],
+          "description": "Kanal dannet under isdekke, der smeltevann under høyt trykk har erodert daler ned i underliggende sedimenter og/eller sedimentære bergarter",
+          "tags": [],
+          "value": "933"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Grunningssonekile"
+          ],
+          "description": "Kileformet rygg dannet ved brefronten i perioder av stillstand eller korte fremstøt av breen.",
+          "tags": [],
+          "value": "970"
+        }
+      ],
+      "asDictionary": false
+    },
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "losmasse",
+        "kodelister",
+        "KvFormPunkttype"
+      ],
+      "description": "kvartærgeologiske formelementpunkter",
+      "tags": [],
+      "items": [
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Drumlin"
+          ],
+          "description": "Strømlinjeformet rygg i løsmasser og/eller berggrunn, orientert parallelt med isbevegelsesretningen. Hvis løsmasseryggen er akkumulert i le av oppstikkende berggrunn kan formen kalles knaus og hale. Brukes i målestokk 1:250 000 eller mindre.",
+          "tags": [],
+          "value": "201"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Drumlinoid rygg"
+          ],
+          "description": "Utydelig strømlinjeformet rygg i løsmasser og/eller berggrunn, orientert parallelt med isbevegelsesretningen. Hvis løsmasseryggen er akkumulert i le av oppstikkende berggrunn kan formen kalles knaus og hale. Brukes i målestokk 1:250.000 eller mindre.",
+          "tags": [],
+          "value": "202"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Parallelle rygger og furer i overflaten"
+          ],
+          "description": "Langstrakte strømlinjeformede rygger og furer i overflaten. Formene er orientert parallelt med tidligere isbevegelsesretning og er dannet under en isbre. Lavt relieff og liten bredde i forhold til lengde. Brukes i målestokk 1:250.000 eller mindre.",
+          "tags": [],
+          "value": "203"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Rogenmorene"
+          ],
+          "description": "Bølgende rygger av hovedsakelig morenemateriale, orientert på tvers av brebevegelsen. Forekommer ofte i nær relasjon til områder med drumliner. Brukes i målestokk 1:250.000 eller mindre.",
+          "tags": [],
+          "value": "204"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Murtoo"
+          ],
+          "description": "Trekantformet eller tungformet haug som er orientert parallelt med tidligere isbevegelsesretning.  Murtoos har en sandig eller grusig diamikton, men kan også inneholde deler av lagdelt sortert sand og/eller silt. Dannelsen av murtoo er knyttet til smeltevannsdrenering ved bresålen. Murtoo defineres ut fra opptreden i grupper på fem eller flere enkelt-landformer.",
+          "tags": [],
+          "value": "205"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Isskuringsstriper, isbevegelse mot observasjonspunktet"
+          ],
+          "description": "Furer i fjelloverflaten. Furene ble dannet under en isbre og er orientert parallelt med tidligere isbevegelsesretning. Isbevegelse mot observasjonspunktet.",
+          "tags": [],
+          "value": "211"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Isskuringsstriper, to mulige isbevegelsesretninger"
+          ],
+          "description": "Furer i fjelloverflaten. Furene ble dannet under en isbre og er orientert parallelt med tidligere isbevegelsesretning. Furene representerer to mulige isbevegelsesretninger.",
+          "tags": [],
+          "value": "212"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Isskuringsstriper, relativ alder ikke fastlagt"
+          ],
+          "description": "Furer i fjelloverflaten. Furene ble dannet under en isbre og er orientert parallelt med tidligere isbevegelsesretning. Aldersrelasjon ukjent. Isbevegelse mot observasjonspunktet.",
+          "tags": [],
+          "value": "213"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Isskuringsstriper innenfor den angitte sektoren"
+          ],
+          "description": "Furer i fjelloverflaten. Furene ble dannet under en isbre og er orientert parallelt med tidligere isbevegelsesretning. Isbevegelsen var innenfor den angitte sektoren. Isbevegelse mot observasjonspunktet.",
+          "tags": [],
+          "value": "214"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Kryssende isskuringsstriper (relativ alder 1)"
+          ],
+          "description": "Furer i fjelloverflaten. Furene ble dannet under en isbre og er orientert parallelt med tidligere isbevegelsesretning. Yngste isbevegelsesretning. Isbevegelse mot observasjonspunktet.",
+          "tags": [],
+          "value": "215"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Kryssende isskuringsstriper, økende antall haker med økende relativ alder (relativ alder 2)"
+          ],
+          "description": "Furer i fjelloverflaten. Furene ble dannet under en isbre og er orientert parallelt med tidligere isbevegelsesretning. Nest yngste isbevegelsesretning. Isbevegelse mot observasjonspunktet.",
+          "tags": [],
+          "value": "216"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Kryssende isskuringsstriper, økende antall haker med økende relativ alder (relativ alder 3)"
+          ],
+          "description": "Furer i fjelloverflaten. Furene ble dannet under en isbre og er orientert parallelt med tidligere isbevegelsesretning. Tredje yngste isbevegelsesretning. Isbevegelse mot observasjonspunktet",
+          "tags": [],
+          "value": "217"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Kryssende isskuringsstriper, økende antall haker med økende relativ alder (relativ alder 4)"
+          ],
+          "description": "Furer i fjelloverflaten. Furene ble dannet under en isbre og er orientert parallelt med tidligere isbevegelsesretning. Fjerde yngste isbevegelsesretning. Isbevegelse mot observasjonspunktet.",
+          "tags": [],
+          "value": "218"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Kryssende isskuringsstriper, økende antall haker med økende relativ alder (relativ alder 5)"
+          ],
+          "description": "Furer i fjelloverflaten. Furene ble dannet under en isbre og er orientert parallelt med tidligere isbevegelsesretning. Femte yngste isbevegelsesretning. Isbevegelse mot observasjonspunktet.",
+          "tags": [],
+          "value": "219"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Kryssende isskuringsstriper, økende antall haker med økende relativ alder (relativ alder 6)"
+          ],
+          "description": "Furer i fjelloverflaten. Furene ble dannet under en isbre og er orientert parallelt med tidligere isbevegelsesretning. Sjette yngste isbevegelsesretning. Isbevegelse mot observasjonspunktet.",
+          "tags": [],
+          "value": "220"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Steinorientering i morene"
+          ],
+          "description": "Dominerende retningsorientering av avlange steiner innenfor klart avgrensede stratigrafiske enheter indikerer tidligere isbevegelsesretning.",
+          "tags": [],
+          "value": "221"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Steinorientering i morene, to mulige isbevegelsesretninger"
+          ],
+          "description": "Dominerende retningsorientering av avlange steiner innenfor klart avgrensede stratigrafiske enheter indikerer tidligere isbevegelsesretning. To mulige retninger er indikert.",
+          "tags": [],
+          "value": "222"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Steinorientering, relativ alder ikke fastlagt"
+          ],
+          "description": "Dominerende retningsorientering av avlange steiner innenfor klart avgrensede stratigrafiske enheter indikerer tidligere isbevegelsesretning.",
+          "tags": [],
+          "value": "223"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Steinorientering, økende antall haker med økende relativ alder (relativ alder 1)"
+          ],
+          "description": "Yngste isbevegelsesretning",
+          "tags": [],
+          "value": "224"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Steinorientering, økende antall haker med økende relativ alder (relativ alder 2)"
+          ],
+          "description": "Nest yngste isbevegelsesretning",
+          "tags": [],
+          "value": "225"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Steinorientering, økende antall haker med økende relativ alder (relativ alder 3)"
+          ],
+          "description": "Eldste isbevegelsesretning",
+          "tags": [],
+          "value": "226"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Sigdbrudd, isbevegelse mot observasjonspunktet"
+          ],
+          "description": "Bueformet bruddmerke på isskurt bergoverflate. Buen er konveks i isbevegelsesretningen.",
+          "tags": [],
+          "value": "231"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Parabelriss, isbevegelse mot observasjonspunktet"
+          ],
+          "description": "Sprekkemønster på en jevnt skrånende bergoverflate. Sprekkene danner buer som konkave i isbevegelsesretningen.",
+          "tags": [],
+          "value": "232"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Rundsva, observasjonspunktet i pilspissen"
+          ],
+          "description": "Glattskurt, avlang overflateform i fast fjell, dannet ved erosjon under is. Asymmetrisk form orientert parallelt med isbevegelsesretningen, med slak, blankskurt støtside og bratt, kantete leside. Også kalt hvalskrottfjell.",
+          "tags": [],
+          "value": "233"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Kame (haugformet breelvavsetning)"
+          ],
+          "description": "Haug av breelvmateriale, opprinnelig avsatt i et hulrom i en bre. Kan ha terrasseform hvis materialet ble avsatt langs en iskant.",
+          "tags": [],
+          "value": "234"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Dødisgrop"
+          ],
+          "description": "Tydelig forsenkning i løsmasser dannet ved smelting av begravde isbrerester. Også kalt grytehull. Kan også symboliseres med linjesymbol, avhengig av detaljgrad ved kartlegging.",
+          "tags": [],
+          "value": "241"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Rygg"
+          ],
+          "description": "Tydelig ryggform i løsmasser. Brukes i målestokk 1:250.000 eller mindre.",
+          "tags": [],
+          "value": "242"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Grop dannet av isfjell"
+          ],
+          "description": "Forsenkning dannet ved at et grunnstøtt isfjell ble liggende i ro. Tidligere også kalt synkegrop.",
+          "tags": [],
+          "value": "243"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Gjel utformet av smeltevann"
+          ],
+          "description": "Dype nedskjæringer i fjell der dannelsen er usikker eller kompleks. Brukes i målestokk 1:250.000 eller mindre.",
+          "tags": [],
+          "value": "244"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Flomløp/smeltevannsløp"
+          ],
+          "description": "Brukes i målestokk 1:250.000 eller mindre.",
+          "tags": [],
+          "value": "246"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Isskuringsstriper innenfor sektoren, kryssende, relativ alder 1 (1)"
+          ],
+          "description": "Furer i fjelloverflaten. Furene ble dannet under en isbre og er orientert parallelt med tidligere isbevegelsesretning.",
+          "tags": [],
+          "value": "260"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Isskuringsstriper innenfor sektoren, kryssende, relativ alder 2 (1)"
+          ],
+          "description": "Furer i fjelloverflaten. Furene ble dannet under en isbre og er orientert parallelt med tidligere isbevegelsesretning.",
+          "tags": [],
+          "value": "261"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Isskuringsstriper innenfor sektoren, kryssende, relativ alder 3 (1)"
+          ],
+          "description": "Furer i fjelloverflaten. Furene ble dannet under en isbre og er orientert parallelt med tidligere isbevegelsesretning.",
+          "tags": [],
+          "value": "262"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Isskuringsstriper innenfor sektoren, kryssende, relativ alder 4 (1)"
+          ],
+          "description": "Furer i fjelloverflaten. Furene ble dannet under en isbre og er orientert parallelt med tidligere isbevegelsesretning.",
+          "tags": [],
+          "value": "263"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Isskuringsstriper innenfor sektoren, kryssende, relativ alder 5 (1)"
+          ],
+          "description": "Furer i fjelloverflaten. Furene ble dannet under en isbre og er orientert parallelt med tidligere isbevegelsesretning.",
+          "tags": [],
+          "value": "264"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Isskuringsstriper innenfor sektoren (2)"
+          ],
+          "description": "Furer i fjelloverflaten. Furene ble dannet under en isbre og er orientert parallelt med tidligere isbevegelsesretning.",
+          "tags": [],
+          "value": "265"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Isskuringsstriper innenfor sektoren, kryssende, relativ alder 1 (2)"
+          ],
+          "description": "Furer i fjelloverflaten. Furene ble dannet under en isbre og er orientert parallelt med tidligere isbevegelsesretning.",
+          "tags": [],
+          "value": "266"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Isskuringsstriper innenfor sektoren, kryssende, relativ alder 2 (2)"
+          ],
+          "description": "Furer i fjelloverflaten. Furene ble dannet under en isbre og er orientert parallelt med tidligere isbevegelsesretning.",
+          "tags": [],
+          "value": "267"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Isskuringsstriper innenfor sektoren, kryssende, relativ alder 3 (2)"
+          ],
+          "description": "Furer i fjelloverflaten. Furene ble dannet under en isbre og er orientert parallelt med tidligere isbevegelsesretning.",
+          "tags": [],
+          "value": "268"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Isskuringsstriper innenfor sektoren, kryssende, relativ alder 4 (2)"
+          ],
+          "description": "Furer i fjelloverflaten. Furene ble dannet under en isbre og er orientert parallelt med tidligere isbevegelsesretning.",
+          "tags": [],
+          "value": "269"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Isskuringsstriper innenfor sektoren, kryssende, relativ alder 5 (2)"
+          ],
+          "description": "Furer i fjelloverflaten. Furene ble dannet under en isbre og er orientert parallelt med tidligere isbevegelsesretning.",
+          "tags": [],
+          "value": "270"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Liten flygesanddyne"
+          ],
+          "description": "Små dyneformer i områder med eolisk (vindtransportert) sand. Kan også symboliseres med linjesymbolet \"markert haug eller rygg\", avhengig av detaljgrad ved kartlegging.",
+          "tags": [],
+          "value": "303"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Sanddyner"
+          ],
+          "tags": [],
+          "value": "304"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Haug og ryggformet overflate"
+          ],
+          "description": "Område karakterisert av mindre hauger og tilfeldig orienterte, korte rygger. Symbolet representerer kun former og er ikke knyttet til spesifikk dannelsesprosess. Symbolet brukes ofte i områder preget av dødisformer",
+          "tags": [],
+          "value": "305"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Liten utglidning"
+          ],
+          "description": "Løsnekant etter skred i løsmasser. Kan også symboliseres med linjesymbolet «skredkant», avhengig av detaljgrad ved kartlegging.",
+          "tags": [],
+          "value": "307"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "P-former i fjelloverflaten"
+          ],
+          "description": "P-form betyr plastisk form og viser til breisens egenskaper under dannelse av slike erosjonsformer i fast fjell. P-former er antatt erodert av is og vann under høyt trykk. Symbolet kan representere enkeltformer eller et område med mange former.",
+          "tags": [],
+          "value": "311"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Jettegryte"
+          ],
+          "description": "Skålformet fordypning i fjelloverflaten, som regel med større dybde enn bredde. Dannet over tid ved erosjon i fjell på grunn av at stein eller grus settes i roterende bevegelse av strømmende vann. De fleste større jettegryter knyttes til smeltevann under siste istid, men prosessen er også aktiv i dag. Symbolet kan representere enkeltformer eller et område med mange former.",
+          "tags": [],
+          "value": "312"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Karst"
+          ],
+          "description": "Områder med tydelige groper og grotter dannet ved vannoppløsning av kalkholdig berg.",
+          "tags": [],
+          "value": "313"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Tuemark"
+          ],
+          "description": "Område sterkt preget av tuedannelse i overflaten. Kan være knyttet til frostaktivitet, gjerne i kombinasjon med våtmark.",
+          "tags": [],
+          "value": "321"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Pals"
+          ],
+          "description": "Opptil flere meter høy torvhaug med en kjerne av is.",
+          "tags": [],
+          "value": "322"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Polygonmark"
+          ],
+          "description": "Overflate med polygonformete mønstre. Mønstrene er oppstått i permafrostmiljø som følge av gjentatt iskilsdannelse i sprekker i bakken.",
+          "tags": [],
+          "value": "323"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Sigejordstunge (solifluksjonstunge)"
+          ],
+          "description": "Tungeform i en skrånende overflate. Formen har oppstått på grunn av jordsig og buer ned skråningen.",
+          "tags": [],
+          "value": "324"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Pingo"
+          ],
+          "description": "Kjegleformet haug i permafrostområde som har oppstått på grunn av fokusert isdannelse i bakken. Kan være flere titalls meter høy og flere hundre meter bred.",
+          "tags": [],
+          "value": "325"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Pockmark, sirkulær"
+          ],
+          "description": "Sirkulær fordypning på sjøbunnen som skyldes gassutsiving eller væskeutsiving.",
+          "tags": [],
+          "value": "901"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Pockmark, langstrakt"
+          ],
+          "description": "Oval fordypning på sjøbunnen som skyldes gassutsiving eller væskeutsiving.",
+          "tags": [],
+          "value": "902"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Korallrev"
+          ],
+          "description": "Undersjøisk rygg dannet av koraller og andre organismer",
+          "tags": [],
+          "value": "903"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Diapir"
+          ],
+          "description": "Domform som dannes ved at salt eller leir trenger seg opp gjennom overliggende tyngre lag",
+          "tags": [],
+          "value": "904"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Blokk"
+          ],
+          "tags": [],
+          "value": "905"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Bombekrater"
+          ],
+          "tags": [],
+          "value": "906"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Vrak"
+          ],
+          "tags": [],
+          "value": "907"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Grop"
+          ],
+          "description": "Fordypning av uspesifisert opprinnelse",
+          "tags": [],
+          "value": "908"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Haug"
+          ],
+          "description": "Forhøyning av uspesifisert opprinnelse",
+          "tags": [],
+          "value": "909"
+        }
+      ],
+      "asDictionary": false
+    },
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "losmasse",
+        "kodelister",
+        "AndreKvSymbol"
+      ],
+      "description": "kvartærgeologiske symboler som ikke er formelementer",
+      "tags": [],
+      "items": [
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Ikke angitt"
+          ],
+          "tags": [],
+          "value": "0"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Vindabrasjon"
+          ],
+          "description": "Erosjon i underliggende materiale ved vindaktivitet",
+          "tags": [],
+          "value": "301"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Liten fjellblotning"
+          ],
+          "tags": [],
+          "value": "401"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Høyt blokkinnhold i overflaten"
+          ],
+          "description": "Områder hvor mer enn ca. 20% av overflaten er dekket av blokk. Symbolet kan brukes på ulike jordarter.",
+          "tags": [],
+          "value": "402"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Enkelt blokk, mindre enn ca 10 m3"
+          ],
+          "description": "Beliggenheten av en enkelt blokk på mindre enn ca. 10 m3.",
+          "tags": [],
+          "value": "404"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Enkelt stor blokk, større enn ca 10 m3"
+          ],
+          "description": "Beliggenheten av en enkelt blokk større enn ca. 10 m3.",
+          "tags": [],
+          "value": "405"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Overflate sterkt påvirket av frostprosesser"
+          ],
+          "description": "Den opprinnelige avsetningstypen er i sterk grad endret av frysing og tining.",
+          "tags": [],
+          "value": "406"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Utvasket overflatelag, underliggende masser er mer finkornete"
+          ],
+          "description": "Områder der overflaten består av grovere materiale enn dypereliggende masser. Dette skyldes først og fremst utvasking på grunn av smeltevann.",
+          "tags": [],
+          "value": "407"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Flompåvirkning bresjøtapning"
+          ],
+          "description": "Brukes hvor opprinnelige løsmassetyper er sterkt påvirket av flomvann i forbindelse med bresjøtapning",
+          "tags": [],
+          "value": "408"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Tsunamiavsetning"
+          ],
+          "tags": [],
+          "value": "409"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Grop dannet av snøskred"
+          ],
+          "description": "Markert forsenkning i løsmasse, dannet der snøskred med stor kraft treffer slakere områder.",
+          "tags": [],
+          "value": "410"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Leirskredavsetning"
+          ],
+          "tags": [],
+          "value": "411"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Steinsprang og fjellskred"
+          ],
+          "tags": [],
+          "value": "412"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Jord- og flomskredavsetning"
+          ],
+          "description": "Løsmasseskred i bratt terreng",
+          "tags": [],
+          "value": "413"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Aktiv elve-/bekke- eller grunnvannserosjon i et lite område"
+          ],
+          "tags": [],
+          "value": "414"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Snøskredavsetning"
+          ],
+          "tags": [],
+          "value": "417"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Snøskredtunge"
+          ],
+          "tags": [],
+          "value": "418"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Bakkeplanering"
+          ],
+          "description": "Områder hvor utplanering av den opprinnelige overflata er registrert",
+          "tags": [],
+          "value": "419"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Fyllmasse"
+          ],
+          "description": "Tilført eller sterkt menneskepåvirkete løsmasser",
+          "tags": [],
+          "value": "420"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Erosjon av sørpeskred"
+          ],
+          "tags": [],
+          "value": "421"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Sørpeskredavsetning"
+          ],
+          "tags": [],
+          "value": "422"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Steinsprang-/steinskredsblokk"
+          ],
+          "description": "Blokk transportert som steinsprang/steinskred",
+          "tags": [],
+          "value": "451"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Skjellokalitet"
+          ],
+          "description": "Skjellbanke eller løsmasser med høyt innslag av skjellsand.",
+          "tags": [],
+          "value": "501"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Mulig skjellsandforekomst"
+          ],
+          "tags": [],
+          "value": "502"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Påvist skjellsandforekomst"
+          ],
+          "tags": [],
+          "value": "503"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Massetak i drift"
+          ],
+          "description": "Uttak av løsmasser med noenlunde regelmessig drift",
+          "tags": [],
+          "value": "504"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Massetak, nedlagt eller i sporadisk drift"
+          ],
+          "description": "Uttak av løsmasser hvor driften er sporadisk eller nedlagt.",
+          "tags": [],
+          "value": "505"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Kilde (Grunnvannsutslag)"
+          ],
+          "description": "Kildeutspring. Benyttes for å angi stedet hvor grunnvannet kommer i dagen",
+          "tags": [],
+          "value": "551"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Kildehorisont"
+          ],
+          "description": "Horisont med grunnvannsutslag",
+          "tags": [],
+          "value": "552"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Fossilfunnsted"
+          ],
+          "tags": [],
+          "value": "602"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Radiokarbon-datering med referanse"
+          ],
+          "tags": [],
+          "value": "603"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Prøvelokalitet med referanse"
+          ],
+          "tags": [],
+          "value": "610"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Prøvelokalitet for kornfordelingsanalyse"
+          ],
+          "tags": [],
+          "value": "611"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Prøvelokalitet for mekanisk styrke (sprøhet/flisighetsanalyse)"
+          ],
+          "tags": [],
+          "value": "612"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Prøvelokalitet for bergarts- og mineralinnhold analyse"
+          ],
+          "tags": [],
+          "value": "613"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Prøvelokalitet for andre formål (betong, abrasjon ol.)"
+          ],
+          "tags": [],
+          "value": "614"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Boring med referanse"
+          ],
+          "tags": [],
+          "value": "615"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Geofysisk profil med referanse"
+          ],
+          "description": "(SE=seismikk, GR=georadar)",
+          "tags": [],
+          "value": "616"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Elektrisk motstandsmåling med referanse"
+          ],
+          "tags": [],
+          "value": "617"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Leir"
+          ],
+          "description": "Avsetning domineres av leir",
+          "tags": [],
+          "value": "701"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Siltig leir"
+          ],
+          "description": "Avsetning domineres av siltig leir",
+          "tags": [],
+          "value": "702"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Leirig silt"
+          ],
+          "description": "Avsetning domineres av leirig silt",
+          "tags": [],
+          "value": "703"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Silt"
+          ],
+          "description": "Avsetning domineres av silt",
+          "tags": [],
+          "value": "704"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Sandig silt"
+          ],
+          "description": "Avsetning domineres av sandig silt",
+          "tags": [],
+          "value": "705"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Siltig sand"
+          ],
+          "description": "Avsetning domineres av siltig sand",
+          "tags": [],
+          "value": "706"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Sand"
+          ],
+          "description": "Avsetning domineres av sand",
+          "tags": [],
+          "value": "707"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Grusig sand"
+          ],
+          "description": "Avsetning domineres av grusig sand",
+          "tags": [],
+          "value": "708"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Sandig grus"
+          ],
+          "description": "Avsetning domineres av sandig grus",
+          "tags": [],
+          "value": "709"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Grus"
+          ],
+          "description": "Avsetning domineres av grus",
+          "tags": [],
+          "value": "710"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Steinig grus"
+          ],
+          "description": "Avsetning domineres av steinig grus",
+          "tags": [],
+          "value": "711"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Grusig stein"
+          ],
+          "description": "Avsetning domineres av grusig stein",
+          "tags": [],
+          "value": "712"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Stein"
+          ],
+          "description": "Avsetning domineres av stein",
+          "tags": [],
+          "value": "713"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Blokk"
+          ],
+          "description": "Avsetning domineres av blokk",
+          "tags": [],
+          "value": "714"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Rydningsrøys"
+          ],
+          "description": "Angir steder der stein/blokk har blitt ryddet fra jorder og lagt i hauger (røys)",
+          "tags": [],
+          "value": "720"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Grunn grusgrop (depresjon)"
+          ],
+          "tags": [],
+          "value": "801"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Gassutsivingsgrop, sirkulær"
+          ],
+          "tags": [],
+          "value": "802"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Gassutsivingsgrop, avlang"
+          ],
+          "tags": [],
+          "value": "803"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Tor-former"
+          ],
+          "description": "Fjellrester fra forvitring i prekvartær tid, indikerer lite glasial erosjon",
+          "tags": [],
+          "value": "901"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Tafoni"
+          ],
+          "description": "Små forvitringsgroper i blokker eller fast fjell. Ofte relatert til saltforvitring i tidligere eller dagens strandsone, men eksakt genese er ikke kjent.",
+          "tags": [],
+          "value": "902"
+        }
+      ],
+      "asDictionary": false
+    },
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "losmasse",
+        "kodelister",
+        "MarinGrenseType"
+      ],
+      "description": "type avsetning eller landskapsform registreringen er basert på",
+      "tags": [],
+      "items": [
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Uspesifisert"
+          ],
+          "description": "MGtype ikke angitt",
+          "tags": [],
+          "value": "0"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Glasifluvial avsetning"
+          ],
+          "description": "MG bedømt ut fra høyde på glasifluvial avsetning",
+          "tags": [],
+          "value": "1"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Strandavsetning"
+          ],
+          "description": "MG bedømt ut fra høyde på strandavsetning",
+          "tags": [],
+          "value": "2"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Marin abrasjon"
+          ],
+          "description": "MG bedømt ut fra høyde på spor etter marin abrasjon",
+          "tags": [],
+          "value": "3"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Isolasjonsbasseng"
+          ],
+          "description": "MG bedømt ved analyser i isolasjonsbasseng",
+          "tags": [],
+          "value": "4"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Annet"
+          ],
+          "description": "MG bedømt på annen måte",
+          "tags": [],
+          "value": "5"
+        }
+      ],
+      "asDictionary": false
+    },
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "losmasse",
+        "kodelister",
+        "MarinGrenseRegistreringstype"
+      ],
+      "description": "høyeste havnivå etter siste istid",
+      "tags": [],
+      "items": [
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Teoretisk marin grense (m.o.h.)"
+          ],
+          "tags": [],
+          "value": "600"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Observert marin grense (m.o.h.)"
+          ],
+          "description": "MG, angir det høyeste havnivået under/etter isavsmeltningen. På steder hvor den lar seg bestemme nøyaktig, blir høyden oppgitt i m.o.h.",
+          "tags": [],
+          "value": "601"
+        }
+      ],
+      "asDictionary": false
+    },
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "losmasse",
+        "kodelister",
+        "Påvisningstype"
+      ],
+      "description": "hvor sikkert et geologisk objekt er påvist i terrenget, eller hvilken metode som ligger til grunn for å påvisningen/registreringen",
+      "tags": [],
+      "items": [
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Ikke spesifisert"
+          ],
+          "tags": [],
+          "value": "0"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Sikker påvisning/observasjon"
+          ],
+          "tags": [],
+          "value": "1"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Usikker påvisning/observasjon"
+          ],
+          "tags": [],
+          "value": "2"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Konstruert avgrensning"
+          ],
+          "tags": [],
+          "value": "3"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Påvisningstype 4"
+          ],
+          "tags": [],
+          "value": "4"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Dårlig synlig avgrensning i terrenget"
+          ],
+          "tags": [],
+          "value": "5"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Påvisningstype 6"
+          ],
+          "tags": [],
+          "value": "6"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Tolket avgrensning/registrering"
+          ],
+          "tags": [],
+          "value": "7"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Flyfototolket objekt eller delobjekt"
+          ],
+          "tags": [],
+          "value": "8"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Observasjon med usikker geografisk beliggenhet"
+          ],
+          "tags": [],
+          "value": "9"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Avgrensning ikke basert på geologi"
+          ],
+          "tags": [],
+          "value": "10"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Påvisningstype 11"
+          ],
+          "tags": [],
+          "value": "11"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Påvisningstype 12"
+          ],
+          "tags": [],
+          "value": "12"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Påvisningstype 13"
+          ],
+          "tags": [],
+          "value": "13"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Påvisningstype 14"
+          ],
+          "tags": [],
+          "value": "14"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Påvisningstype 21"
+          ],
+          "tags": [],
+          "value": "21"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Påvisningstype 22"
+          ],
+          "tags": [],
+          "value": "22"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Påvisningstype 23"
+          ],
+          "tags": [],
+          "value": "23"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Påvisningstype 24"
+          ],
+          "tags": [],
+          "value": "24"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Påvisningstype 25"
+          ],
+          "tags": [],
+          "value": "25"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Påvisningstype 26"
+          ],
+          "tags": [],
+          "value": "26"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Påvisningstype 27"
+          ],
+          "tags": [],
+          "value": "27"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Påvisningstype 28"
+          ],
+          "tags": [],
+          "value": "28"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Påvisningstype 29"
+          ],
+          "tags": [],
+          "value": "29"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Avgrensningen er foretatt ut fra tolkning basert på tilgjengelige batymetriske data (varierende oppløsning), litteratur og kart"
+          ],
+          "tags": [],
+          "value": "30"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Påvisningstype 31"
+          ],
+          "tags": [],
+          "value": "31"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Påvisningstype 32"
+          ],
+          "tags": [],
+          "value": "32"
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Påvisningstype 33"
+          ],
+          "tags": [],
+          "value": "33"
+        }
+      ],
+      "asDictionary": false
+    },
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "losmasse",
+        "kodelister",
+        "Temakvalitet"
+      ],
+      "description": "kvaliteten på registrering/kartlegging av tema sett i forhold til faktiske forhold i naturen. Ulik tematisk oppløsning/generaliseringsgrad kan være styrt av temaets samfunnsmessige betydning, områdets arealmessige betydning eller prosjektets økonomi. Med nøyaktighet i denne sammenheng menes hvor korrekt registreringen avspeiler objektets posisjon i naturen og presisjonen i valg av tematisk innhold i forhold til generalisering\r\nMerknad: Tematisk oppløsning/generaliseringsgrad kan være styrt av temaets samfunnsmessige betydning, områdets arealmessige betydning eller prosjektets målsetning",
+      "tags": [],
+      "items": [
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "dårlig"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "noeDårlig"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "noksåGod"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "god"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "megetGod"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "særdelesGod"
+          ],
+          "tags": []
+        }
+      ],
+      "asDictionary": false
+    },
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "losmasse",
+        "kodelister",
+        "Medium"
+      ],
+      "description": "objektets beliggenhet i forhold til jordoverflaten\r\nEksempel:\r\nPå bro, i tunnel, inne i et bygningsmessig anlegg, etc.",
+      "tags": [],
+      "items": [
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "alltidIVann"
+          ],
+          "description": "Alltid i vann",
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "iBygning"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "iLuft"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "påIsbre"
+          ],
+          "description": "På isbre",
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "påSjøbunnen"
+          ],
+          "description": "På sjøbunnen",
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "påTerrenget"
+          ],
+          "description": "På terrenget/på bakkenivå",
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "påVannoverflaten"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "tidvisUnderVann"
+          ],
+          "description": "Tidvis under vann",
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "ukjent"
+          ],
+          "description": "Ukjent",
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "underIsbre"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "underSjøbunnen"
+          ],
+          "description": "Under sjøbunnen",
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "underTerrenget"
+          ],
+          "description": "Under terrenget",
+          "tags": []
+        }
+      ],
+      "asDictionary": false
+    },
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "losmasse",
+        "kodelister",
+        "Karttype"
+      ],
+      "description": "type kartbladinndeling",
+      "tags": [],
+      "items": [
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Norge250000ngo1948"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Norge250000utm"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "lokaltNettAsker"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "lokaltNettBergen_Askøy"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "lokaltNettBodø"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "lokaltNettBærum"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "lokaltNettDrammen"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "lokaltNettKristiansund"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "lokaltNettLillehammer"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "lokaltNettOslo"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "lokaltNettTrondheim"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "lokaltNettÅlesund"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "m711euref89"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "m711ngo1948"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "møre56A"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "møre56B"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "møre64A"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "møre64B"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "turkart50000euref89"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "øk10000euref89"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "øk1000euref89"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "øk1000ngo1948"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "øk20000euref89"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "øk2000euref89"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "øk5000euref89"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "øk5000ngo1948"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "øk500euref89"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "øk500ngo1948"
+          ],
+          "tags": []
+        }
+      ],
+      "asDictionary": false
+    },
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "losmasse",
+        "kodelister",
+        "GeolTemajustering"
+      ],
+      "description": "justering/endring av en automatisk klassifikasjon av geologisk tema",
+      "tags": [],
+      "items": [
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "ikkeJustertTema"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "justertTema"
+          ],
+          "tags": []
+        }
+      ],
+      "asDictionary": false
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "elementType": "package",
+  "name": [
+    "no",
+    "ngu",
+    "generell",
+    "builtins"
+  ],
+  "tags": [],
+  "types": [
+    {
+      "elementType": "builtinType",
+      "name": [
+        "no",
+        "ngu",
+        "generell",
+        "builtins",
+        "Boolean"
+      ],
+      "tags": [],
+      "params": []
+    },
+    {
+      "elementType": "builtinType",
+      "name": [
+        "no",
+        "ngu",
+        "generell",
+        "builtins",
+        "CharacterString"
+      ],
+      "tags": [],
+      "params": []
+    },
+    {
+      "elementType": "builtinType",
+      "name": [
+        "no",
+        "ngu",
+        "generell",
+        "builtins",
+        "Date"
+      ],
+      "tags": [],
+      "params": []
+    },
+    {
+      "elementType": "builtinType",
+      "name": [
+        "no",
+        "ngu",
+        "generell",
+        "builtins",
+        "Flate"
+      ],
+      "tags": [],
+      "params": []
+    },
+    {
+      "elementType": "builtinType",
+      "name": [
+        "no",
+        "ngu",
+        "generell",
+        "builtins",
+        "Integer"
+      ],
+      "tags": [],
+      "params": []
+    },
+    {
+      "elementType": "builtinType",
+      "name": [
+        "no",
+        "ngu",
+        "generell",
+        "builtins",
+        "Kurve"
+      ],
+      "tags": [],
+      "params": []
+    },
+    {
+      "elementType": "builtinType",
+      "name": [
+        "no",
+        "ngu",
+        "generell",
+        "builtins",
+        "Punkt"
+      ],
+      "tags": [],
+      "params": []
+    }
+  ]
+}

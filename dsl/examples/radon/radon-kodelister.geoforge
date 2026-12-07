@@ -1,0 +1,40 @@
+package no.ngu.radon.kodelister
+
+// The values are those the service gives, which is why they are not capitalised like the NADAG
+// ones. The names of the code lists are guessed: the service only gives the values.
+
+"grad av aktsomhet, fra lav til meget høy. Brukes for radon (andel inneluftmålinger over 100 Bq/m3) og for uran (urankonsentrasjon i berggrunnen)"
+codelist Aktsomhetsgrad {
+  lav
+  middels
+  høy
+  megetHøy
+  "ikke nok grunnlag til å angi en grad"
+  usikker
+}
+
+"sannsynlighet for at en ny inneluftmåling av radon vil ligge over tiltaksgrensen på 100 Bq/m3"
+codelist Sannsynlighetsgrad {
+  megetLav
+  lav
+  middels
+  høy
+  megetHøy
+}
+
+"usikkerhet knyttet til sannsynligheten for radon"
+codelist Usikkerhetsgrad {
+  lav
+  middels
+  høy
+}
+
+"metode for angivelse av aktsomhet"
+codelist RadonUranDatametode {
+  "det finnes ikke data i området"
+  ingenData
+  "aktsomheten er modellert"
+  modellert
+  "aktsomheten er basert på målinger"
+  målt
+}

@@ -1,0 +1,232 @@
+package no.ngu.muligmarinleire.kodelister
+
+// Code lists with codes are those of the Geonorge register (register.geonorge.no, SOSI-kodelister,
+// geologi/løsmasse), with its labels and descriptions. The service gives the code and, for some,
+// the name in a separate property (...Navn), which the model leaves out: it belongs to the code.
+// The names of the code lists are guessed.
+
+"kvartærgeologiske løsmassetyper (jordartstyper)"
+codelist Løsmassetype {
+  "Brukes for en avsetning der genetisk opprinnelse ikke er påvist, og det er heller ikke bestemt  om sedimentet er av marin opprinnelse."
+  "Løsmasser/berggrunn under vann, uspesifisert" = 1
+  "Materiale plukket opp, transportert og avsatt av isbreen. Det er vanligvis dårlig sortert og kan inneholde alt fra leir til stein og blokk. Mektighet, morenetype og overflateform kan variere. Benyttes ved kartframstilling i svært små målestokker."
+  "Morenemateriale, uspesifisert" = 10
+  "Materiale transportert og avsatt av isbreer. Materialet er dårlig sortert, ofte kompakt og kan inneholde alle kornstørrelser, alt fra leir til stein og store blokker. Avsetningens tykkelse kan variere fra noen desimeter til mange titalls meter. Eventuelle fjellblotninger er markert som punktsymboler."
+  "Morenemateriale, sammenhengende dekke, stedvis med stor mektighet" = 11
+  "Materiale transportert og avsatt av isbreer. Materialet er dårlig sortert, ofte kompakt og kan inneholde alle kornstørrelser, alt fra leir til stein og store blokker. Avsetningen er normalt usammenhengende med hyppige fjellblotninger. Den er sjelden mer enn 0.5 m tykk, men kan enkelte steder være mektigere."
+  "Morenemateriale, usammenhengende eller tynt dekke over berggrunnen" = 12
+  "Morenemateriale med særlig høyt leir- og siltinnhold, oftest meget kompakt."
+  Moreneleire = 13
+  "Løst lagret, delvis sortert morenemateriale. Forekommer ofte som tilfeldig orienterte hauger og rygger, dannet ved passiv isnedsmelting (dødis)."
+  "Avsmeltningsmorene (Ablasjonsmorene)" = 14
+  "Enkeltrygger eller større områder med morenemateriale som er avsatt langs en brefront. Materialet er usortert og kan inneholde alle kornstørrelser fra leir til stein og store blokker."
+  "Randmorene/randmorenesone" = 15
+  "Strømlinjeformet løsmasserygg. Vanligvis utformet i morenemateriale, men kan også bestå av sorterte sedimenter. Hvis løsmasseavsetningen er akkumulert på lesiden av oppstikkende fjell, kan formen kalles knaus-og-hale. Ryggformen orientert parallelt med tidligere isbevegelsesretning."
+  Drumlin = 16
+  "Område med bølgende rygger av hovedsakelig morenemateriale, orientert på tvers av brebevegelsen."
+  Rogenmorene = 17
+  "Materiale transportert og avsatt av breelver. Sedimentet består av sorterte, ofte lagdelte avsetninger av forskjellig kornstørrelse fra fin sand til stein og blokk. Breelvavsetninger har ofte tydelige overflateformer som tørrlagte kanaler, terrasser og rygger. Mektigheten er ofte flere ti-talls meter."
+  "Breelvavsetning (Glasifluvial avsetning)" = 20
+  "Materiale transportert og avsatt av elver eller breelver. Sedimentet består av sorterte lag av forskjellig kornstørrelse fra fin sand til grus og stein. Det er ikke skilt mellom breelv- og elveavsetninger. Brukes kun i spesielle tilfeller."
+  "Breelv- og elveavsetning" = 21
+  "Materiale transportert og avsatt av breelver. Sorterte og lagdelte sedimenter, vesentlig sand, grus og stein, avsatt i tunneler eller sprekker i isbreer. Der avsetningen er stor nok til å danne figur på kartet brukes løsmassetypen til å angi utbredelsen og linjesymbolet for esker til å angi ryggformer."
+  "Ryggformet breelvavsetning (Esker)" = 22
+  "Område med hauger av breelvmateriale, opprinnelig avsatt i hulrom i en bre eller langs en brekant. Kan ha terrasseform hvis materialet ble avsatt langs en iskant. Der avsetningen er stor nok til å danne figur på kartet brukes løsmassetypen til å angi utbredelsen og punktsymbolet for kame til å angi haugformer."
+  "Haugformet breelvavsetning (Kame)" = 23
+  "Sortert, ofte finkornet materiale avsatt i bresjø eller vannfylt brekammer, hvor tykkelsen er mer enn 0,5 m. Mektigheten kan være flere ti-talls meter."
+  "Bresjø- eller brekammeravsetning (Glasilakustrin avsetning)" = 30
+  "Materiale avsatt av breelv eller i bredemte sjøer eller brekammer. Det er ikke skilt mellom breelv- og bresjø-/kammeravsetninger."
+  "Breelv- og bresjø-/brekammeravsetning (Glasifluvial og glasilakustrin avsetning)" = 31
+  "Sortert, ofte finkornet og organisk-rikt materiale avsatt i innsjø."
+  "Innsjøavsetning (Lakustrin avsetning)" = 35
+  "Brukt der de to avsetningstypene bresjø-/brekammer- og innsjøavsetning ikke separeres."
+  "Bresjø-/brekammer- og innsjøavsetning (Glasilakustrin og lakustrin avsetning)" = 36
+  "Avsetning av sortert og godt rundet materiale dannet ved bølgeaktivitet i strandsonen i innsjø eller bredemt sjø. Kornstørrelse varierer, men grus og stein er vanlig."
+  "Strandavsetning innsjø og/eller bresjø" = 37
+  "Finkornet, marin avsetning. Brukt for kart i små målestokker der avsetningen ikke er inndelt etter mektighet."
+  "Hav- og fjordavsetning, uspesifisert" = 40
+  "Sammenhengende, finkornet marin avsetning med mektighet opp til mange ti-talls meter. Avsetningstypen kan også omfatteskredmasser fra kvikkleireskred, ofte angitt med tilleggssymbol."
+  "Hav- og fjordavsetning, sammenhengende dekke, stedvis med stor mektighet" = 41
+  "Sammenhengende avsetning av strandvaskede, marine sedimenter, dannet av bølge- og strømaktivitet i strandsonen. Avsetningen danner ofte strandvoller. Materialet er ofte rundet og godt sortert. Kornstørrelsen varierer fra sand til blokk, men sand, grus og stein er vanligst. Strandavsetninger ligger som et forholdsvis tynt dekke over berggrunn eller andre sedimenter. Der avsetningen er stor nok til å danne figur på kartet brukes løsmassetypen til å angi utbredelsen og linjesymbolet for strandvoll til å angi ryggformer."
+  "Marin strandavsetning, sammenhengende dekke" = 42
+  "Område med ulike typer marine avsetninger. Tykkelsen på avsetningene er normalt mindre enn 0,5 m, men den kan helt lokalt være noe større. Kornstørrelser angis normalt ikke, men kan være alt fra leir til blokk."
+  "Hav-, fjord- og strandavsetning, usammenhengende eller tynt dekke over berggrunnen" = 43
+  "Avsetning som i stor grad består av knuste skall av kalkutskillende organismer. Er en type av bioklastisk materiale. Kornstørrelse varierer fra nesten hele skall til sand. Det kan være ansamlet store mengder av skjellsand i umiddelbar nærhet av gode skjellvekstområder."
+  "Skjellsand (maringeologi)" = 44
+  "Avsetning som består av finkornet materiale med høyt organisk innhold. Det organiske materialet er primærprodusert i saltvann."
+  "Marin gytje" = 45
+  "Materiale som er transportert og avsatt av elver og bekker. Sortert sand og grus dominerer og partiklene er ofte godt rundet. Avsetningene kan ha meget varierende mektigheter. Typiske overflateformer er elvesletter, terrasser og vifter."
+  "Elve- og bekkeavsetning (Fluvial avsetning)" = 50
+  "Materiale som er transportert og avsatt av elver og bekker. De mest typiske formene er elvesletter, terrasser og vifter. Sand og grus dominerer, og materialet er sortert og rundet. Brukes kun i spesielle tilfeller."
+  "Elveavsetning, sammenhengende dekke" = 51
+  "Materiale som er transportert og avsatt av elver og bekker. Sortert sand og grus dominerer og partiklene er ofte godt rundet. Tykkelsen på avsetningene er normalt mindre enn 0,5 m, men den kan helt lokalt være noe større."
+  "Elve- og bekkeavsetning, usammenhengende eller tynt dekke" = 52
+  "Brukes for spesielle sedimenter avsatt ved plutselig uttapning av bresjøer."
+  "Flomavsetning fra bresjøtapping, uspesifisert" = 53
+  "Materiale transportert og avsatt av vann ved katastrofal tapping av bresjø."
+  "Flomavsetning fra bresjøtapping, sammenhengende" = 54
+  "Materiale transportert og avsatt av vann ved katastrofal tapping av bresjø. Tykkelse mindre enn 0,5 m."
+  "Flomavsetning fra bresjøtapping, usammenhengende eller tynt dekke over berggrunnen" = 55
+  "Materiale som er transportert og avsatt fra elver og bekker ved unormalt høy vannføring. I flate områder (elvesletter) vil avsetningen være finkornet (silt og sand), mens i brattere vassdrag vil relativt grovt materiale bli avsatt i vifteform der terrenget flater ut."
+  Flomavsetning = 56
+  "Materiale som er transportert og avsatt fra elver og bekker ved unormalt høy vannføring. I flate områder (elvesletter) vil avsetningen være finkornet (silt og sand), mens i brattere vassdrag vil relativt grovt materiale bli avsatt i vifteform der terrenget flater ut."
+  "Flomavsetning, usammenhengende eller tynt dekke" = 57
+  "Godt sortert sand og grov silt, transportert og avsatt av vind. Ofte kalt flygesand."
+  "Vindavsetning (Eolisk avsetning)" = 60
+  "Løsmasser dannet på stedet ved fysisk eller kjemisk nedbryting av berggrunnen. Gradvis overgang til underliggende fast fjell. Brukes når en ikke skiller mellom sammenhengende og usammenhengende dekke av denne avsetningstypen."
+  "Forvitringsmateriale, ikke inndelt etter mektighet" = 70
+  "Usorterte løsmasser av varierende kornstrørrelse. Materalet er dannet på stedet ved fysisk eller kjemisk nedbryting av berggrunnen. Gradvis overgang til underliggende fast fjell. Tykkelsen er mer enn 0,5 m."
+  Forvitringsmateriale = 71
+  "Usorterte løsmasser av varierende kornstrørrelse. Materalet er dannet på stedet ved fysisk eller kjemisk nedbryting av berggrunnen. Gradvis overgang til underliggende fast fjell."
+  "Forvitringsmateriale, usammenhengende eller tynt dekke over berggrunnen" = 72
+  "Blokkrike avsetninger, ofte kalt blokkhav. Mest vanlig i høyfjellsområder. Dannet på stedet, primært ved frostforvitring av berggrunnen over lange tidsrom. Materialet er mer finkornet under overflaten."
+  "Forvitringsmateriale, stein- og blokkrikt (blokkhav)" = 73
+  "Avsetninger dannet ved steinsprang, fjellskred, snø- eller løsmasseskred fra bratte dalsider. Uspesifisert tykkelse."
+  "Skredmateriale, ikke inndelt etter mektighet" = 80
+  "Avsetninger dannet ved steinsprang, fjellskred, snøskred eller løsmasseskred fra bratte dalsider. Materialet kan inneholde alle kornstørrelser og ha varierende sorteringsgrad. Punktsymbol viser dominerende skredtype."
+  "Skredmateriale, sammenhengende dekke" = 81
+  "Avsetninger dannet ved steinsprang, fjellskred, snø- og løsmasseskred fra bratte dalsider. Materialet kan inneholde alle kornstørrelser og ha varierende sorteringsgrad. Punktsymbol viser dominerende skredtype."
+  "Skredmateriale, usammenhengende eller tynt dekke" = 82
+  "Tungeformet masse av usortert materiale som inneholder, eller har inneholdt is og derfor er, eller har vært i bevegelse. Bevegelsen skyldes intern deformasjon av isen under påvirkning av tyngdekraften. Avsetningstypen dannes under permafrostforhold. De fleste steinbreer i Norge er i dag inaktive uten bevegelse."
+  Steinbreavsetning = 88
+  "Organisk materiale dannet av ikke nedbrutte planterester, akkumulert gjennom perioden etter siste istid. Det skilles ikke mellom ulike torvtyper."
+  "Torv og myr" = 90
+  "Område med tynt dekke av bakkevegetasjon og delvis nedbrutte planterester, som ligger direkte på berggrunn. Fjellblotninger opptrer hyppig innen slike områder."
+  "Tynt dekke av organisk materiale over berggrunn" = 100
+  "Forskjellige sedimenter som danner et tynt eller usammenhengende dekke over berggrunnen. Denne betegnelsen brukes bare når en ikke velger å skille mellom ulike typer av løsmasser."
+  "Usammenhengende eller tynt løsmassedekke over berggrunnen, flere løsmassetyper, uspesifisert" = 101
+  "Vanligvis skredmateriale med morenemateriale, forvitringsmateriale, torv og humus sterkt blanda ved skråningsprosesser. Brukes kun i spesielle tilfeller der det er meget vanskelig å skille mellom opprinnelige løsmassetyper."
+  "Sammenhengende løsmassedekke av flere jordarter" = 102
+  "Brukes når en ikke velger å skille mellom bart fjell og humusdekke eller tynt torvdekke over berggrunnen."
+  "Bart fjell/fjell med tynt torvdekke, uspesifisert" = 110
+  "Løsmasser som i hovedsak er transportert og avsatt av mennesker. Løsmassetypen finnes ofte i områder med nyere bygningsmasse og ved store veganlegg."
+  "Fyllmasse (antropogent materiale)" = 120
+  "Masser av sprengt fjell, transportert og avsatt av mennesker. Ofte knyttet til gruvedrift."
+  Steintipp = 121
+  "Dominerende stedegne masser, omarbeidet i overflaten slik at opprinnelig løsmassetype ikke er gjenkjennelig."
+  "Menneskepåvirket materiale, ikke nærmere spesifisert" = 122
+  "Fjelloverflate uten løsmassedekke."
+  "Bart fjell" = 130
+  "Oppsprukket/deformert fjell, men den primære fjelloverflata kan fortsatt spores."
+  "Oppsprukket fjell" = 135
+  "Oppsprukket/deformert fjell, og den primære fjelloverflata kan ikke lenger spores."
+  "Deformert fjell" = 136
+  "Brukes på oversiktskart der bart fjell slås sammen med alle typer tynt eller usammenhengende løsmassedekke."
+  "Bart fjell/fjell med usammenhengende eller tynt løsmassedekke" = 140
+  "Blotning av konsoliderte sedimenter eller sedimentære bergarter på havbunnen."
+  "Harde sedimenter eller sedimentære bergarter (maringeologi)" = 150
+  "Finkornete (leire, silt) sedimenter transportert og avsatt fra suspensjon. Draperer vanligvis underliggende sedimenter eller fjell og er oftest lagdelt."
+  "Marin suspensjonsavsetning (maringeologi)" = 200
+  "Sedimenter som består av hovedsaklig sand og grus transportert og avsatt fra bunnstrømmer. Dekker bunnen av undersjøiske kanaler laget av bunnstrømmer. Har ofte kryss-sjiktet og lentikulær- sjiktet indre struktur."
+  "Marin bunnstrømavsetning (maringeologi)" = 201
+  "Hovedsakelig finkornete suspensjonsavsetninger (silt, leire) avsatt i nærhet av is/isbreer. Kan være påvirket av bunnstrømmer og utjevner topografien mer enn draperer. Forekommer i mektige lag i områder på kontinentalhyllen langs kysten og i fjorder."
+  "Glasimarin avsetning (maringeologi)" = 202
+  "Sedimenter avsatt i kontakt med is. Kan være morene, glasifluvialt materiale, eller en blanding av glasialt avsatte sedimenter. Kornstørrelsen veksler mellom leire og grus alt etter hvilke prosesser som virket."
+  "Iskontaktavsetning (maringeologi)" = 203
+  "Sedimenter bestående av sand, grus og bergartsfragmenter etter at finstoffet er vasket vekk av bølger og strøm. Danner et dekkende lag over morene eller andre jordarter med stor variasjon i kornstørrelser."
+  "Utvaskingslag (maringeologi)" = 204
+  "Sedimenter transportert av breelver og avsatt i hav, bresjø eller innsjø."
+  "Glasifluvial deltaavsetning (maringeologi)" = 205
+  "Sedimenter avsatt ved utløpet av en elv i en fjord, innsjø eller i havet. Kornstørrelsen er ofte i sandfraksjonen nær elveutløpet og mer finkornete på dypere vann. Har typisk skrålaging med helling i strømretningen."
+  "Fluvial deltaavsetning (maringeologi)" = 206
+  "Avsetning dannet i kystnære områder ved tidevannstransport. Sedimentene er sandige til leirholdige med typiske strukturer som sanddyner, rifler, kryss-sjikting, mikro-kryss-sjikting, flasersjikting og lentikulær sjikting."
+  "Tidevannsavsetning (maringeologi)" = 207
+  "Et sediment avsatt i brakkvann i et estuarie. Sedimentet er karakterisert av finkornet materiale (silt, leire) av marin og fluvial opprinnelse blandet med en høy andel rester av terrestrisk organisk materiale."
+  "Estuarin avsetning (maringeologi)" = 208
+  "Avsetning dannet som en forhøyning av sedimenter langs en eller begge sidene  av en undersjøisk kanal (kløft, viftedal eller dyphavskanal). Avsetningen kan ha varierende kornstørrelse, fra finkornet (leir) til nokså grovt materiale (sand)."
+  "Levé avsetning (maringeologi)" = 209
+  "Sedimenter avsatt i turbulent grunt marint miljø der det fineste materialet er vasket ut og transportert til dypere vann av strømmer og bølger. Består av sand, grus og stein. I områder med mye sand kan sandbølger bygges med en karakteristisk kryss-sjikting og skrålaging."
+  "Grunnmarin avsetning (maringeologi)" = 210
+  "Klastiske sedimenter transportert og avsatt av kontur-strømmer langs egga kanten. Består av fint, velsortert materiale (silt og leir). Avsetningene har vanligvis horisontal- eller kryss-sjiktning og normal- eller omvendt gradering."
+  "Konturittavsetning (maringeologi)" = 211
+  "Avsetninger dannet ved sedimenttransport og utfelling fra en turbidittstrøm.  Består av materiale i kornstørrelse fra leire til sand og er ofte karakterisert ved normalgradert lagning og moderat til dårlig sortering. Finnes oftest ved foten av skråninger med stor mektighet av løse sedimenter (for eksempel langs kontinentalskråningen)."
+  "Turbidittavsetning (maringeologi)" = 212
+  "Avsetning fra en flytende masse av stein, jord og slam. Den består av usortert materiale der mer enn halvparten av partiklene er større enn sandstørrelse."
+  "Debrisstrømavsetning (maringeologi)" = 213
+  "En konisk eller vifteformet avsetning beliggende ved munningen av en undersjøisk kløft. Består for det meste av fine sedimenter (leire, silt). Viften har en finlaget indre struktur med en svak helling av lagene mot dyphavet."
+  "Undersjøisk vifteavsetning (maringeologi)" = 214
+  "Sedimenter avsatt i en kanal. Avsetningene vil vanligvis bestå av relativt grove sedimenter (sand, grus)."
+  "Kanalsavsetning (maringeologi)" = 215
+  "Samlebetegnelse på dyphavssedimenter. Kan være både konturittisk, hemipelagisk, eupelagisk osv. Dette er fine sedimenter bunnfelt utenfor kontinentalmarginen. Består i stor grad av leire og rester av pelagiske organismer."
+  "Dypmarin avsetning (maringeologi)" = 216
+  "Sediment som for en stor del består av små partikler av biologisk opprinnelse (skjell, korall). Kornstørrelsen kan variere fra sand til hele skjell eller korallkolonier. Forekommer i begrensete områder der vekstforholdene har vært optimale over lengre tid og mengden av annet klastisk materiale liten."
+  "Bioklastisk avsetning (maringeologi)" = 217
+  "Avsetning som består av materiale av vulkansk opprinnelse. Alt etter kornstørrelse kan sedimentene deles inn i vulkansk aske, lapilli (2-64 mm) og breksje (>64mm)."
+  "Vulkanosedimentær avsetning (maringeologi)" = 218
+  "Lagdelte sedimenter (>1m) over debrisstrømavsetning."
+  "Lagdelte sedimenter (>1 m) over debrisstrøm (maringeologi)" = 219
+  "Forekomster av karbonatsementerte sedimenter som danner opp til flere desimeter tykke skorper på havbunnen."
+  "Karbonatskorpe (maringeologi)" = 220
+  "Sedimenter avsatt i en dal erodert av smeltevann under isdekke. Sedimenter kan være av ulik opprinnelse, f.eks. subglasiale deformasjonssedimenter, glasitektonitter, glasifluviale eller glasimarine sedimenter, eller blanding av disse."
+  Tunneldalavsetning = 221
+  "Morene med tynt dekke (mindre enn 1-2 m) av glasimarine sedimenter."
+  "Morene med tynt dekke av glasimarine sedimenter (maringeologi)" = 230
+  "Morene med tynt dekke (mindre enn 1-2 m) av finkornige sedimenter."
+  "Morene med tynt dekke av finkornige sedimenter (maringeologi)" = 231
+  "Skredmateriale, dekket av yngre sedimenter."
+  "Skredmateriale, dekket av yngre sedimenter (maringeologi)" = 240
+  "Skredmateriale, delvis dekket av yngre sedimenter."
+  "Skredmateriale, delvis dekket av yngre sedimenter (maringeologi)" = 241
+  "Veksling mellom skredavsetninger og hemipelagiske avsetninger. Hemipelagiske avsetninger består stort sett av finkornet materiale, delvis produsert i vannmassene lokalt, og delvis tilført utenifra."
+  "Skredmateriale og hemipelagiske avsetninger (maringeologi)" = 242
+  "Marin avsetning med ukjent opprinnelse."
+  "Uspesifisert marin avsetning (maringeologi)" = 250
+  "Materiale transportert og avsatt av løsmasseskred (ikke leirskred). Avsetningene danner gjerne rygger, lober eller vifteformer."
+  "Jord- og flomskredavsetning" = 301
+  "Materiale transportert og avsatt av løsmasseskred (ikke leirskred). Avsetningene danner gjerne rygger, lober eller vifteformer."
+  "Jord- og flomskredavsetning, usammenhengende eller tynt dekke" = 302
+  "Avsetning som dannes når leirholdige sedimenter løsner og glir ut."
+  "Leirskredavsetning, stedvis med stor mektighet" = 303
+  "Avsetning som dannes når leirholdige sedimenter løsner og glir ut."
+  "Leirskredavsetning, usammenhengende eller tynt dekke over berggrunnen" = 304
+  "Materiale transportert og avsatt av fjellskred. Fjellskred har stort volum og svært lang utløpslengde og avsetningen har derfor typisk stor utstrekning. Avsetningens overflate er ofte dominert av kantete blokker."
+  "Fjellskredavsetning, stedvis med stor mektighet" = 305
+  "Materiale transportert og avsatt av fjellskred. Fjellskred har stort volum og svært lang utløpslengde og avsetningen har derfor typisk stor utstrekning. Avsetningens overflate er ofte dominert av kantete blokker."
+  "Fjellskredavsetning, usammenhengende eller tynt dekke" = 306
+  "Avsetning bestående av usortert materiale nedenfor en bratt kant i fast fjell, hvor stein og blokk over tid har løsnet og falt ned til skråningsfoten. Materialet varierer i kornstørrelse fra sand til blokk, med generelt økende kornstørrelse med lengre avstand fra løsneområdet."
+  "Steinsprangavsetning, stedvis med stor mektighet" = 307
+  "Avsetning bestående av usortert materiale nedenfor en bratt kant i fast fjell, hvor stein og blokk over tid har løsnet og falt ned til skråningsfoten. Materialet varierer i kornstørrelse fra sand til blokk, med generelt økende kornstørrelse med lengre avstand fra løsneområdet."
+  "Steinsprangavsetning, usammenhengende eller tynt dekke" = 308
+  "Materiale transportert og avsatt av snøskred. Kan omfatte alle kornstørrelser og er usortert. Gjentatt snøskredaktivitet over tid kan bygge store vifteformete avsetninger."
+  "Snøskredavsetning, stedvis med stor mektighet" = 309
+  "Materiale transportert og avsatt av snøskred. Kan omfatte alle kornstørrelser og er usortert."
+  "Snøskredavsetning, usammenhengende eller tynt dekke" = 310
+  "Materiale transportert og avsatt av steinskred. Steinskred har mindre volum og kortere utløpslengde enn fjellskred, men består hovedsakelig av større blokker enn nærliggende steinsprangavsetninger. Avsetningens overflate er ofte dominert av kantete blokker."
+  "Steinskredavsetning, stedvis med stor mektighet" = 311
+  "Materiale transportert og avsatt av steinskred. Steinskred har mindre volum og kortere utløpslengde enn fjellskred, men består hovedsakelig av større blokker enn nærliggende steinsprangavsetninger. Avsetningens overflate er ofte dominert av kantete blokker."
+  "Steinskredavsetning, usammenhengende eller tynt dekke" = 312
+  "Materiale transportert og avsatt av snøskred og jordskred. Begge prosessene er aktive ulike tider på året. Materialet omfatter alle kornstørrelser og er usortert. Gjentatt skredaktivitet over tid kan bygge store vifteformete avsetninger."
+  "Snø- og jordskredavsetning, stedvis med stor mektighet" = 313
+  "Materiale transportert og avsatt av snøskred og jordskred. Begge prosessene er aktive ulike tider på året. Materialet omfatter alle kornstørrelser og er usortert."
+  "Snø- og jordskredavsetning, usammenhengende eller tynt dekke" = 314
+  "Materiale transportert og avsatt av jordskred og steinsprang. Sorteringsgraden er varierende i avsetningen. Gjentatt skredaktivitet over tid kan danne tykke avsetninger."
+  "Jordskred- og steinsprangavsetning, stedvis med stor mektighet" = 315
+  "Materiale transportert og avsatt av jordskred og steinsprang. Sorteringsgraden er varierende i avsetningen."
+  "Jordskred- og steinsprangavsetning, usammenhengende eller tynt dekke" = 316
+  "Materiale transportert og avsatt av snøskred og steinsprang. Sorteringsgraden er varierende i avsetningen. Gjentatt skredaktivitet over tid kan danne tykke avsetninger."
+  "Snø- og steinsprangavsetning, stedvis med stor mektighet" = 317
+  "Materiale transportert og avsatt av snøskred og steinsprang. Sorteringsgraden er varierende i avsetningen."
+  "Snø- og steinsprangavsetning, usammenhengende eller tynt dekke" = 318
+  "Sterkt frostpåvirket blandingsmateriale som beveger seg sakte nedover en slak skråning. Materialet har opprinnelse i en eller flere finstoffholdige løsmassetyper, ofte morene."
+  "Sigejord med høyt organisk innhold" = 320
+  "Grovkornet, frostpåvirket blandingsmateriale som beveger seg sakte nedover en skråning. Materialet har opprinnelse i forvitret fjell eller skredmateriale."
+  "Steinrikt, sigende skråningsmateriale" = 321
+}
+
+"mulighet for marin leire\r\nMerknad: bør kun benyttes under/ved marin grense for arealer som er kartlagt i N50 eller bedre\r\n\r\nTjenesten gir navnene i dataene, men kodene 0 til 6 i skjemaet. Her er begge."
+codelist MuligMarinLeire {
+  "Ikke angitt"
+  ikkeAngitt = 0
+  "Områder der det svært ofte kan finnes marin leire"
+  sværtStor = 1
+  "Områder der det svært ofte kan finnes marin leire, men usammenhengende/tynt over berggrunnen"
+  sværtStorMenUsammenhengendeEllerTynt = 2
+  "Områder der det ofte kan finnes marin leire"
+  stor = 3
+  "Områder der det noen ganger kan finnes marin leire"
+  middels = 4
+  "Områder der det sjeldent kan finnes marin leire"
+  liten = 5
+  "Områder der det stort sett aldri finnes marin leire"
+  stortSettFraværende = 6
+}

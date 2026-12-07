@@ -1,0 +1,18 @@
+{
+  "$schema": "../../packages/extension/schemas/jdal-options.schema.json",
+  "destinationFile": "generated-sources/losmasse.jdal.json",
+  "service": {
+    "title": "Løsmasser (jdal)",
+    "crs": ["EPSG:25833"],
+    "sources": [
+      {
+        "location": "${ldproxy.distribution.db.url}",
+        "options": {
+          "USER": "${ldproxy.distribution.db.user}",
+          "PASSWORD": "${ldproxy.distribution.db.password}",
+          "ACTIVE_SCHEMA": "losmassedetalj"
+        }
+      }
+    ]
+  }
+}

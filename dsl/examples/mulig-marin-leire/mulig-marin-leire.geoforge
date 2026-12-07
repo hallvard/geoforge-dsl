@@ -1,0 +1,50 @@
+model no.ngu.muligmarinleire
+
+import no.ngu.muligmarinleire.builtins
+import no.ngu.muligmarinleire.generelle_typer
+import no.ngu.muligmarinleire.kodelister
+
+// The service gives every type an integer key (objid) and a type name (objtype). The model has
+// neither: the identity is identifikasjon, and the transformations add the type name. The
+// service has the identification optional; as the identity it is required here.
+// Løsmassegrense is left out: it is listed in the service, but its schema and items give 404.
+
+"generell avgrensningslinje, for eksempel mellom datasett med ulik kvalitet, innhold eller detaljering"
+abstract feature Avgrensningslinje {
+  "unik identifikasjon av et objekt"
+  identity identifikasjon: Identifikasjon
+  "dato for uttak fra en database\r\nMerknad:\r\nSkiller seg fra Kopidato ved at en ikke skiller på om det er uttak fra en originaldatabase eller en kopidatabase."
+  datauttaksdato?: Date
+  "referanse til opphavsmaterialet, kildematerialet, organisasjons/publiseringskilde\r\nMerknad:\r\nKan også beskrive navn på person og årsak til oppdatering"
+  opphav?: CharacterString
+  "beskriver det målestokksområdet hvor dataene er best egnet. Egenskapen viser målestokktallet, eksempel: 1:50 000 = 50000.\r\nObjekter kan være utvalgt, plassert eller generalisert i forhold til egnet målestokk.\r\nDenne egenskapen kan benyttes for å velge hvilke objekter som skal tegnes ut i ulike målestokker."
+  egnetMålestokk?: Integer $distdb.column="digitaliseringsmalestokk"
+  "forløp som følger overgang mellom ulike fenomener"
+  geometry grense: Kurve
+}
+
+"generell avgrensningslinje, f.eks. mellom datasett med ulik kvalitet, innhold eller detaljering"
+feature Dataavgrensning extends Avgrensningslinje {
+}
+
+"linje for å dele opp store flateobjekter\r\nMerknad:\r\nEn del produktspesifikasjoner benytter spesifikke fiktive delelinjer."
+feature FiktivDelelinje extends Avgrensningslinje {
+}
+
+"avgrensningslinje for et kart som dekker et nærmere angitt geografisk område, ofte basert på en offentlig kartbladinndeling"
+feature Kartbladkant extends Avgrensningslinje {
+}
+
+"areal bestående av en løsmassetype (jordart)"
+feature MuligMarinLeireFlate {
+  "unik identifikasjon av et objekt"
+  identity identifikasjon: Identifikasjon
+  "kvartærgeologiske løsmassetyper (jordartstyper)"
+  losmassetype: Løsmassetype
+  "dato for uttak fra en database\r\nMerknad:\r\nSkiller seg fra Kopidato ved at en ikke skiller på om det er uttak fra en originaldatabase eller en kopidatabase."
+  datauttaksdato?: Date
+  "mulighet for marin leire\r\nMerknad: bør kun benyttes under/ved marin grense for arealer som er kartlagt i N50 eller bedre"
+  muligMarinLeire: MuligMarinLeire
+  "objektets utstrekning"
+  geometry område: Flate
+}

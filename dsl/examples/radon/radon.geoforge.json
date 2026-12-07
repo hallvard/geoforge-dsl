@@ -1,0 +1,356 @@
+{
+  "elementType": "model",
+  "name": [
+    "no",
+    "ngu",
+    "radon"
+  ],
+  "tags": [],
+  "types": [
+    {
+      "elementType": "layerType",
+      "name": [
+        "no",
+        "ngu",
+        "radon",
+        "Aktsomhetsområde"
+      ],
+      "description": "område med en klassifisering av aktsomhet, bygget på inneluftmålinger av radon, målinger av uran og geologiske forhold",
+      "tags": [],
+      "abstract": true,
+      "properties": [
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "identifikasjon"
+          ],
+          "tags": [],
+          "kind": "id",
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "radon",
+              "generelle_typer",
+              "Identifikasjon"
+            ],
+            "sourceFile": "radon-generelle-typer.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "oppdateringsdato"
+          ],
+          "description": "tidspunkt for siste endring på objektet\r\n\r\nMerknad: Oppdateringsdato kan være forskjellig fra datafangstdato ved at data som er registrert kan bufres en kortere eller lengre periode før disse legges inn i datasystemet (databasen).",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "radon",
+              "builtins",
+              "Date"
+            ],
+            "sourceFile": "radon-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "datauttaksdato"
+          ],
+          "description": "dato for uttak fra en database\r\n\r\nMerknad: Skiller seg fra kopidato ved at en ikke skiller på om det er uttak fra en originaldatabase eller en kopidatabase.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "radon",
+              "builtins",
+              "Date"
+            ],
+            "sourceFile": "radon-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "informasjon"
+          ],
+          "description": "generell opplysning\r\n\r\nMerknad: Mulighet til å legge inn utfyllende informasjon om objektet",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "radon",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "radon-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "opphav"
+          ],
+          "description": "referanse til opphavsmaterialet, kildematerialet, organisasjons-/publiseringskilde\r\n\r\nMerknad: Kan også beskrive navn på person og årsak til oppdatering",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "radon",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "radon-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "prosesshistorie"
+          ],
+          "description": "beskrivelse av de prosesser som dataene er gått gjennom som kan ha betydning for kvaliteten og bruken av dataene\r\n\r\nMerknad: Prosesshistorie vil kunne inneholde informasjon om transformasjoner. Hva slags informasjon som angis er ofte gitt i andre standarder, for eksempel kvalitet og kvalitetssikring.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "radon",
+              "builtins",
+              "CharacterString"
+            ],
+            "sourceFile": "radon-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "radonUranDatametode"
+          ],
+          "description": "metode for angivelse av aktsomhet",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "radon",
+              "kodelister",
+              "RadonUranDatametode"
+            ],
+            "sourceFile": "radon-kodelister.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "område"
+          ],
+          "description": "objektets utstrekning",
+          "tags": [],
+          "kind": "geometry",
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "radon",
+              "builtins",
+              "Flate"
+            ],
+            "sourceFile": "radon-builtins.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        }
+      ]
+    },
+    {
+      "elementType": "layerType",
+      "name": [
+        "no",
+        "ngu",
+        "radon",
+        "RadonAktsomhet"
+      ],
+      "description": "graden av aktsomhet for forhøyede konsentrasjoner av radongass i bygninger. Klassifiseringen er basert på inneluftmålinger av radon og fly-, helikopter- og bakkemålinger av uran, og på kunnskap om geologiske forhold. Dette gir kommunene et grunnlag for en første vurdering av radonfare. I områder med høy eller særlig høy aktsomhet bør kommunen undersøke om det er behov for å følge opp radonproblematikken i henhold til plan- og bygningsloven og folkehelseloven med forskrifter.",
+      "tags": [],
+      "abstract": false,
+      "superType": {
+        "qName": [
+          "no",
+          "ngu",
+          "radon",
+          "Aktsomhetsområde"
+        ]
+      },
+      "properties": [
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "radonAktsomhetGrad"
+          ],
+          "description": "grad av aktsomhet. Andel radonmålinger i boliger over 100 Bq/m3, oppgitt i prosent",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "radon",
+              "kodelister",
+              "Aktsomhetsgrad"
+            ],
+            "sourceFile": "radon-kodelister.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        }
+      ]
+    },
+    {
+      "elementType": "layerType",
+      "name": [
+        "no",
+        "ngu",
+        "radon",
+        "RadonInneluftmålingSannsynlighet"
+      ],
+      "description": "sannsynligheten for at en inneluftmåling av radon vil ligge over tiltaksgrensen på 100 Bq/m3. Datagrunnlaget er anonymisert og generalisert innenfor heksagoner.",
+      "tags": [],
+      "abstract": false,
+      "superType": {
+        "qName": [
+          "no",
+          "ngu",
+          "radon",
+          "Aktsomhetsområde"
+        ]
+      },
+      "properties": [
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "radonInneluftmålingSannsynlighet"
+          ],
+          "description": "sannsynlighet for overskridelse av 100 Bq/m3 ved ny inneluftmåling",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "radon",
+              "kodelister",
+              "Sannsynlighetsgrad"
+            ],
+            "sourceFile": "radon-kodelister.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "radonInneluftmålingUsikkerhet"
+          ],
+          "description": "usikkerhet for radon",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "radon",
+              "kodelister",
+              "Usikkerhetsgrad"
+            ],
+            "sourceFile": "radon-kodelister.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        }
+      ]
+    },
+    {
+      "elementType": "layerType",
+      "name": [
+        "no",
+        "ngu",
+        "radon",
+        "UranAktsomhet"
+      ],
+      "description": "graden av aktsomhet for uran. Aktsomhetsklassene for uran er definert ut ifra urankonsentrasjon i berggrunnen beregnet fra flybårne radiometriske målinger.",
+      "tags": [],
+      "abstract": false,
+      "superType": {
+        "qName": [
+          "no",
+          "ngu",
+          "radon",
+          "Aktsomhetsområde"
+        ]
+      },
+      "properties": [
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "uranAktsomhetGrad"
+          ],
+          "description": "graden av aktsomhet for uran. Urankonsentrasjon i ppm. Aktsomhetsklassene for uran er definert ut ifra urankonsentrasjon i berggrunnen beregnet fra flybårne radiometriske målinger.",
+          "tags": [],
+          "type": {
+            "qName": [
+              "no",
+              "ngu",
+              "radon",
+              "kodelister",
+              "Aktsomhetsgrad"
+            ],
+            "sourceFile": "radon-kodelister.geoforge"
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "title": "Løsmasse, regionalt (jdal)",
+  "parts": [{"model": "losmasse.geoforge.json", "schema": "losmasseregion"}],
+  "destinationFile": "generated-sources/losmasseregionalt.jdal.json"
+}

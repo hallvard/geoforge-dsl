@@ -1,0 +1,74 @@
+model no.ngu.maringrense
+
+import no.ngu.maringrense.builtins
+import no.ngu.maringrense.generelle_typer
+import no.ngu.maringrense.kodelister
+
+// The service gives every type an integer key (objid) and a type name (objtype). The model has
+// neither: the identity is identifikasjon, and the transformations add the type name. The
+// service has the identification optional; as the identity it is required here.
+// The types are those of the maringrense schema that the mulig marin leire service publishes too.
+
+"høyeste havnivå etter siste istid"
+feature MarinGrense {
+  "unik identifikasjon av et objekt"
+  identity identifikasjon: Identifikasjon
+  "dato for uttak fra en database\r\nMerknad:\r\nSkiller seg fra Kopidato ved at en ikke skiller på om det er uttak fra en originaldatabase eller en kopidatabase."
+  datauttaksdato: Date
+  "beskrivelse av kvaliteten på stedfestingen"
+  kvalitet?: Posisjonskvalitet
+  "referanse til opphavsmaterialet, kildematerialet, organisasjons/publiseringskilde\r\nMerknad:\r\nKan også beskrive navn på person og årsak til oppdatering"
+  opphav?: CharacterString
+  "hvor sikkert et geologisk objekt er påvist i terrenget, eller hvilken metode som ligger til grunn for å påvisningen/registreringen"
+  geolPåvisningstype?: Påvisningstype
+  "forløp som følger overgang mellom ulike fenomener"
+  geometry grense: Kurve
+}
+
+"områdene (arealene) henholdsvis under og over marin grense"
+feature MarinGrenseFlate {
+  "unik identifikasjon av et objekt"
+  identity identifikasjon: Identifikasjon
+  "dato for uttak fra en database\r\nMerknad:\r\nSkiller seg fra Kopidato ved at en ikke skiller på om det er uttak fra en originaldatabase eller en kopidatabase."
+  datauttaksdato: Date
+  "beskrivelse av kvaliteten på stedfestingen"
+  kvalitet?: Posisjonskvalitet
+  "andre kvartærgeologiske tema"
+  annetKvTema: AnnetKvartærgeologiTema
+  "referanse til opphavsmaterialet, kildematerialet, organisasjons/publiseringskilde\r\nMerknad:\r\nKan også beskrive navn på person og årsak til oppdatering"
+  opphav?: CharacterString
+  "objektets utstrekning"
+  geometry område: Flate
+}
+
+"punktobservasjon for marin grense"
+feature MarinGrensePkt {
+  "unik identifikasjon av et objekt"
+  identity identifikasjon: Identifikasjon
+  "dato når en representasjon av objektet i digital form første gang ble etablert\r\nMerknad:\r\nFørsteDigitaliseringsdato kan skille seg fra førsteDatafangstdato ved at den første datafangsten skjedde analogt og gjort om til digital form senere i en produksjonsprosess.\r\nEventuelt at innlegging i databasen skjedde på et senere tidspunkt enn registreringen /observasjonen / målingen av objektet."
+  førsteDigitaliseringsdato?: Date
+  "dato for siste endring på objektetdataene\r\nMerknad: \r\nOppdateringsdato kan være forskjellig fra Datafangsdato ved at data som er registrert kan bufres en kortere eller lengre periode før disse legges inn i datasystemet (databasen).\r\n-Definition-\r\nDate and time at which this version of the spatial object was inserted or changed in the spatial data set."
+  oppdateringsdato?: Date
+  "dato for uttak fra en database\r\nMerknad:\r\nSkiller seg fra Kopidato ved at en ikke skiller på om det er uttak fra en originaldatabase eller en kopidatabase."
+  datauttaksdato: Date
+  "beskrivelse av kvaliteten på stedfestingen"
+  kvalitet?: Posisjonskvalitet
+  "referanse til opphavsmaterialet, kildematerialet, organisasjons/publiseringskilde\r\nMerknad:\r\nKan også beskrive navn på person og årsak til oppdatering"
+  opphav?: CharacterString
+  "beskriver det målestokksområdet hvor dataene er best egnet. Egenskapen viser målestokktallet, eksempel: 1:50 000 = 50000.\r\nObjekter kan være utvalgt, plassert eller generalisert i forhold til egnet målestokk.\r\nDenne egenskapen kan benyttes for å velge hvilke objekter som skal tegnes ut i ulike målestokker."
+  egnetMålestokk?: Integer
+  "beskrivende tekstfelt eller link (URL) til tekstlig beskrivelse"
+  geolBeskrivelse?: CharacterString
+  "type avsetning eller landskapsform registreringen er basert på"
+  marinGrenseType?: MarinGrenseType
+  "høyeste havnivå etter siste istid"
+  marinGrenseRegType?: MarinGrenseRegistreringstype
+  "ord som noen eller noe kalles ved"
+  navn?: CharacterString
+  "definerer om marin grense-observasjonen er inkludert (Ja) eller ikke (Nei) i modellering av marin grense og tidligere havdekte områder. Ekskludering av marin grense-observasjoner er basert på en regionalgeologisk vurdering."
+  inklModellering?: Boolean
+  "et punkts vertikale avstand over en fysisk eller matematisk definert referanseflate [H]"
+  høyde: Integer
+  "objektet har punktgeometri"
+  geometry posisjon: Punkt
+}

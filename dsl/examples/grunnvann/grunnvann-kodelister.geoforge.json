@@ -1,0 +1,584 @@
+{
+  "elementType": "package",
+  "name": [
+    "no",
+    "ngu",
+    "grunnvann",
+    "kodelister"
+  ],
+  "tags": [],
+  "types": [
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "grunnvann",
+        "kodelister",
+        "GeolMedium"
+      ],
+      "description": "definerer om et borehull er boret slik at den blir permanent åpen; et stykke ned i fjellgrunnen (fjell) eller kun i løsmasser (løsmasse).\r\nI dette tilfellet definerer den om brønnpark er basert på boringer kun i løsmasse (vanligvis for oppumping av varmt grunnvann) eller også er  boret videre ned i berggrunn (vanligvis varmeuttak via kollektorslanger).",
+      "tags": [],
+      "items": [
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Fjell"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Løsmasse"
+          ],
+          "tags": []
+        }
+      ],
+      "asDictionary": false
+    },
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "grunnvann",
+        "kodelister",
+        "KollektorVæske"
+      ],
+      "description": "beskriver type kollektorvæske (Metanol osv)",
+      "tags": [],
+      "items": [
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Etanol"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Etylenglykol"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Kaliumformiat"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Kaliumklorid"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Metanol"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Propylenglykol"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Vann"
+          ],
+          "tags": []
+        }
+      ],
+      "asDictionary": false
+    },
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "grunnvann",
+        "kodelister",
+        "BrukOmfang"
+      ],
+      "description": "hvor omfattende bruken er (til enkelthusholdning, gårdsbruk osv.). Brukes for både brønner og oppkomme.",
+      "tags": [],
+      "items": [
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Enkelthusholdning"
+          ],
+          "description": "Annen industri",
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Forskning"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Gårdsbruk"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Miljøundersøkelser/overvåkning"
+          ],
+          "description": "Hytte/fritidsbolig",
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Næringsmiddelproduksjon"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Turistnæring"
+          ],
+          "description": "Større anlegg",
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Ukjent"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Undersøkelse for vannforsyning"
+          ],
+          "description": "Undersøkelse for energibrønn/anlegg",
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Vannforsyning"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Vanningsanlegg"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Vannverk"
+          ],
+          "tags": []
+        }
+      ],
+      "asDictionary": false
+    },
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "grunnvann",
+        "kodelister",
+        "HelningType"
+      ],
+      "description": "hvilken type helning borehullet kan ha (grovinndeling)",
+      "tags": [],
+      "items": [
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Horisontal"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Loddrett"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Skrå"
+          ],
+          "tags": []
+        }
+      ],
+      "asDictionary": false
+    },
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "grunnvann",
+        "kodelister",
+        "ForingsrørMateriale"
+      ],
+      "description": "foringsrørets materialtype",
+      "tags": [],
+      "items": [
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Damprør"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "PE"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "PVC"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Plast"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Stål"
+          ],
+          "description": "Rustfritt stål",
+          "tags": []
+        }
+      ],
+      "asDictionary": false
+    },
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "grunnvann",
+        "kodelister",
+        "KapasitetMålemetode"
+      ],
+      "description": "beskriver målemetode brukt for å måle brønnens kapasitet (vanngiverevne). Hvis brønnen senere er trykket eller sprengt for å øke kapasiteten,  oppgis her den målemetoden som er brukt FØR denne kapasitetsøkningen.",
+      "tags": [],
+      "items": [
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Blåsing"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Prøvepumping"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Stigningstest"
+          ],
+          "tags": []
+        }
+      ],
+      "asDictionary": false
+    },
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "grunnvann",
+        "kodelister",
+        "KapasitetØkningType"
+      ],
+      "description": "beskriver om brønnen er sprengt eller trykket for å øke kapasiteten",
+      "tags": [],
+      "items": [
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Sprengning"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Trykking"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Ukjent"
+          ],
+          "tags": []
+        }
+      ],
+      "asDictionary": false
+    },
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "grunnvann",
+        "kodelister",
+        "OppkommeBruk"
+      ],
+      "description": "overordnet bruksområde for naturlig oppkomme (kilde)",
+      "tags": [],
+      "items": [
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Ukjent"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Undersøkelse"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Vannforsyning"
+          ],
+          "tags": []
+        }
+      ],
+      "asDictionary": false
+    },
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "grunnvann",
+        "kodelister",
+        "OppkommeUtforming"
+      ],
+      "description": "beskriver om oppkomme er naturlig uten inngrep, eller lagt i rør/kum",
+      "tags": [],
+      "items": [
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Kum"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Naturlig"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Rør"
+          ],
+          "tags": []
+        }
+      ],
+      "asDictionary": false
+    },
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "grunnvann",
+        "kodelister",
+        "OppkommeBeskyttelse"
+      ],
+      "description": "beskriver hvordan oppkommet evnt er besyttet (drenering, gjerde, overbygg)",
+      "tags": [],
+      "items": [
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Gjerde"
+          ],
+          "description": "Drensledning/-grøft",
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Overbygg"
+          ],
+          "tags": []
+        }
+      ],
+      "asDictionary": false
+    },
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "grunnvann",
+        "kodelister",
+        "Forurensingsfare"
+      ],
+      "description": "inndeler forurensningsfaren for oppkommet til liten/middels/stor",
+      "tags": [],
+      "items": [
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Liten"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Middels"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Stor"
+          ],
+          "tags": []
+        }
+      ],
+      "asDictionary": false
+    },
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "grunnvann",
+        "kodelister",
+        "ForurensingType"
+      ],
+      "description": "definerer om eventuell forurensningsfare stammer fra bebyggelse, industri, jordbruk etc",
+      "tags": [],
+      "items": [
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Annen"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Bebyggelse"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Beitemark"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Industri"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Jordbruk"
+          ],
+          "tags": []
+        }
+      ],
+      "asDictionary": false
+    },
+    {
+      "elementType": "codeListType",
+      "name": [
+        "no",
+        "ngu",
+        "grunnvann",
+        "kodelister",
+        "AkviferType"
+      ],
+      "description": "beskriver akvifertype i LGN-området.",
+      "tags": [],
+      "items": [
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Artesisk"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Lukket"
+          ],
+          "tags": []
+        },
+        {
+          "elementType": "codeListItem",
+          "name": [
+            "Åpen"
+          ],
+          "tags": []
+        }
+      ],
+      "asDictionary": false
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "elementType": "package",
+  "name": [
+    "no",
+    "ngu",
+    "grunnvann",
+    "builtins"
+  ],
+  "tags": [],
+  "types": [
+    {
+      "elementType": "builtinType",
+      "name": [
+        "no",
+        "ngu",
+        "grunnvann",
+        "builtins",
+        "CharacterString"
+      ],
+      "tags": [],
+      "params": []
+    },
+    {
+      "elementType": "builtinType",
+      "name": [
+        "no",
+        "ngu",
+        "grunnvann",
+        "builtins",
+        "Date"
+      ],
+      "tags": [],
+      "params": []
+    },
+    {
+      "elementType": "builtinType",
+      "name": [
+        "no",
+        "ngu",
+        "grunnvann",
+        "builtins",
+        "Integer"
+      ],
+      "tags": [],
+      "params": []
+    },
+    {
+      "elementType": "builtinType",
+      "name": [
+        "no",
+        "ngu",
+        "grunnvann",
+        "builtins",
+        "Punkt"
+      ],
+      "tags": [],
+      "params": []
+    },
+    {
+      "elementType": "builtinType",
+      "name": [
+        "no",
+        "ngu",
+        "grunnvann",
+        "builtins",
+        "Real"
+      ],
+      "tags": [],
+      "params": []
+    }
+  ]
+}

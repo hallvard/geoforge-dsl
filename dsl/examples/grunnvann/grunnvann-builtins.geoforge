@@ -1,0 +1,11 @@
+package no.ngu.grunnvann.builtins
+
+builtin CharacterString
+
+builtin Date
+
+builtin Integer
+
+builtin Punkt
+
+builtin Real
