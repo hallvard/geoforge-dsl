@@ -33,11 +33,11 @@
             "qName": [
               "no",
               "ngu",
-              "losmasse",
+              "generell",
               "builtins",
               "CharacterString"
             ],
-            "sourceFile": "losmasse-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 1,
@@ -55,11 +55,11 @@
             "qName": [
               "no",
               "ngu",
-              "losmasse",
+              "generell",
               "builtins",
               "CharacterString"
             ],
-            "sourceFile": "losmasse-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 1,
@@ -77,11 +77,11 @@
             "qName": [
               "no",
               "ngu",
-              "losmasse",
+              "generell",
               "builtins",
               "CharacterString"
             ],
-            "sourceFile": "losmasse-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -135,11 +135,11 @@
             "qName": [
               "no",
               "ngu",
-              "losmasse",
+              "generell",
               "builtins",
               "CharacterString"
             ],
-            "sourceFile": "losmasse-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -157,11 +157,11 @@
             "qName": [
               "no",
               "ngu",
-              "losmasse",
+              "generell",
               "builtins",
               "Integer"
             ],
-            "sourceFile": "losmasse-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 0,

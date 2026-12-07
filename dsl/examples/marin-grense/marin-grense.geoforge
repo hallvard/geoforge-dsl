@@ -1,6 +1,6 @@
 model no.ngu.maringrense
 
-import no.ngu.maringrense.builtins
+import no.ngu.generell.builtins
 import no.ngu.maringrense.generelle_typer
 import no.ngu.maringrense.kodelister
 

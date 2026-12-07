@@ -1,6 +1,6 @@
 model no.ngu.muligmarinleire
 
-import no.ngu.muligmarinleire.builtins
+import no.ngu.generell.builtins
 import no.ngu.muligmarinleire.generelle_typer
 import no.ngu.muligmarinleire.kodelister
 

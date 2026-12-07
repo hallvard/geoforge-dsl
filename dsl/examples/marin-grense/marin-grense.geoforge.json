@@ -53,11 +53,11 @@
             "qName": [
               "no",
               "ngu",
-              "maringrense",
+              "generell",
               "builtins",
               "Date"
             ],
-            "sourceFile": "marin-grense-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 1,
@@ -97,11 +97,11 @@
             "qName": [
               "no",
               "ngu",
-              "maringrense",
+              "generell",
               "builtins",
               "CharacterString"
             ],
-            "sourceFile": "marin-grense-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -164,11 +164,11 @@
             "qName": [
               "no",
               "ngu",
-              "maringrense",
+              "generell",
               "builtins",
               "Kurve"
             ],
-            "sourceFile": "marin-grense-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 1,
@@ -209,11 +209,11 @@
             "qName": [
               "no",
               "ngu",
-              "maringrense",
+              "generell",
               "builtins",
               "Kurve"
             ],
-            "sourceFile": "marin-grense-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 1,
@@ -254,11 +254,11 @@
             "qName": [
               "no",
               "ngu",
-              "maringrense",
+              "generell",
               "builtins",
               "Kurve"
             ],
-            "sourceFile": "marin-grense-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 1,
@@ -313,11 +313,11 @@
             "qName": [
               "no",
               "ngu",
-              "maringrense",
+              "generell",
               "builtins",
               "Date"
             ],
-            "sourceFile": "marin-grense-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 1,
@@ -379,11 +379,11 @@
             "qName": [
               "no",
               "ngu",
-              "maringrense",
+              "generell",
               "builtins",
               "CharacterString"
             ],
-            "sourceFile": "marin-grense-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -402,11 +402,11 @@
             "qName": [
               "no",
               "ngu",
-              "maringrense",
+              "generell",
               "builtins",
               "Flate"
             ],
-            "sourceFile": "marin-grense-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 1,
@@ -461,11 +461,11 @@
             "qName": [
               "no",
               "ngu",
-              "maringrense",
+              "generell",
               "builtins",
               "Date"
             ],
-            "sourceFile": "marin-grense-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -483,11 +483,11 @@
             "qName": [
               "no",
               "ngu",
-              "maringrense",
+              "generell",
               "builtins",
               "Date"
             ],
-            "sourceFile": "marin-grense-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -505,11 +505,11 @@
             "qName": [
               "no",
               "ngu",
-              "maringrense",
+              "generell",
               "builtins",
               "Date"
             ],
-            "sourceFile": "marin-grense-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 1,
@@ -549,11 +549,11 @@
             "qName": [
               "no",
               "ngu",
-              "maringrense",
+              "generell",
               "builtins",
               "CharacterString"
             ],
-            "sourceFile": "marin-grense-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -571,11 +571,11 @@
             "qName": [
               "no",
               "ngu",
-              "maringrense",
+              "generell",
               "builtins",
               "Integer"
             ],
-            "sourceFile": "marin-grense-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -593,11 +593,11 @@
             "qName": [
               "no",
               "ngu",
-              "maringrense",
+              "generell",
               "builtins",
               "CharacterString"
             ],
-            "sourceFile": "marin-grense-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -659,11 +659,11 @@
             "qName": [
               "no",
               "ngu",
-              "maringrense",
+              "generell",
               "builtins",
               "CharacterString"
             ],
-            "sourceFile": "marin-grense-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -681,11 +681,11 @@
             "qName": [
               "no",
               "ngu",
-              "maringrense",
+              "generell",
               "builtins",
               "Boolean"
             ],
-            "sourceFile": "marin-grense-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -703,11 +703,11 @@
             "qName": [
               "no",
               "ngu",
-              "maringrense",
+              "generell",
               "builtins",
               "Integer"
             ],
-            "sourceFile": "marin-grense-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 1,
@@ -726,11 +726,11 @@
             "qName": [
               "no",
               "ngu",
-              "maringrense",
+              "generell",
               "builtins",
               "Punkt"
             ],
-            "sourceFile": "marin-grense-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 1,

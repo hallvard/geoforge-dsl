@@ -33,11 +33,11 @@
             "qName": [
               "no",
               "ngu",
-              "radon",
+              "generell",
               "builtins",
               "CharacterString"
             ],
-            "sourceFile": "radon-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 1,
@@ -49,17 +49,17 @@
           "name": [
             "navnerom"
           ],
-          "description": "navnerom som unikt identifiserer datakilden til et objekt, anbefales å være en http-URI\r\n\r\nEksempel: http://data.geonorge.no/SentraltStedsnavnsregister/1.0\r\n\r\nMerknad: Verdien for navnerom vil eies av den dataprodusent som har ansvar for de unike identifikatorene og må være registrert i data.geonorge.no eller data.norge.no",
+          "description": "navnerom som unikt identifiserer datakilden til et objekt, anbefales å være en http-URI\r\n\r\nMerknad: Verdien for navnerom vil eies av den dataprodusent som har ansvar for de unike identifikatorene og må være registrert i data.geonorge.no eller data.norge.no",
           "tags": [],
           "type": {
             "qName": [
               "no",
               "ngu",
-              "radon",
+              "generell",
               "builtins",
               "CharacterString"
             ],
-            "sourceFile": "radon-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 1,
@@ -77,11 +77,11 @@
             "qName": [
               "no",
               "ngu",
-              "radon",
+              "generell",
               "builtins",
               "CharacterString"
             ],
-            "sourceFile": "radon-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 0,

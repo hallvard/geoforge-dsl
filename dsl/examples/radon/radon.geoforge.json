@@ -52,11 +52,11 @@
             "qName": [
               "no",
               "ngu",
-              "radon",
+              "generell",
               "builtins",
               "Date"
             ],
-            "sourceFile": "radon-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 1,
@@ -74,11 +74,11 @@
             "qName": [
               "no",
               "ngu",
-              "radon",
+              "generell",
               "builtins",
               "Date"
             ],
-            "sourceFile": "radon-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 1,
@@ -96,11 +96,11 @@
             "qName": [
               "no",
               "ngu",
-              "radon",
+              "generell",
               "builtins",
               "CharacterString"
             ],
-            "sourceFile": "radon-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -118,11 +118,11 @@
             "qName": [
               "no",
               "ngu",
-              "radon",
+              "generell",
               "builtins",
               "CharacterString"
             ],
-            "sourceFile": "radon-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -140,11 +140,11 @@
             "qName": [
               "no",
               "ngu",
-              "radon",
+              "generell",
               "builtins",
               "CharacterString"
             ],
-            "sourceFile": "radon-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -185,11 +185,11 @@
             "qName": [
               "no",
               "ngu",
-              "radon",
+              "generell",
               "builtins",
               "Flate"
             ],
-            "sourceFile": "radon-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 1,

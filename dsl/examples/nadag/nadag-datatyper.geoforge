@@ -1,6 +1,6 @@
 package no.ngu.nadag.datatyper
 
-import no.ngu.nadag.builtins
+import no.ngu.generell.builtins
 import no.ngu.nadag.enheter
 import no.ngu.nadag
 import no.ngu.nadag.generelle_typer

@@ -51,6 +51,18 @@
         "ngu",
         "generell",
         "builtins",
+        "DateTime"
+      ],
+      "tags": [],
+      "params": []
+    },
+    {
+      "elementType": "builtinType",
+      "name": [
+        "no",
+        "ngu",
+        "generell",
+        "builtins",
         "Flate"
       ],
       "tags": [],
@@ -88,6 +100,18 @@
         "generell",
         "builtins",
         "Punkt"
+      ],
+      "tags": [],
+      "params": []
+    },
+    {
+      "elementType": "builtinType",
+      "name": [
+        "no",
+        "ngu",
+        "generell",
+        "builtins",
+        "Real"
       ],
       "tags": [],
       "params": []

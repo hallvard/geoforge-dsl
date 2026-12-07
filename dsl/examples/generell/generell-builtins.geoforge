@@ -6,6 +6,8 @@ builtin CharacterString
 
 builtin Date
 
+builtin DateTime
+
 builtin Flate
 
 builtin Integer
@@ -13,3 +15,5 @@ builtin Integer
 builtin Kurve
 
 builtin Punkt
+
+builtin Real

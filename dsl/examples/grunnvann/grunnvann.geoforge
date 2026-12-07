@@ -1,6 +1,6 @@
 model no.ngu.grunnvann
 
-import no.ngu.grunnvann.builtins
+import no.ngu.generell.builtins
 import no.ngu.grunnvann.kodelister
 
 // The service has no identification (identifikasjon) here: the numbers are the identities.

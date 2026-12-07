@@ -15,66 +15,6 @@
         "ngu",
         "nadag",
         "builtins",
-        "Boolean"
-      ],
-      "tags": [],
-      "params": []
-    },
-    {
-      "elementType": "builtinType",
-      "name": [
-        "no",
-        "ngu",
-        "nadag",
-        "builtins",
-        "CharacterString"
-      ],
-      "tags": [],
-      "params": []
-    },
-    {
-      "elementType": "builtinType",
-      "name": [
-        "no",
-        "ngu",
-        "nadag",
-        "builtins",
-        "Date"
-      ],
-      "tags": [],
-      "params": []
-    },
-    {
-      "elementType": "builtinType",
-      "name": [
-        "no",
-        "ngu",
-        "nadag",
-        "builtins",
-        "DateTime"
-      ],
-      "tags": [],
-      "params": []
-    },
-    {
-      "elementType": "builtinType",
-      "name": [
-        "no",
-        "ngu",
-        "nadag",
-        "builtins",
-        "Flate"
-      ],
-      "tags": [],
-      "params": []
-    },
-    {
-      "elementType": "builtinType",
-      "name": [
-        "no",
-        "ngu",
-        "nadag",
-        "builtins",
         "GM_MultiSurface"
       ],
       "tags": [],
@@ -88,54 +28,6 @@
         "nadag",
         "builtins",
         "GM_Surface"
-      ],
-      "tags": [],
-      "params": []
-    },
-    {
-      "elementType": "builtinType",
-      "name": [
-        "no",
-        "ngu",
-        "nadag",
-        "builtins",
-        "Integer"
-      ],
-      "tags": [],
-      "params": []
-    },
-    {
-      "elementType": "builtinType",
-      "name": [
-        "no",
-        "ngu",
-        "nadag",
-        "builtins",
-        "Kurve"
-      ],
-      "tags": [],
-      "params": []
-    },
-    {
-      "elementType": "builtinType",
-      "name": [
-        "no",
-        "ngu",
-        "nadag",
-        "builtins",
-        "Punkt"
-      ],
-      "tags": [],
-      "params": []
-    },
-    {
-      "elementType": "builtinType",
-      "name": [
-        "no",
-        "ngu",
-        "nadag",
-        "builtins",
-        "Real"
       ],
       "tags": [],
       "params": []

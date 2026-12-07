@@ -1,5 +1,6 @@
 package no.ngu.nadag.abstrakte_featurtyper
 
+import no.ngu.generell.builtins
 import no.ngu.nadag.builtins
 import no.ngu.nadag.enheter
 import no.ngu.nadag

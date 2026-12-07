@@ -1,6 +1,6 @@
 model no.ngu.losmasse
 
-import no.ngu.losmasse.builtins
+import no.ngu.generell.builtins
 import no.ngu.losmasse.generelle_typer
 import no.ngu.losmasse.kodelister
 

@@ -30,11 +30,11 @@
             "qName": [
               "no",
               "ngu",
-              "grunnvann",
+              "generell",
               "builtins",
               "Date"
             ],
-            "sourceFile": "grunnvann-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 1,
@@ -53,11 +53,11 @@
             "qName": [
               "no",
               "ngu",
-              "grunnvann",
+              "generell",
               "builtins",
               "Punkt"
             ],
-            "sourceFile": "grunnvann-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 1,
@@ -98,11 +98,11 @@
             "qName": [
               "no",
               "ngu",
-              "grunnvann",
+              "generell",
               "builtins",
               "Integer"
             ],
-            "sourceFile": "grunnvann-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 1,
@@ -142,11 +142,11 @@
             "qName": [
               "no",
               "ngu",
-              "grunnvann",
+              "generell",
               "builtins",
               "CharacterString"
             ],
-            "sourceFile": "grunnvann-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 1,
@@ -164,11 +164,11 @@
             "qName": [
               "no",
               "ngu",
-              "grunnvann",
+              "generell",
               "builtins",
               "CharacterString"
             ],
-            "sourceFile": "grunnvann-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 1,
@@ -208,11 +208,11 @@
             "qName": [
               "no",
               "ngu",
-              "grunnvann",
+              "generell",
               "builtins",
               "Date"
             ],
-            "sourceFile": "grunnvann-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -230,11 +230,11 @@
             "qName": [
               "no",
               "ngu",
-              "grunnvann",
+              "generell",
               "builtins",
               "CharacterString"
             ],
-            "sourceFile": "grunnvann-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -252,11 +252,11 @@
             "qName": [
               "no",
               "ngu",
-              "grunnvann",
+              "generell",
               "builtins",
               "Real"
             ],
-            "sourceFile": "grunnvann-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -274,11 +274,11 @@
             "qName": [
               "no",
               "ngu",
-              "grunnvann",
+              "generell",
               "builtins",
               "Real"
             ],
-            "sourceFile": "grunnvann-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -296,11 +296,11 @@
             "qName": [
               "no",
               "ngu",
-              "grunnvann",
+              "generell",
               "builtins",
               "Real"
             ],
-            "sourceFile": "grunnvann-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -318,11 +318,11 @@
             "qName": [
               "no",
               "ngu",
-              "grunnvann",
+              "generell",
               "builtins",
               "Date"
             ],
-            "sourceFile": "grunnvann-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -362,11 +362,11 @@
             "qName": [
               "no",
               "ngu",
-              "grunnvann",
+              "generell",
               "builtins",
               "Integer"
             ],
-            "sourceFile": "grunnvann-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -384,11 +384,11 @@
             "qName": [
               "no",
               "ngu",
-              "grunnvann",
+              "generell",
               "builtins",
               "Integer"
             ],
-            "sourceFile": "grunnvann-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -406,11 +406,11 @@
             "qName": [
               "no",
               "ngu",
-              "grunnvann",
+              "generell",
               "builtins",
               "Integer"
             ],
-            "sourceFile": "grunnvann-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -450,11 +450,11 @@
             "qName": [
               "no",
               "ngu",
-              "grunnvann",
+              "generell",
               "builtins",
               "Real"
             ],
-            "sourceFile": "grunnvann-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -472,11 +472,11 @@
             "qName": [
               "no",
               "ngu",
-              "grunnvann",
+              "generell",
               "builtins",
               "Real"
             ],
-            "sourceFile": "grunnvann-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -538,11 +538,11 @@
             "qName": [
               "no",
               "ngu",
-              "grunnvann",
+              "generell",
               "builtins",
               "Real"
             ],
-            "sourceFile": "grunnvann-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -560,11 +560,11 @@
             "qName": [
               "no",
               "ngu",
-              "grunnvann",
+              "generell",
               "builtins",
               "CharacterString"
             ],
-            "sourceFile": "grunnvann-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -605,11 +605,11 @@
             "qName": [
               "no",
               "ngu",
-              "grunnvann",
+              "generell",
               "builtins",
               "Integer"
             ],
-            "sourceFile": "grunnvann-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 1,
@@ -649,11 +649,11 @@
             "qName": [
               "no",
               "ngu",
-              "grunnvann",
+              "generell",
               "builtins",
               "Real"
             ],
-            "sourceFile": "grunnvann-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -781,11 +781,11 @@
             "qName": [
               "no",
               "ngu",
-              "grunnvann",
+              "generell",
               "builtins",
               "CharacterString"
             ],
-            "sourceFile": "grunnvann-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -803,11 +803,11 @@
             "qName": [
               "no",
               "ngu",
-              "grunnvann",
+              "generell",
               "builtins",
               "Date"
             ],
-            "sourceFile": "grunnvann-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -825,11 +825,11 @@
             "qName": [
               "no",
               "ngu",
-              "grunnvann",
+              "generell",
               "builtins",
               "CharacterString"
             ],
-            "sourceFile": "grunnvann-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -847,11 +847,11 @@
             "qName": [
               "no",
               "ngu",
-              "grunnvann",
+              "generell",
               "builtins",
               "CharacterString"
             ],
-            "sourceFile": "grunnvann-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -892,11 +892,11 @@
             "qName": [
               "no",
               "ngu",
-              "grunnvann",
+              "generell",
               "builtins",
               "Integer"
             ],
-            "sourceFile": "grunnvann-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 1,
@@ -914,11 +914,11 @@
             "qName": [
               "no",
               "ngu",
-              "grunnvann",
+              "generell",
               "builtins",
               "CharacterString"
             ],
-            "sourceFile": "grunnvann-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -958,11 +958,11 @@
             "qName": [
               "no",
               "ngu",
-              "grunnvann",
+              "generell",
               "builtins",
               "Integer"
             ],
-            "sourceFile": "grunnvann-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 1,
@@ -980,11 +980,11 @@
             "qName": [
               "no",
               "ngu",
-              "grunnvann",
+              "generell",
               "builtins",
               "CharacterString"
             ],
-            "sourceFile": "grunnvann-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -1002,11 +1002,11 @@
             "qName": [
               "no",
               "ngu",
-              "grunnvann",
+              "generell",
               "builtins",
               "Integer"
             ],
-            "sourceFile": "grunnvann-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -1024,11 +1024,11 @@
             "qName": [
               "no",
               "ngu",
-              "grunnvann",
+              "generell",
               "builtins",
               "Integer"
             ],
-            "sourceFile": "grunnvann-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -1046,11 +1046,11 @@
             "qName": [
               "no",
               "ngu",
-              "grunnvann",
+              "generell",
               "builtins",
               "Integer"
             ],
-            "sourceFile": "grunnvann-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -1068,11 +1068,11 @@
             "qName": [
               "no",
               "ngu",
-              "grunnvann",
+              "generell",
               "builtins",
               "Integer"
             ],
-            "sourceFile": "grunnvann-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -1090,11 +1090,11 @@
             "qName": [
               "no",
               "ngu",
-              "grunnvann",
+              "generell",
               "builtins",
               "CharacterString"
             ],
-            "sourceFile": "grunnvann-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -1272,11 +1272,11 @@
             "qName": [
               "no",
               "ngu",
-              "grunnvann",
+              "generell",
               "builtins",
               "CharacterString"
             ],
-            "sourceFile": "grunnvann-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 1,
@@ -1294,11 +1294,11 @@
             "qName": [
               "no",
               "ngu",
-              "grunnvann",
+              "generell",
               "builtins",
               "CharacterString"
             ],
-            "sourceFile": "grunnvann-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -1316,11 +1316,11 @@
             "qName": [
               "no",
               "ngu",
-              "grunnvann",
+              "generell",
               "builtins",
               "CharacterString"
             ],
-            "sourceFile": "grunnvann-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -1338,11 +1338,11 @@
             "qName": [
               "no",
               "ngu",
-              "grunnvann",
+              "generell",
               "builtins",
               "CharacterString"
             ],
-            "sourceFile": "grunnvann-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -1409,11 +1409,11 @@
             "qName": [
               "no",
               "ngu",
-              "grunnvann",
+              "generell",
               "builtins",
               "Integer"
             ],
-            "sourceFile": "grunnvann-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 1,
@@ -1453,11 +1453,11 @@
             "qName": [
               "no",
               "ngu",
-              "grunnvann",
+              "generell",
               "builtins",
               "Integer"
             ],
-            "sourceFile": "grunnvann-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 1,
@@ -1475,11 +1475,11 @@
             "qName": [
               "no",
               "ngu",
-              "grunnvann",
+              "generell",
               "builtins",
               "CharacterString"
             ],
-            "sourceFile": "grunnvann-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -1497,11 +1497,11 @@
             "qName": [
               "no",
               "ngu",
-              "grunnvann",
+              "generell",
               "builtins",
               "CharacterString"
             ],
-            "sourceFile": "grunnvann-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -1519,11 +1519,11 @@
             "qName": [
               "no",
               "ngu",
-              "grunnvann",
+              "generell",
               "builtins",
               "CharacterString"
             ],
-            "sourceFile": "grunnvann-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -1563,11 +1563,11 @@
             "qName": [
               "no",
               "ngu",
-              "grunnvann",
+              "generell",
               "builtins",
               "Date"
             ],
-            "sourceFile": "grunnvann-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -1585,11 +1585,11 @@
             "qName": [
               "no",
               "ngu",
-              "grunnvann",
+              "generell",
               "builtins",
               "Integer"
             ],
-            "sourceFile": "grunnvann-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -1607,11 +1607,11 @@
             "qName": [
               "no",
               "ngu",
-              "grunnvann",
+              "generell",
               "builtins",
               "Integer"
             ],
-            "sourceFile": "grunnvann-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -1629,11 +1629,11 @@
             "qName": [
               "no",
               "ngu",
-              "grunnvann",
+              "generell",
               "builtins",
               "Integer"
             ],
-            "sourceFile": "grunnvann-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -1651,11 +1651,11 @@
             "qName": [
               "no",
               "ngu",
-              "grunnvann",
+              "generell",
               "builtins",
               "Integer"
             ],
-            "sourceFile": "grunnvann-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -1673,11 +1673,11 @@
             "qName": [
               "no",
               "ngu",
-              "grunnvann",
+              "generell",
               "builtins",
               "CharacterString"
             ],
-            "sourceFile": "grunnvann-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -1695,11 +1695,11 @@
             "qName": [
               "no",
               "ngu",
-              "grunnvann",
+              "generell",
               "builtins",
               "CharacterString"
             ],
-            "sourceFile": "grunnvann-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -1717,11 +1717,11 @@
             "qName": [
               "no",
               "ngu",
-              "grunnvann",
+              "generell",
               "builtins",
               "CharacterString"
             ],
-            "sourceFile": "grunnvann-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -1813,11 +1813,11 @@
             "qName": [
               "no",
               "ngu",
-              "grunnvann",
+              "generell",
               "builtins",
               "CharacterString"
             ],
-            "sourceFile": "grunnvann-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 1,
@@ -1835,11 +1835,11 @@
             "qName": [
               "no",
               "ngu",
-              "grunnvann",
+              "generell",
               "builtins",
               "CharacterString"
             ],
-            "sourceFile": "grunnvann-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -1857,11 +1857,11 @@
             "qName": [
               "no",
               "ngu",
-              "grunnvann",
+              "generell",
               "builtins",
               "CharacterString"
             ],
-            "sourceFile": "grunnvann-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 0,
@@ -1879,11 +1879,11 @@
             "qName": [
               "no",
               "ngu",
-              "grunnvann",
+              "generell",
               "builtins",
               "CharacterString"
             ],
-            "sourceFile": "grunnvann-builtins.geoforge"
+            "sourceFile": "../generell/generell-builtins.geoforge"
           },
           "multiplicity": {
             "lower": 0,

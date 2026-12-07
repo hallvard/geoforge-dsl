@@ -1,6 +1,6 @@
 package no.ngu.nadag.lab
 
-import no.ngu.nadag.builtins
+import no.ngu.generell.builtins
 import no.ngu.nadag.enheter
 
 abstract feature GeotekniskLabTest {

@@ -1,6 +1,6 @@
 model no.ngu.radon
 
-import no.ngu.radon.builtins
+import no.ngu.generell.builtins
 import no.ngu.radon.generelle_typer
 import no.ngu.radon.kodelister
 
