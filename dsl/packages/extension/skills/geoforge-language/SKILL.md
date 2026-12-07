@@ -94,6 +94,9 @@ codelist Kommunenummer
   values directly: `Name = "value"` (or `"quoted name" = "value"` when the value's identifier
   isn't a valid ID). `as-dictionary` marks the codelist as an open, register-backed vocabulary
   rather than a fixed enumeration ShapeChange/consumers should validate against.
+- **A quoted name always needs a value** (`"Rustfritt stål" = "Rustfritt stål"`). A string on its
+  own before an item is that item's description, so a quoted name without `= value` is silently
+  read as the description of the next item, and is lost.
 
 ## Properties
 
