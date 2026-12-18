@@ -1,0 +1,136 @@
+{
+  "elementType": "model",
+  "name": [
+    "t",
+    "prov"
+  ],
+  "tags": [],
+  "types": [
+    {
+      "elementType": "builtinType",
+      "name": [
+        "t",
+        "prov",
+        "CharacterString"
+      ],
+      "tags": [],
+      "params": []
+    },
+    {
+      "elementType": "builtinType",
+      "name": [
+        "t",
+        "prov",
+        "Integer"
+      ],
+      "tags": [],
+      "params": []
+    },
+    {
+      "elementType": "layerType",
+      "name": [
+        "t",
+        "prov",
+        "Brønn"
+      ],
+      "tags": [],
+      "abstract": false,
+      "properties": [
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "brønnNr"
+          ],
+          "tags": [
+            {
+              "name": "distdb.column",
+              "value": "bronnnr"
+            }
+          ],
+          "kind": "id",
+          "type": {
+            "qName": [
+              "t",
+              "prov",
+              "Integer"
+            ]
+          },
+          "multiplicity": {
+            "lower": 1,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "navn"
+          ],
+          "tags": [],
+          "type": {
+            "qName": [
+              "t",
+              "prov",
+              "CharacterString"
+            ]
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "rapport"
+          ],
+          "tags": [
+            {
+              "name": "provide.template",
+              "value": "https://x.org/visBronn.php?nummer={brønnNr}&navn={navn:lower:url} {{ok}}"
+            }
+          ],
+          "provided": true,
+          "type": {
+            "qName": [
+              "t",
+              "prov",
+              "CharacterString"
+            ]
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        },
+        {
+          "elementType": "compositeTypeProperty",
+          "name": [
+            "lokalId"
+          ],
+          "tags": [
+            {
+              "name": "distdb.column",
+              "value": "lokal_id"
+            },
+            {
+              "name": "provide.template",
+              "value": "{lokalId:unbrace}"
+            }
+          ],
+          "provided": true,
+          "type": {
+            "qName": [
+              "t",
+              "prov",
+              "CharacterString"
+            ]
+          },
+          "multiplicity": {
+            "lower": 0,
+            "upper": 1
+          }
+        }
+      ]
+    }
+  ]
+}

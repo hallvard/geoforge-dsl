@@ -48,6 +48,7 @@ public record ServiceModel(List<Collection> collections, List<String> pairTables
    * @param column the column of a value; null for an object
    * @param type the type of a value ({@code Integer}, {@code Real}, ...), or null for text
    * @param datatype the name of the datatype of an object, or null for a value
+   * @param provide how the service makes the values of a property that is not stored, or null
    */
   public record Property(
       String name,
@@ -55,11 +56,21 @@ public record ServiceModel(List<Collection> collections, List<String> pairTables
       String column,
       String type,
       String datatype,
-      List<Property> members) {
+      List<Property> members,
+      Provide provide) {
+
+    public Property(String name, String description, String column, String type, String datatype,
+        List<Property> members) {
+      this(name, description, column, type, datatype, members, null);
+    }
 
     public boolean isObject() {
       return datatype != null;
     }
+  }
+
+  /** A provider and its argument, with the names of properties as the model has them. */
+  public record Provide(String provider, String argument) {
   }
 
   public enum LinkKind {

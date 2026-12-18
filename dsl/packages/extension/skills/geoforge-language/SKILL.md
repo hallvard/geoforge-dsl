@@ -128,6 +128,23 @@ codelist Kommunenummer
 - A property's type is either a named type reference (`Id`, `no.ngu.nadag.datatyper.Id`) or a
   nested inline type declaration.
 
+### Provided properties
+
+`provided` before a property says that its users do not supply the value: something else does
+(a database default, a template, a label). Models used for input leave it out.
+
+```geoforge
+provided identity lokalId: CharacterString
+provided 'rapport-HTML'?: Lenke $provide.template.href="https://…/visBronn.php?nummer={brønnNr}"
+```
+
+It comes before the kind and does not say how the value comes about; that is what `$provide.<key>`
+tags are for, which only a provided property can have. A used property (`use T.p`) stays provided.
+`provided` is a keyword, so a property of that name needs quotes. See `docs/PROVIDED-DESIGN.md`:
+`template` is built, `label` is not. A template that reads its own property
+(`$provide.template="{lokalId:unbrace}"`, with `$distdb.column`) means that a value is stored, and
+the service changes it.
+
 ## Tags
 
 Attach arbitrary key/value metadata to a namespace, type, or property, before or after its body:

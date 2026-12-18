@@ -159,6 +159,9 @@ public class JdalConfigGenerator extends AbstractGenerator<JdalConfigGenerator.C
           }
           collection.geometries++;
         }
+        case Member.Provided provided -> out.add(new ServiceModel.Property(
+            property.simpleName(), clean(property.description()), provided.column(), null, null,
+            List.of(), new ServiceModel.Provide(provided.provider(), provided.argument())));
         case Member.Value value -> {
           if (config.scope().allows(value.type())) {
             out.add(new ServiceModel.Property(property.simpleName(), clean(property.description()),

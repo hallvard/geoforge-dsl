@@ -14,7 +14,7 @@ export function registerValidationChecks(services: geoforgeServices) {
         Model: [validator.checkModelHasTypes, validator.checkDuplicateTypes],
         Package: validator.checkDuplicateTypes,
         BuiltinType: validator.checkUnitBuiltin,
-        Property: validator.checkPropertyScale,
+        Property: [validator.checkPropertyScale, validator.checkProvider],
         PropertyUse: validator.checkPropertyUse,
         TypeUse: validator.checkTypeUse,
         CompositeType: [validator.checkSuperTypeKind, validator.checkDuplicateProperties]
@@ -127,6 +127,16 @@ export class geoforgeValidator {
      * A property may only change the scale of its type, never the unit: `$scale` needs a type that is
      * a quantity (a builtin with a unit), and its value must be an SI prefix. `$unit` is not allowed.
      */
+    /** A provider (`$provide.<key>`) is how a provided property gets its value: it needs `provided`. */
+    checkProvider(prop: Property, accept: ValidationAcceptor): void {
+        const provided = propertyDefinition(prop)?.provided ?? false;
+        for (const tag of prop.tags) {
+            if (tag.modifier === '$' && (tag.name === 'provide' || tag.name.startsWith('provide.')) && !provided) {
+                accept('error', `${tag.name} gives a value to a property, which only a provided property can have: write \`provided\` before it.`, { node: tag });
+            }
+        }
+    }
+
     checkPropertyScale(prop: Property, accept: ValidationAcceptor): void {
         const type = propertyType(prop);
         const quantity = isBuiltinType(type) && findParam(type, 'unit') !== undefined;

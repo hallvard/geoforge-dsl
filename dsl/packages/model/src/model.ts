@@ -101,6 +101,8 @@ export function effectivePropertyKind(prop: CompositeTypeProperty, propType: Geo
 export interface CompositeTypeProperty extends ModelElement {
   elementType: 'compositeTypeProperty';
   kind?: PropertyKind;
+  /** The value is not supplied by the user of the model; see docs/PROVIDED-DESIGN.md. Absent means false. */
+  provided?: boolean;
   type: TypeRef<GeoForgeType>;
   multiplicity: Multiplicity;
   defaultValue?: SimpleType;

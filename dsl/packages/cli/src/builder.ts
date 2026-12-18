@@ -286,6 +286,7 @@ function buildCompositeTypeProperty(use: Property, context: BuilderContext): Com
     description: prop.description,
     tags: uses.reduceRight((tags, step) => mergeTags(tags, buildTags(step.tags)), buildTags(prop.tags)),
     kind,
+    ...(prop.provided ? { provided: true } : {}),
     type: typeRef,
     multiplicity: buildMultiplicity(uses.find(step => step.multiplicity)?.multiplicity ?? prop.multiplicity),
     defaultValue: buildSimpleValue(uses.find(step => step.defaultValue)?.defaultValue ?? prop.defaultValue)

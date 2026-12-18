@@ -163,6 +163,8 @@ public class DbSchemaGenerator extends AbstractGenerator<DbSchemaGenerator.Table
           table.column(column, ColumnType.GEOMETRY, required(property));
           table.members.add(new Member.Geometry(property, column));
         });
+      } else if (provider(property).isPresent()) {
+        provided(type, property, table);
       } else if (!isRelation(property)) {
         var target = model.type(property.type()).orElse(null);
         if (target == null) {
@@ -180,6 +182,65 @@ public class DbSchemaGenerator extends AbstractGenerator<DbSchemaGenerator.Table
         }
       }
     }
+  }
+
+  /** The providers that the service has; a value that one of them makes is not stored. */
+  private static final java.util.Set<String> SERVED = java.util.Set.of("template");
+
+  /** The provider of a provided property, as its key and argument, from the tag {@code $provide.<key>}. */
+  private static Optional<java.util.Map.Entry<String, String>> provider(
+      CompositeTypeProperty property) {
+    if (!property.provided()) {
+      return Optional.empty();
+    }
+    return property.tags().stream()
+        .filter(tag -> tag.name().startsWith("provide.") && tag.name().indexOf('.', 8) < 0)
+        .findFirst()
+        .map(tag -> java.util.Map.entry(tag.name().substring(8), String.valueOf(tag.value())));
+  }
+
+  /**
+   * A property that the service provides: it has no column unless its template reads the property
+   * itself, and must be text with one value.
+   */
+  private void provided(CompositeType<?> type, CompositeTypeProperty property, TableBuilder table) {
+    var where = type.simpleName() + "." + property.simpleName();
+    var provider = provider(property).orElseThrow();
+    if (!SERVED.contains(provider.getKey())) {
+      throw new IllegalArgumentException(
+          where + " has the unknown provider '" + provider.getKey() + "'");
+    }
+    var target = model.type(property.type()).orElse(null);
+    if (target == null || !config.scope().allows(target)) {
+      return;
+    }
+    if (many(property) || columnType(target) != ColumnType.TEXT || target instanceof DataType) {
+      notes.add(where + " is provided by a " + provider.getKey()
+          + ", which gives one text: left out");
+      return;
+    }
+    String column = null;
+    if (reads(provider.getValue()).contains(property.simpleName())) {
+      // it reads its own value: the data source has a value, which the service changes
+      column = columnOf(property).orElse(null);
+      if (column == null) {
+        return;
+      }
+      table.column(column, ColumnType.TEXT, false);
+    }
+    table.members.add(new Member.Provided(property, provider.getKey(), provider.getValue(), column));
+  }
+
+  /** The names that a template reads: {@code {name:modifier}}, where {@code {{} is a brace. */
+  private static java.util.Set<String> reads(String template) {
+    var out = new java.util.LinkedHashSet<String>();
+    var matcher = java.util.regex.Pattern.compile("\\{\\{|\\}\\}|\\{([^{}:]*)").matcher(template);
+    while (matcher.find()) {
+      if (matcher.group(1) != null) {
+        out.add(matcher.group(1));
+      }
+    }
+    return out;
   }
 
   /**

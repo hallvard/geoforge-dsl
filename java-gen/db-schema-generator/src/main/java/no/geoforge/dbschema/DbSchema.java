@@ -69,6 +69,23 @@ public record DbSchema(DbSchemaGeneratorConfig config, List<Table> tables, List<
     record Geometry(CompositeTypeProperty property, String column) implements Member {
     }
 
+    /**
+     * A provided property that is not stored: the service makes its values (see
+     * docs/PROVIDED-DESIGN.md).
+     *
+     * @param provider the key of the provider, from the tag {@code $provide.<key>}
+     * @param argument the value of that tag
+     * @param column where the stored value is, if the argument reads the property itself, as in
+     *     {@code {lokalId:unbrace}}; else null: nothing is stored
+     */
+    record Provided(CompositeTypeProperty property, String provider, String argument,
+        String column) implements Member {
+
+      public Provided(CompositeTypeProperty property, String provider, String argument) {
+        this(property, provider, argument, null);
+      }
+    }
+
     /** A value of a datatype: its members, in columns of the same table. */
     record Composite(CompositeTypeProperty property, GeoForgeType type, List<Member> members)
         implements Member {

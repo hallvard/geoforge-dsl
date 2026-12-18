@@ -2,6 +2,7 @@ package geoforge.model;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
@@ -417,16 +418,22 @@ public class GeoForge {
 
 
     private Kind kind;
+    private boolean provided;
     private TypeRef<GeoForgeType> type;
     private Multiplicity multiplicity;
     private SimpleValue defaultValue;
   
-    public CompositeTypeProperty(ModelElementInfo info, Kind kind, TypeRef<GeoForgeType> type, Multiplicity multiplicity, SimpleValue defaultValue) {
+    public CompositeTypeProperty(ModelElementInfo info, Kind kind, boolean provided, TypeRef<GeoForgeType> type, Multiplicity multiplicity, SimpleValue defaultValue) {
       super(info);
       this.kind = kind;
+      this.provided = provided;
       this.type = type;
       this.multiplicity = multiplicity;
       this.defaultValue = defaultValue;
+    }
+
+    public CompositeTypeProperty(ModelElementInfo info, Kind kind, TypeRef<GeoForgeType> type, Multiplicity multiplicity, SimpleValue defaultValue) {
+      this(info, kind, false, type, multiplicity, defaultValue);
     }
 
     public CompositeTypeProperty(String name, Kind kind, TypeRef<GeoForgeType> type, Multiplicity multiplicity, SimpleValue defaultValue) {
@@ -439,11 +446,12 @@ public class GeoForge {
         @JsonProperty("description") String description,
         @JsonProperty("tags") List<Tag> tags,
         @JsonProperty("kind") Kind kind,
+        @JsonProperty("provided") Boolean provided,
         @JsonProperty("type") TypeRef<GeoForgeType> type,
         @JsonProperty("multiplicity") Multiplicity multiplicity,
         @JsonProperty("defaultValue") String defaultValue
     ) {
-      var property = new CompositeTypeProperty(new ModelElementInfo(name, description), kind, type, multiplicity, SimpleValue.of(defaultValue));
+      var property = new CompositeTypeProperty(new ModelElementInfo(name, description), kind, provided != null && provided, type, multiplicity, SimpleValue.of(defaultValue));
       property.tags().addAll(tags);
       return property;
     }
@@ -453,6 +461,13 @@ public class GeoForge {
       return kind;
     }
     
+    /** The value is not supplied by the user of the model; see docs/PROVIDED-DESIGN.md. */
+    @JsonProperty("provided")
+    @JsonInclude(JsonInclude.Include.NON_DEFAULT)
+    public boolean provided() {
+      return provided;
+    }
+
     @JsonProperty("type")
     public TypeRef<GeoForgeType> type() {
       return type;

@@ -23,7 +23,11 @@ It shows a quick-pick of targets:
   none), `typeMappings`, `include`/`exclude`, `destinationFile`, ...), merged like
   `java-options.json`. In the model, the tags `$distdb.table` (on a type) and `$distdb.column` (on a
   property) give another name than the default; `distdb` is the `tagPrefix`. Code lists have no
-  tables yet.
+  tables yet. A `provided` text property with `$provide.template="…{brønnNr}…"` has no column: the
+  service makes its values from the other properties (`{name:lower:url}` applies jdal's modifiers;
+  `lower`, `upper`, `url`, `unbrace`), and the jdal configuration gets a `provide` entry with column names.
+  A template that reads its own property has a column and replaces the stored value.
+  An unknown provider or property in a template stops the generation.
 - **jdal configuration** -- the configuration of jdal's OGC API - Features server
   (`jdal serve --config`) over that database. It uses the same `db-options.json` mapping, and
   `jdal-options.json` for the rest: `service` (title, CRS and the one source with the database

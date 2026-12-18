@@ -1,7 +1,10 @@
 package geoforge.model;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -127,5 +130,25 @@ public class GeoForgeTest {
   public void testJsonDeserializationFromFile() throws IOException, JsonProcessingException {
     var model = loadJson("/samples/test.geoforge.json");
     assertNotNull(model);
+  }
+
+  @Test
+  public void testProvidedProperty() throws JsonProcessingException {
+    var json = """
+        {"elementType": "model", "name": ["a", "b"], "tags": [], "types": [
+          {"elementType": "dataType", "name": ["a", "b", "D"], "tags": [], "properties": [
+            {"elementType": "compositeTypeProperty", "name": ["link"], "tags": [], "provided": true,
+             "type": {"qName": ["a", "b", "T"]}, "multiplicity": {"lower": 0, "upper": 1}},
+            {"elementType": "compositeTypeProperty", "name": ["plain"], "tags": [],
+             "type": {"qName": ["a", "b", "T"]}, "multiplicity": {"lower": 1, "upper": 1}}]}]}
+        """;
+    var model = objectMapper.readValue(json, Namespace.class);
+    var properties = ((DataType) model.types().getFirst()).properties();
+    assertTrue(properties.get(0).provided());
+    assertFalse(properties.get(1).provided());
+    // what is not provided is not written, so that models stay as they were
+    var written = objectMapper.writeValueAsString(model);
+    assertTrue(written.contains("\"provided\":true"));
+    assertEquals(1, written.split("\"provided\"", -1).length - 1);
   }
 }

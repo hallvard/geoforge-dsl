@@ -173,7 +173,7 @@ function renderCompositeType(type: CompositeType): string {
 
 function renderProperty(prop: CompositeTypeProperty): string {
   const description = renderDescriptionPrefix(prop.description, '  ');
-  const kind = prop.kind ? `${renderPropertyKind(prop.kind)} ` : '';
+  const kind = `${prop.provided ? 'provided ' : ''}${prop.kind ? `${renderPropertyKind(prop.kind)} ` : ''}`;
   const multiplicity = renderMultiplicity(prop.multiplicity);
   const multiplicityPart = multiplicity ? `${multiplicity}` : '';
   const defaultPart = hasRenderableDefaultValue(prop.defaultValue) ? ` = ${renderSimpleValue(prop.defaultValue)}` : '';

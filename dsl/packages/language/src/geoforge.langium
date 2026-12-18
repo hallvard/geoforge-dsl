@@ -65,6 +65,7 @@ Property: PropertyDef | PropertyUse;
 
 PropertyDef:
   (description=Text)?
+  (provided ?= 'provided')?
   (kind = PropertyKind)?
   name = Name
   (multiplicity = Multiplicity)?

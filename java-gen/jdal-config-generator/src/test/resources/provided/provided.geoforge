@@ -1,0 +1,16 @@
+// The model of the tests of provided properties; compile with
+// node dsl/packages/cli/bin/cli.js dsl-to-model provided.geoforge -w <its folder>
+model t.prov
+
+builtin CharacterString
+builtin Integer
+
+feature Brønn {
+  identity brønnNr: Integer $distdb.column="bronnnr"
+  navn?: CharacterString
+  provided rapport?: CharacterString
+    $provide.template="https://x.org/visBronn.php?nummer={brønnNr}&navn={navn:lower:url} {{ok}}"
+  // stored with braces, served without them: the template reads the property itself
+  provided lokalId?: CharacterString $distdb.column="lokal_id"
+    $provide.template="{lokalId:unbrace}"
+}

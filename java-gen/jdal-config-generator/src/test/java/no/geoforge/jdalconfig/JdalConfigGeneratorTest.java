@@ -323,4 +323,54 @@ class JdalConfigGeneratorTest {
         Files.readString(sample), result.config(),
         "run JdalConfigGeneratorMain on the NADAG model with --output the sample's nadag.json");
   }
+
+  // ---- provided properties
+
+  private static final Path PROVIDED =
+      Path.of("src/test/resources/provided/provided.geoforge.json");
+
+  private static String mapping(Path model) throws IOException {
+    var index = ModelIndex.read(model);
+    var schema = new DbSchemaGenerator(index, DbSchemaGeneratorConfig.defaults()).generate();
+    var service = new JdalConfigGenerator(index, schema, JdalGeneratorConfig.of(MAPPER.readTree("{}")))
+        .generate();
+    return JdalConfigWriter.write(service, (ObjectNode) MAPPER.readTree("{\"sources\": [{}]}"), List.of(), false);
+  }
+
+  @Test
+  void aTemplateIsProvidedByTheServiceAndNotStored() throws Exception {
+    var index = ModelIndex.read(PROVIDED);
+    var schema = new DbSchemaGenerator(index, DbSchemaGeneratorConfig.defaults()).generate();
+    var columns = schema.tables().getFirst().columns().stream().map(c -> c.name()).toList();
+    // the type column is the schema's own; there is none for the report, but one for the identifier
+    // whose template reads the property itself
+    assertEquals(List.of("bronnnr", "navn", "lokal_id", "objtype"), columns);
+
+    var json = MAPPER.readTree(mapping(PROVIDED));
+    var layer = json.at("/sources/0/mapping/layers").elements().next();
+    var provide = layer.get("provide");
+    assertEquals(
+        "https://x.org/visBronn.php?nummer={bronnnr}&navn={navn:lower:url} {{ok}}",
+        provide.get("rapport").get("template").asText());
+    // the value is not a column to keep
+    assertEquals(
+        List.of("bronnnr", "navn", "lokal_id"), MAPPER.convertValue(layer.get("keep"), List.class));
+    // a stored value that the template changes: its column is renamed, and the template reads it
+    assertEquals("lokalId", layer.at("/fields/lokal_id").asText());
+    assertEquals("{lokal_id:unbrace}", provide.get("lokalId").get("template").asText());
+  }
+
+  @Test
+  void aWrongProviderOrTemplateStopsTheGeneration(@org.junit.jupiter.api.io.TempDir Path dir)
+      throws Exception {
+    var text = Files.readString(PROVIDED);
+    var unknown = dir.resolve("unknown.geoforge.json");
+    Files.writeString(unknown, text.replace("provide.template", "provide.nope"));
+    assertTrue(assertThrows(IllegalArgumentException.class, () -> mapping(unknown))
+        .getMessage().contains("unknown provider 'nope'"));
+    var missing = dir.resolve("missing.geoforge.json");
+    Files.writeString(missing, text.replace("{navn:lower:url}", "{nope}"));
+    assertTrue(assertThrows(IllegalArgumentException.class, () -> mapping(missing))
+        .getMessage().contains("names 'nope'"));
+  }
 }

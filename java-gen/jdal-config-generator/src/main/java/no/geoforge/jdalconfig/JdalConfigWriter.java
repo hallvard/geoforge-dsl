@@ -117,8 +117,22 @@ public final class JdalConfigWriter {
       layer.put("keep", kept(collection));
       var fields = new LinkedHashMap<String, Object>();
       var collect = new LinkedHashMap<String, Object>();
+      var provide = new LinkedHashMap<String, Object>();
+      var columns = new LinkedHashMap<String, String>();
       for (var property : collection.properties()) {
-        if (property.isObject() && flatten) {
+        if (!property.isObject() && property.column() != null) {
+          columns.put(property.name(), property.column());
+        }
+      }
+      for (var property : collection.properties()) {
+        if (property.provide() != null) {
+          var where = collection.title() + "." + property.name();
+          provide.put(property.name(), ordered(property.provide().provider(),
+              Templates.toColumns(property.provide().argument(), columns, where)));
+          if (property.column() != null && !property.column().equals(property.name())) {
+            fields.put(property.column(), property.name()); // the stored value, under its name
+          }
+        } else if (property.isObject() && flatten) {
           var members = new LinkedHashMap<String, Object>();
           sources(property, property.name() + ".", members);
           members.forEach((name, column) -> fields.put((String) column, name));
@@ -136,6 +150,9 @@ public final class JdalConfigWriter {
       }
       if (!collect.isEmpty()) {
         layer.put("collect", collect);
+      }
+      if (!provide.isEmpty()) {
+        layer.put("provide", provide);
       }
       layers.put(collection.table(), layer);
     }
@@ -162,6 +179,9 @@ public final class JdalConfigWriter {
   }
 
   private static void columnsOf(Property property, java.util.Set<String> out) {
+    if (property.provide() != null && property.column() == null) {
+      return; // not stored
+    }
     if (property.isObject()) {
       property.members().forEach(m -> columnsOf(m, out));
     } else {
