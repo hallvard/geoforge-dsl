@@ -35,6 +35,11 @@ It shows a quick-pick of targets:
   named `object.member` instead of a nested object) and `destinationFile`. The service shows what
   the model has: other columns of the database are left out. What the model asks for but the
   service leaves out is listed in the GeoForge output channel.
+- **jdal schema** (not a target of the extension yet) -- `no.geoforge.dbschema.DbSchemaGeneratorMain
+  <model.json> --format jdal-schema` writes the tables as the schema file of `jdal create`: typed
+  columns, required and unique keys, code lists, descriptions, geometry type and CRS. `jdal create
+  schema.json data.gpkg` makes the empty GeoPackage (with its spatial index and the schema
+  extension), and `jdal convert --append` loads a delivery into it. Foreign keys are not carried.
 - Any custom target discovered under a `.geoforge/generators/` folder -- see the
   `geoforge-generator-targets` skill for how those are defined and added.
 

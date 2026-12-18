@@ -9,7 +9,8 @@ import java.nio.file.Path;
  * Command line entry point:
  * {@code DbSchemaGeneratorMain <model.json> [--workspace <dir>] [--schema <name>] [--output <file>]}.
  * {@code --schema} is the schema of another use of the model than that of the options. Writes the
- * PostGIS DDL of the database that the model is mapped to, with the options of the
+ * PostGIS DDL of the database that the model is mapped to ({@code --format jdal-schema}: the schema
+ * file of {@code jdal create}, see {@link JdalSchemaWriter}), with the options of the
  * {@code db-options.json} files (see {@link DbSchemaGeneratorConfig}).
  */
 public class DbSchemaGeneratorMain {
@@ -19,9 +20,12 @@ public class DbSchemaGeneratorMain {
     Path workspace = null;
     Path output = null;
     String schemaName = null;
+    String format = "sql";
     for (int i = 0; i < args.length; i++) {
       if ("--schema".equals(args[i]) && i + 1 < args.length) {
         schemaName = args[++i];
+      } else if ("--format".equals(args[i]) && i + 1 < args.length) {
+        format = args[++i];
       } else if ("--workspace".equals(args[i]) && i + 1 < args.length) {
         workspace = Path.of(args[++i]);
       } else if ("--output".equals(args[i]) && i + 1 < args.length) {
@@ -33,8 +37,8 @@ public class DbSchemaGeneratorMain {
         break;
       }
     }
-    if (modelFile == null) {
-      System.err.println("Usage: DbSchemaGeneratorMain <model.json> [--workspace <dir>] [--schema <name>] [--output <file>]");
+    if (modelFile == null || !java.util.List.of("sql", "jdal-schema").contains(format)) {
+      System.err.println("Usage: DbSchemaGeneratorMain <model.json> [--workspace <dir>] [--schema <name>] [--format sql|jdal-schema] [--output <file>]");
       System.exit(1);
     }
 
@@ -44,13 +48,15 @@ public class DbSchemaGeneratorMain {
     }
     var schema = new DbSchemaGenerator(ModelIndex.read(modelFile), config).generate();
     if (output == null) {
-      output = config.destinationFile() != null
+      var extension = format.equals("sql") ? ".sql" : ".jdal-schema.json";
+      output = config.destinationFile() != null && format.equals("sql")
           ? config.destinationFile()
           : modelFile.toAbsolutePath().resolveSibling(
-              modelFile.getFileName().toString().replaceFirst("(\\.geoforge)?\\.json$", "") + ".sql");
+              modelFile.getFileName().toString().replaceFirst("(\\.geoforge)?\\.json$", "") + extension);
     }
     Files.createDirectories(output.toAbsolutePath().getParent());
-    Files.writeString(output, PostgisDdlWriter.write(schema));
+    Files.writeString(output,
+        format.equals("sql") ? PostgisDdlWriter.write(schema) : JdalSchemaWriter.write(schema));
     schema.notes().forEach(note -> System.err.println("NOTE: " + note));
     System.out.println("Wrote " + schema.tables().size() + " tables to " + output);
   }

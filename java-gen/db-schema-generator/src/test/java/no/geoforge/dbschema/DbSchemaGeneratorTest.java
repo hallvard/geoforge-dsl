@@ -161,6 +161,25 @@ class DbSchemaGeneratorTest {
     assertTrue(ddl.contains("CREATE INDEX ON s.area USING gist (outline);"), ddl);
   }
 
+  @Test
+  void writesTheSchemaFileOfJdalCreate() throws Exception {
+    var json = new ObjectMapper().readTree(JdalSchemaWriter.write(schema("{\"srid\": 25833}")));
+    var area = json.at("/layers/area");
+    assertEquals("EPSG:25833", area.at("/geometry/crs").asText());
+    assertEquals("outline", area.at("/geometry/name").asText());
+    assertEquals("Polygon", area.at("/geometry/type").asText());
+    // descriptions are the text without the English one
+    assertEquals("A surveyed area.", area.at("/description").asText());
+    assertEquals("What it is called.", area.at("/fields/navn/description").asText());
+    assertEquals("Kind", area.at("/fields/kind/codelist").asText());
+    assertTrue(json.at("/codelists/Kind").has("A"));
+    // a text key is a required, unique column; the type of each column is jdal's
+    assertEquals("String", area.at("/fields/lokalid/type").asText());
+    assertTrue(area.at("/fields/lokalid/required").asBoolean());
+    assertTrue(area.at("/fields/lokalid/unique").asBoolean());
+    assertTrue(json.at("/layers").size() > 1);
+  }
+
   /**
    * The tables of the NADAG model against a dump of the distribution database, which is in the jdal
    * repository next to this one; skipped without it. The dump also has tables of code lists.
