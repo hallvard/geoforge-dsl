@@ -107,8 +107,8 @@ A modifier is a small plugin that is found by its name: a class that registers `
 property. Built in from the start: `lower`, `upper`, `url` (percent-encoding). An unknown modifier is
 an error, as an unknown provider is.
 
-In jdal: interface `dev.jdal.mapping.TemplateModifier` (`name()`, `apply(String)`), registered in
-`META-INF/services/dev.jdal.mapping.TemplateModifier`. Providers likewise: `ValueProvider` (`key()`,
+In jdal: interface `no.ngu.jdal.mapping.TemplateModifier` (`name()`, `apply(String)`), registered in
+`META-INF/services/no.ngu.jdal.mapping.TemplateModifier`. Providers likewise: `ValueProvider` (`key()`,
 `create(argument, sourceType)` giving a `Provided` with `reads()` and `value(feature)`). The
 generators will need the names of the modifiers to check templates; how they get them is open.
 
